@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kas Santri UNU Yogyakarta</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f5f0;--pn:#fff;--nv:#10291c;--tx:#12201a;--mu:#556458;--ut:#166534;--ak:#a3e635;--ln:#d9e2d8;--ok:#e1efe3;--wn:#fde7c8;--wt:#7a3f0e;--bd:#f8d4cd;--bt:#7a2519}
+*{box-sizing:border-box}button,input,select,textarea{font:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:500 16px/1.45 "DM Sans",system-ui,sans-serif;padding-bottom:90px}
+main{max-width:560px;margin:0 auto;padding:20px 16px}
+h1{font-size:32px;margin:.2em 0}h2{font-size:20px;margin:18px 0 8px}p{margin:.4em 0}.m{color:var(--mu);font-size:14px}
+.k{background:var(--pn);border:1px solid var(--ln);border-radius:20px;padding:16px;margin:12px 0}
+.hero{background:var(--nv);color:#fff;border-radius:24px;padding:20px;margin:12px 0}.hero .big{font-size:34px;font-weight:800}
+.tag{display:inline-block;border:2px solid var(--ak);color:var(--ak);border-radius:8px;padding:2px 8px;font-size:13px}
+label{display:block;font-size:14px;color:var(--mu);margin:10px 0 0}
+input,select,textarea{display:block;width:100%;padding:12px;border:1px solid var(--ln);border-radius:14px;background:#fff;color:var(--tx);margin-top:4px}
+input[type=checkbox]{display:inline-block;width:auto;margin-right:8px}
+.b{display:block;width:100%;border:0;border-radius:16px;padding:14px;background:var(--ut);color:#fff;font-weight:700;cursor:pointer;margin:10px 0 0}
+.b.g{background:none;color:var(--ut);border:1.5px solid var(--ut)}.b.s{width:auto;display:inline-block;padding:8px 14px;margin:0 6px 0 0;font-size:14px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--ln)}.row:first-child{border:0}
+.p{display:inline-block;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700}.ok{background:var(--ok);color:var(--ut)}.w{background:var(--wn);color:var(--wt)}.d{background:var(--bd);color:var(--bt)}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.ch button{border:1.5px solid var(--ut);background:#fff;color:var(--ut);border-radius:14px;padding:10px 16px;font-weight:700}.ch button.on{background:var(--ut);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 4px;text-align:center;border-top:1px solid var(--ln)}td:first-child,th:first-child{text-align:left}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--bg);border-top:1px solid var(--ln);padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0;background:none;color:var(--mu);font-weight:700;padding:10px 2px}nav button.on{color:var(--ut)}
+#err{color:var(--bt);min-height:1.2em}#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--nv);color:#fff;padding:10px 16px;border-radius:14px;max-width:90%;display:none}
+</style></head>
+<body><main id="app"></main><nav id="nav" hidden></nav><div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
+<script>
+/* ====== ISI DUA BARIS INI (Supabase > Project Settings > API) ====== */
+const SB_URL="https://iirssutilikqhpxchqmx.supabase.co", SB_KEY="sb_publishable_WeIu3S-7KsTXabdw6DlnTw_45r1tm8a";
+/* ================================================================== */
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rp=n=>"Rp"+Number(n||0).toLocaleString("id-ID"),BLN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+const ym=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-01",bl=b=>BLN[+b.slice(5,7)-1]+" "+b.slice(2,4);
+const bulan6=()=>{const n=new Date();return[...Array(6)].map((_,i)=>ym(new Date(n.getFullYear(),n.getMonth()-5+i,1)))};
+const pill=(c,t)=>`<span class="p ${c}">${t}</span>`,sibuk=()=>document.activeElement?.matches("input,select,textarea");
+const S={u:null,me:null,st:{},iuran:[],bukti:[],keluar:[],dana:null,roster:[],tab:"",pilih:new Set(),edit:null};
+let mode="masuk",toastT;
+const info=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toastT);toastT=setTimeout(()=>e.style.display="none",3500)};
+const pesan=t=>{const e=$("#err");if(e)e.textContent=t};
+const nama=e=>S.roster.find(r=>r.email.toLowerCase()===e.toLowerCase())?.nama||e;
+
+/* ---------- Data & realtime ---------- */
+async function load(){
+  const em=S.u.email.toLowerCase();
+  const [me,st,iu,bu,ke,da,ro]=await Promise.all([
+    sb.from("roster").select("*").eq("email",em).maybeSingle(),
+    sb.from("settings").select("*").eq("id",1).maybeSingle(),
+    sb.from("iuran").select("*"),
+    sb.from("bukti").select("*").order("dibuat_at",{ascending:false}),
+    sb.from("pengeluaran").select("*").order("tanggal",{ascending:false}).limit(60),
+    sb.from("dana_pondok").select("*").maybeSingle(),
+    sb.from("roster").select("*").order("nama")]);
+  Object.assign(S,{me:me.data,st:st.data||{},iuran:iu.data||[],bukti:bu.data||[],keluar:ke.data||[],dana:da.data,roster:ro.data||[]});
+  paint();
+}
+function paint(){if(sibuk()){S.tunda=1;return}render()}
+document.addEventListener("focusout",()=>{if(S.tunda){S.tunda=0;setTimeout(()=>sibuk()?S.tunda=1:render(),150)}});
+function langganan(){
+  if(S.ch)return;let t;
+  const r=()=>{clearTimeout(t);t=setTimeout(load,300)};
+  S.ch=sb.channel("kas");
+  ["roster","settings","bukti","iuran","pengeluaran"].forEach(tb=>S.ch.on("postgres_changes",{event:"*",schema:"public",table:tb},r));
+  S.ch.subscribe();
+}
+
+/* ---------- Tampilan ---------- */
+function vAuth(){const m=mode==="masuk";return `<div class="hero"><span class="tag">UNU Yogyakarta</span><h1>Kas Santri</h1><p>Masuk dengan NIM atau email kampus @student.unu-jogja.ac.id</p></div>
+<div class="k"><h2>${m?"Masuk":"Buat akun"}</h2>
+<label>${m?"NIM atau email kampus":"Email kampus"}<input id="id" autocomplete="username" placeholder="muhammad.hasib.agb22@student.unu-jogja.ac.id"></label>
+<label>Sandi${m?"":" (minimal 8 karakter)"}<input id="pw" type="password" autocomplete="${m?"current-password":"new-password"}"></label>
+${m?"":`<p class="m">Buat sandi baru khusus aplikasi ini. Jangan pakai sandi SIAKAD atau email kampus.</p>`}
+<p id="err" role="alert"></p><button class="b" data-a="${m?"masuk":"daftar"}">${m?"Masuk":"Daftar"}</button>
+<button class="b g" data-a="mode" data-v="${m?"daftar":"masuk"}">${m?"Belum punya akun? Daftar":"Sudah punya akun? Masuk"}</button></div>`}
+
+function status(email,b){return S.iuran.find(x=>x.email===email&&x.bulan===b)?.status}
+function vTagihan(){
+  const me=S.me,bs=bulan6(),aktif=bs.filter(b=>b>=me.mulai),belum=aktif.filter(b=>!status(me.email,b)),iur=S.st.iuran||0;
+  const total=[...S.pilih].length*iur,riw=S.bukti.filter(x=>x.email===me.email);
+  return `<div class="hero"><p class="m" style="color:#cfe0d4">Yang harus dibayar</p><div class="big">${rp(belum.length*iur)}</div><p>${belum.length} bulan belum dibayar · iuran ${rp(iur)}/bulan</p></div>
+<h2>Status per bulan</h2><div class="k ch">${bs.map(b=>{const s=status(me.email,b);return `<div style="min-width:30%"><b>${bl(b)}</b><br>${b<me.mulai?pill("ok","–"):s==="lunas"?pill("ok","Lunas"):s==="menunggu"?pill("w","Menunggu"):pill("d","Belum")}</div>`}).join("")}</div>
+<h2>Unggah bukti bayar</h2><div class="k">${belum.length?`<p class="m">Pilih bulan yang dibayar</p><div class="ch">${belum.map(b=>`<button data-a="pilih" data-v="${b}" class="${S.pilih.has(b)?"on":""}">${S.pilih.has(b)?"✓ ":""}${bl(b)}</button>`).join("")}</div>
+<p><b>Total ${rp(total)}</b></p><label>Metode<select id="mt"><option>Transfer bank</option><option>Tunai</option><option>E-wallet</option></select></label>
+<label>Foto bukti<input id="fl" type="file" accept="image/*"></label><label>Catatan (opsional)<input id="ct"></label>
+<button class="b" data-a="kirim">Kirim bukti</button>`:`<p>Semua bulan sudah dibayar atau sedang diverifikasi. Jazakallah khairan!</p>`}</div>
+<h2>Riwayat bukti</h2><div class="k">${riw.map(x=>`<div class="row"><div><b>${x.bulan.map(bl).join(", ")}</b><br><span class="m">${rp(x.jumlah)} · ${x.metode}${x.no_kuitansi?" · "+x.no_kuitansi:""}</span></div>${pill(x.status==="diterima"?"ok":x.status==="ditolak"?"d":"w",x.status)}</div>`).join("")||`<p class="m">Belum ada.</p>`}</div>`}
+
+function vDana(){const d=S.dana||{};return `<div class="hero"><p class="m" style="color:#cfe0d4">Saldo kas pondok</p><div class="big">${rp(d.saldo)}</div><p>▲ Masuk bulan ini ${rp(d.masuk_bulan_ini)} · ▼ Keluar ${rp(d.keluar_bulan_ini)}</p></div>
+<h2>Pengeluaran terbaru</h2><div class="k">${S.keluar.filter(x=>x.tampil).map(x=>`<div class="row"><div><b>${esc(x.uraian)}</b><br><span class="m">${x.tanggal} · ${x.kategori}</span></div><b style="color:var(--bt)">−${rp(x.jumlah)}</b></div>`).join("")||`<p class="m">Belum ada.</p>`}</div>`}
+
+function vProfil(){return `<div class="k"><h2>${esc(S.me.nama)}</h2><p class="m">${esc(S.me.email)}<br>NIM: ${esc(S.me.nim||"-")}</p><button class="b g" data-a="keluar">Keluar</button></div>`}
+
+function vVerif(){const m=S.bukti.filter(x=>x.status==="menunggu");return `<h1>Verifikasi</h1><p class="m">${m.length} bukti menunggu</p>`+m.map(x=>`<div class="k"><b>${esc(nama(x.email))}</b><p class="m">${x.bulan.map(bl).join(", ")} · ${x.metode}<br>${esc(x.catatan||"")}</p><p><b>${rp(x.jumlah)}</b></p>
+${x.file_path?`<button class="b s g" data-a="lihat" data-v="${esc(x.file_path)}">Lihat bukti</button>`:""}<button class="b s" data-a="terima" data-v="${x.id}">Terima</button><button class="b s g" data-a="tolak" data-v="${x.id}">Tolak</button></div>`).join("")}
+
+function vStatus(){const bs=bulan6().slice(-3),rs=S.roster.filter(r=>r.role==="santri"&&r.aktif);
+  const c=(r,b)=>{if(b<r.mulai)return"–";const s=status(r.email,b);return s==="lunas"?"✓":s==="menunggu"?"…":"✕"};
+  const lun=rs.filter(r=>c(r,bs[2])==="✓").length;
+  return `<h1>Status bayar</h1><div class="hero"><div class="big">${lun} / ${rs.length}</div><p>lunas bulan ${bl(bs[2])}</p></div>
+<div class="k"><table><tr><th>Santri</th>${bs.map(b=>`<th>${bl(b)}</th>`).join("")}</tr>${rs.map(r=>`<tr><td>${esc(r.nama)}</td>${bs.map(b=>`<td>${c(r,b)}</td>`).join("")}</tr>`).join("")}</table><p class="m">✓ lunas · … menunggu · ✕ belum · – belum ditagih</p></div>`}
+
+function vKas(){const e=S.keluar.find(x=>x.id===S.edit)||{},d=S.dana||{};
+  return `<h1>Kas pondok</h1><div class="hero"><div class="big">${rp(d.saldo)}</div><p>Keluar bulan ini ${rp(d.keluar_bulan_ini)}</p></div>
+<div class="k"><h2>${S.edit?"Edit":"Catat"} pengeluaran</h2><label>Tanggal<input id="kt" type="date" value="${e.tanggal||new Date().toISOString().slice(0,10)}"></label>
+<label>Kategori<select id="kk">${["Dapur","Listrik & air","Perawatan","Kegiatan"].map(k=>`<option ${e.kategori===k?"selected":""}>${k}</option>`).join("")}</select></label>
+<label>Uraian<input id="ku" value="${esc(e.uraian||"")}"></label><label>Jumlah (Rp)<input id="kj" type="number" min="1" value="${e.jumlah||""}"></label>
+<label><input id="kv" type="checkbox" ${e.tampil===false?"":"checked"}>Tampilkan ke santri</label>
+<button class="b" data-a="simpanK">Simpan</button>${S.edit?`<button class="b g" data-a="batal">Batal edit</button>`:""}</div>
+<div class="k">${S.keluar.map(x=>`<div class="row"><div><b>${esc(x.uraian)}</b><br><span class="m">${x.tanggal} · ${x.kategori} · ${rp(x.jumlah)}</span></div><div><button class="b s g" data-a="editK" data-v="${x.id}">Edit</button><button class="b s g" data-a="hapusK" data-v="${x.id}">Hapus</button></div></div>`).join("")}</div>`}
+
+function vSantri(){const e=S.roster.find(r=>r.email===S.edit)||{};
+  return `<h1>Daftar santri</h1><div class="k"><h2>${S.edit?"Edit santri":"Tambah santri"}</h2>
+<label>Email kampus<input id="se" value="${esc(e.email||"")}" ${S.edit?"readonly":""}></label><label>Nama<input id="sn" value="${esc(e.nama||"")}"></label>
+<label>NIM<input id="si" inputmode="numeric" value="${esc(e.nim||"")}"></label><label>WhatsApp (628…)<input id="sw" value="${esc(e.wa||"")}"></label>
+<label>Mulai ditagih<input id="sm" type="month" value="${(e.mulai||ym(new Date())).slice(0,7)}"></label>
+<label>Peran<select id="sr"><option value="santri" ${e.role!=="bendahara"?"selected":""}>Santri</option><option value="bendahara" ${e.role==="bendahara"?"selected":""}>Bendahara</option></select></label>
+<label><input id="sa" type="checkbox" ${e.aktif===false?"":"checked"}>Aktif</label><button class="b" data-a="simpanS">Simpan</button>${S.edit?`<button class="b g" data-a="batal">Batal edit</button>`:""}</div>
+<div class="k">${S.roster.map(r=>`<div class="row"><div><b>${esc(r.nama)}</b> ${r.aktif?"":pill("d","nonaktif")}<br><span class="m">${esc(r.email)} · ${esc(r.nim||"tanpa NIM")}</span></div><button class="b s g" data-a="editS" data-v="${esc(r.email)}">Edit</button></div>`).join("")}</div>`}
+
+function vAtur(){const s=S.st;return `<h1>Pengaturan</h1><div class="k"><label>Nama pondok<input id="an" value="${esc(s.nama_pondok||"")}"></label><label>Nama Bendahara<input id="ab" value="${esc(s.nama_bendahara||"")}"></label>
+<label>Iuran per bulan (Rp)<input id="ai" type="number" value="${s.iuran||0}"></label><label>Saldo awal (Rp)<input id="as" type="number" value="${s.saldo_awal||0}"></label>
+<label>Jatuh tempo (tanggal)<input id="aj" type="number" min="1" max="28" value="${s.jatuh_tempo_hari||10}"></label><button class="b" data-a="simpanAtur">Simpan</button></div><button class="b g" data-a="keluar">Keluar</button>`}
+
+function render(){
+  const a=$("#app"),n=$("#nav");
+  if(!S.u){n.hidden=true;a.innerHTML=vAuth();return}
+  if(!S.me||!S.me.aktif){n.hidden=true;a.innerHTML=`<div class="k"><h2>Akun belum aktif</h2><p>Email ini belum terdaftar di daftar santri. Hubungi Bendahara.</p><button class="b" data-a="keluar">Keluar</button></div>`;return}
+  const b=S.me.role==="bendahara",T=b?[["verif","Verifikasi"],["status","Status"],["kas","Kas"],["santri","Santri"],["atur","Atur"]]:[["tagihan","Tagihan"],["dana","Dana"],["profil","Profil"]];
+  if(!T.some(t=>t[0]===S.tab))S.tab=T[0][0];
+  n.hidden=false;n.innerHTML=T.map(([k,l])=>`<button data-a="tab" data-v="${k}" class="${S.tab===k?"on":""}">${l}</button>`).join("");
+  a.innerHTML=({tagihan:vTagihan,dana:vDana,profil:vProfil,verif:vVerif,status:vStatus,kas:vKas,santri:vSantri,atur:vAtur})[S.tab]();
+}
+
+/* ---------- Aksi ---------- */
+const A={
+  mode(el){mode=el.dataset.v;render()},
+  tab(el){S.tab=el.dataset.v;S.edit=null;render()},
+  async masuk(){
+    const id=$("#id").value.trim().toLowerCase(),pw=$("#pw").value;let email=id;
+    if(!id||!pw)return pesan("Isi NIM/email dan sandi.");
+    if(!id.includes("@")){const{data}=await sb.rpc("email_dari_nim",{p_nim:id});if(!data)return pesan("NIM tidak ditemukan.");email=data}
+    const{error}=await sb.auth.signInWithPassword({email,password:pw});
+    if(error)pesan(/confirm/i.test(error.message)?"Email belum diverifikasi. Cek kotak masuk kampus.":"NIM/email atau sandi salah.");
+  },
+  async daftar(){
+    const email=$("#id").value.trim().toLowerCase(),pw=$("#pw").value;
+    if(!email.includes("@"))return pesan("Daftar memakai email kampus lengkap.");
+    if(pw.length<8)return pesan("Sandi minimal 8 karakter.");
+    const{data,error}=await sb.auth.signUp({email,password:pw});
+    if(error)return pesan("Pendaftaran ditolak. Pastikan memakai @student.unu-jogja.ac.id dan sudah didaftarkan Bendahara.");
+    if(!data.session){mode="masuk";render();info("Cek email kampusmu, klik tautan verifikasi, lalu masuk.")}
+  },
+  async keluar(){S.me=null;await sb.auth.signOut()},
+  pilih(el){const b=el.dataset.v;S.pilih.has(b)?S.pilih.delete(b):S.pilih.add(b);render()},
+  async kirim(){
+    const f=$("#fl").files[0],bulan=[...S.pilih].sort();
+    if(!bulan.length)return info("Pilih bulan yang dibayar.");
+    if(!f)return info("Pilih foto bukti dulu.");
+    if(f.size>5e6)return info("Foto maksimal 5 MB.");
+    const path=S.me.email.toLowerCase()+"/"+Date.now()+"."+(f.name.split(".").pop()||"jpg").toLowerCase();
+    const up=await sb.storage.from("bukti").upload(path,f);if(up.error)return info("Gagal unggah: "+up.error.message);
+    const{error}=await sb.rpc("kirim_bukti",{p_bulan:bulan,p_metode:$("#mt").value,p_catatan:$("#ct").value||null,p_file:path});
+    if(error)return info(error.message);S.pilih.clear();info("Bukti terkirim. Menunggu verifikasi.");load();
+  },
+  async lihat(el){const{data}=await sb.storage.from("bukti").createSignedUrl(el.dataset.v,300);if(data)window.open(data.signedUrl,"_blank");else info("Foto tidak bisa dibuka.")},
+  async terima(el){const{error}=await sb.rpc("terima_bukti",{p_id:el.dataset.v});info(error?error.message:"Diterima. Status santri jadi lunas.");load()},
+  async tolak(el){if(!confirm("Tolak bukti ini?"))return;const{error}=await sb.rpc("tolak_bukti",{p_id:el.dataset.v});info(error?error.message:"Bukti ditolak.");load()},
+  editK(el){S.edit=el.dataset.v;render()},editS(el){S.edit=el.dataset.v;render()},batal(){S.edit=null;render()},
+  async simpanK(){
+    const o={tanggal:$("#kt").value,kategori:$("#kk").value,uraian:$("#ku").value.trim(),jumlah:+$("#kj").value,tampil:$("#kv").checked,dibuat_oleh:S.u.email};
+    if(!o.uraian||!(o.jumlah>0)||!o.tanggal)return info("Lengkapi tanggal, uraian, dan jumlah.");
+    const{error}=await(S.edit?sb.from("pengeluaran").update(o).eq("id",S.edit):sb.from("pengeluaran").insert(o));
+    if(error)return info(error.message);S.edit=null;info("Tersimpan. Semua akun ikut ter-update.");load();
+  },
+  async hapusK(el){if(!confirm("Hapus pengeluaran ini?"))return;const{error}=await sb.from("pengeluaran").delete().eq("id",el.dataset.v);info(error?error.message:"Dihapus.");load()},
+  async simpanS(){
+    const em=$("#se").value.trim().toLowerCase(),o={email:em,nama:$("#sn").value.trim(),nim:$("#si").value.trim()||null,wa:$("#sw").value.trim()||null,
+      mulai:($("#sm").value||ym(new Date()).slice(0,7))+"-01",role:$("#sr").value,aktif:$("#sa").checked};
+    if(!em||!o.nama)return info("Email dan nama wajib diisi.");
+    const{error}=await sb.from("roster").upsert(o,{onConflict:"email"});
+    if(error)return info(error.message);S.edit=null;info("Tersimpan.");load();
+  },
+  async simpanAtur(){
+    const o={nama_pondok:$("#an").value,nama_bendahara:$("#ab").value,iuran:+$("#ai").value,saldo_awal:+$("#as").value,jatuh_tempo_hari:+$("#aj").value};
+    const{error}=await sb.from("settings").update(o).eq("id",1);info(error?error.message:"Pengaturan tersimpan.");load();
+  }
+};
+document.addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(el&&A[el.dataset.a])A[el.dataset.a](el)});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pw"){const b=document.querySelector('[data-a="masuk"],[data-a="daftar"]');if(b)b.click()}});
+
+/* ---------- Mulai ---------- */
+sb.auth.onAuthStateChange((_e,session)=>{S.u=session?.user||null;setTimeout(()=>{if(S.u){langganan();load()}else{if(S.ch){sb.removeChannel(S.ch);S.ch=null}render()}},0)});
+render();
+</script></body></html>
