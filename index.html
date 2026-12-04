@@ -24,6 +24,28 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 4px;t
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--bg);border-top:1px solid var(--ln);padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px))}
 nav button{flex:1;border:0;background:none;color:var(--mu);font-weight:700;font-size:14px;padding:10px 2px}nav button.on{color:var(--ut)}
 #err{color:var(--bt);min-height:1.2em}#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--nv);color:#fff;padding:10px 16px;border-radius:14px;max-width:90%;display:none}
+.dk{background:var(--nv);color:#fff;border-radius:28px;padding:26px 20px;margin:12px 0;text-align:left}
+.dk h2{color:#fff;font-size:26px;margin:14px 0 4px}.dk .m{color:#b9cdbf}.dk #err{color:#ffb4a8;min-height:1.4em;margin:10px 0 0}
+.dk .b{background:var(--ak);color:var(--nv)}.dk .b.g{background:none;color:var(--ak);border:1.5px solid var(--ak)}
+.dk .tl{background:none;border:0;color:var(--ak);font-weight:700;padding:8px 0;cursor:pointer}
+.ik{width:64px;height:64px;border-radius:20px;background:var(--ak);display:flex;align-items:center;justify-content:center}
+.otp{position:relative;display:flex;gap:6px;margin:18px 0 4px}
+.ob{flex:1;max-width:46px;height:56px;border-radius:12px;background:#1b3a2b;border:1.5px solid transparent;color:#fff;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center;transition:border-color .15s,background .15s}
+.ob.isi{background:#24493a}.ob.aktif{border-color:var(--ak);box-shadow:0 0 0 3px rgba(163,230,53,.2)}
+.oi{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;margin:0;background:none;color:transparent;caret-color:transparent}
+.otp.salah{animation:geser .4s}.otp.salah .ob{border-color:#ff8b7a}
+@keyframes geser{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.suk{background:var(--nv);color:#fff;border-radius:28px;padding:48px 20px;margin:12px 0;text-align:center;min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.suk h2{color:#fff;font-size:28px;margin:18px 0 6px;animation:muncul .5s .9s both}.suk p{color:#b9cdbf;margin:0;animation:muncul .5s 1.1s both}
+.gw{position:relative;width:120px;height:120px;display:flex;align-items:center;justify-content:center}
+.ring{position:absolute;inset:0;border-radius:50%;border:3px solid var(--ak);opacity:0;animation:cincin 1.1s .55s ease-out both}
+.gw svg{overflow:visible}.sh{transform-origin:20px 28px;animation:buka .9s .35s cubic-bezier(.3,.7,.3,1) both}
+.gb{animation:kunci .5s .25s ease both}
+@keyframes buka{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(-8px) rotate(0)}100%{transform:translateY(-8px) rotate(-34deg)}}
+@keyframes kunci{0%{transform:scale(1)}50%{transform:scale(.93)}100%{transform:scale(1)}}
+@keyframes cincin{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+@keyframes muncul{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sh{animation:none;transform:translateY(-8px) rotate(-34deg)}.ring,.gb,.suk h2,.suk p,.otp.salah{animation:none}.suk h2,.suk p{opacity:1}}
 </style></head>
 <body><main id="app"></main><nav id="nav" hidden></nav><div id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
@@ -32,6 +54,7 @@ nav button{flex:1;border:0;background:none;color:var(--mu);font-weight:700;font-
 const SB_URL="https://iirssutilikqhpxchqmx.supabase.co", SB_KEY="sb_publishable_WeIu3S-7KsTXabdw6DlnTw_45r1tm8a";
 /* ================================================================== */
 const sb=supabase.createClient(SB_URL,SB_KEY);
+const OTP_PANJANG=6; // samakan dengan Supabase > Authentication > Sign In / Providers > Email > Email OTP length
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rp=n=>"Rp"+Number(n||0).toLocaleString("id-ID"),BLN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
 const ym=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-01",bl=b=>BLN[+b.slice(5,7)-1]+" "+b.slice(2,4);
@@ -68,11 +91,19 @@ function langganan(){
 }
 
 /* ---------- Tampilan ---------- */
-function vAuth(){const m=mode==="masuk";return `<div class="hero"><span class="tag">UNU Yogyakarta</span><h1>Kas Santri</h1><p>Masuk dengan NIM atau email kampus @student.unu-jogja.ac.id</p></div>
-<div class="k"><h2>${m?"Masuk":"Buat akun"}</h2>
-<label>${m?"NIM atau email kampus":"Email kampus"}<input id="id" autocomplete="username" placeholder="muhammad.hasib.agb22@student.unu-jogja.ac.id"></label>
+function vAuth(){
+  const hero=`<div class="hero"><span class="tag">UNU Yogyakarta</span><h1>Kas Santri</h1><p>Masuk atau daftar dengan email kampus @student.unu-jogja.ac.id</p></div>`;
+  if(mode==="kode")return `<div class="dk"><div class="ik"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#10291c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></div>
+<h2>Konfirmasi</h2><p class="m">Masukkan kode ${OTP_PANJANG} digit yang dikirim ke <b style="color:#fff">${esc(S.verif)}</b>. Cek juga folder spam.</p>
+<div class="otp" id="otp">${Array.from({length:OTP_PANJANG},(_,i)=>`<span class="ob" data-i="${i}"></span>`).join("")}<input id="kd" class="oi" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="${OTP_PANJANG}" aria-label="Kode verifikasi"></div>
+<p id="err" role="alert"></p><p id="hit" class="m" style="margin:8px 0 0"></p><button id="ulang" class="tl" data-a="kirimUlang" hidden>Kirim ulang kode</button>
+<button class="b" data-a="verifikasi">Verifikasi</button><button class="b g" data-a="mode" data-v="masuk">Kembali</button></div>`;
+  const m=mode==="masuk";
+  return hero+`<div class="k"><h2>${m?"Masuk":"Daftar santri baru"}</h2>
+${m?"":`<label>Nama lengkap<input id="nm" autocomplete="name"></label><label>NIM<input id="ni" inputmode="numeric"></label><label>WhatsApp (opsional, 08...)<input id="wa" inputmode="tel" autocomplete="tel"></label>`}
+<label>${m?"NIM atau email kampus":"Email kampus"}<input id="id" autocomplete="username" placeholder="nama@student.unu-jogja.ac.id"></label>
 <label>Sandi${m?"":" (minimal 8 karakter)"}<input id="pw" type="password" autocomplete="${m?"current-password":"new-password"}"></label>
-${m?"":`<p class="m">Buat sandi baru khusus aplikasi ini. Jangan pakai sandi SIAKAD atau email kampus.</p>`}
+${m?"":`<p class="m">Buat sandi baru khusus aplikasi ini. Jangan pakai sandi SIAKAD atau email kampus. Kode verifikasi dikirim ke email kampusmu.</p>`}
 <p id="err" role="alert"></p><button class="b" data-a="${m?"masuk":"daftar"}">${m?"Masuk":"Daftar"}</button>
 <button class="b g" data-a="mode" data-v="${m?"daftar":"masuk"}">${m?"Belum punya akun? Daftar":"Sudah punya akun? Masuk"}</button></div>`}
 
@@ -112,13 +143,14 @@ function vKas(){const e=S.keluar.find(x=>x.id===S.edit)||{},d=S.dana||{};
 <div class="k">${S.keluar.map(x=>`<div class="row"><div><b>${esc(x.uraian)}</b><br><span class="m">${x.tanggal} · ${x.kategori} · ${rp(x.jumlah)}</span></div><div><button class="b s g" data-a="editK" data-v="${x.id}">Edit</button><button class="b s g" data-a="hapusK" data-v="${x.id}">Hapus</button></div></div>`).join("")}</div>`}
 
 function vSantri(){const e=S.roster.find(r=>r.email===S.edit)||{};
-  return `<h1>Daftar santri</h1><div class="k"><h2>${S.edit?"Edit santri":"Tambah santri"}</h2>
+  const pn=S.roster.filter(r=>r.menunggu),pend=pn.length?`<div class="k"><h2>Pendaftar baru (${pn.length})</h2>${pn.map(r=>`<div class="row"><div><b>${esc(r.nama)}</b><br><span class="m">${esc(r.email)} · NIM ${esc(r.nim||"-")}</span></div><div><button class="b s" data-a="setujui" data-v="${esc(r.email)}">Setujui</button><button class="b s g" data-a="abaikan" data-v="${esc(r.email)}">Abaikan</button></div></div>`).join("")}</div>`:"";
+  return `<h1>Daftar santri</h1>${pend}<div class="k"><h2>${S.edit?"Edit santri":"Tambah santri"}</h2>
 <label>Email kampus<input id="se" value="${esc(e.email||"")}" ${S.edit?"readonly":""}></label><label>Nama<input id="sn" value="${esc(e.nama||"")}"></label>
 <label>NIM<input id="si" inputmode="numeric" value="${esc(e.nim||"")}"></label><label>WhatsApp (628…)<input id="sw" value="${esc(e.wa||"")}"></label>
 <label>Mulai ditagih<input id="sm" type="month" value="${(e.mulai||ym(new Date())).slice(0,7)}"></label>
 <label>Peran<select id="sr"><option value="santri" ${e.role!=="bendahara"?"selected":""}>Santri</option><option value="bendahara" ${e.role==="bendahara"?"selected":""}>Bendahara</option></select></label>
 <label><input id="sa" type="checkbox" ${e.aktif===false?"":"checked"}>Aktif</label><button class="b" data-a="simpanS">Simpan</button>${S.edit?`<button class="b g" data-a="batal">Batal edit</button>`:""}</div>
-<div class="k">${S.roster.map(r=>`<div class="row"><div><b>${esc(r.nama)}</b> ${r.aktif?"":pill("d","nonaktif")}<br><span class="m">${esc(r.email)} · ${esc(r.nim||"tanpa NIM")}</span></div><button class="b s g" data-a="editS" data-v="${esc(r.email)}">Edit</button></div>`).join("")}</div>`}
+<div class="k">${S.roster.map(r=>`<div class="row"><div><b>${esc(r.nama)}</b> ${r.aktif?"":pill(r.menunggu?"w":"d",r.menunggu?"menunggu":"nonaktif")}<br><span class="m">${esc(r.email)} · ${esc(r.nim||"tanpa NIM")}</span></div><button class="b s g" data-a="editS" data-v="${esc(r.email)}">Edit</button></div>`).join("")}</div>`}
 
 const BLNF=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"],blf=b=>BLNF[+b.slice(5,7)-1]+" "+b.slice(0,4);
 function tunggak(r){const now=ym(new Date()),lewat=new Date().getDate()>(S.st.jatuh_tempo_hari||10);return bulan6().filter(b=>b>=r.mulai&&!status(r.email,b)&&(b<now||lewat))}
@@ -135,12 +167,13 @@ function vIngat(){
 ${w?`<a class="b s" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(pesanTagih(r,bs))}">WhatsApp</a>`:`<p class="m">Nomor WA belum diisi di tab Santri.</p>`}<button class="b s g" data-a="salin" data-v="${esc(r.email)}">Salin pesan</button></div>`}).join("")||`<div class="k"><p>Semua santri sudah membayar. Alhamdulillah.</p></div>`)}
 function vAtur(){const s=S.st;return `<h1>Pengaturan</h1><div class="k"><label>Nama pondok<input id="an" value="${esc(s.nama_pondok||"")}"></label><label>Nama Bendahara<input id="ab" value="${esc(s.nama_bendahara||"")}"></label>
 <label>Iuran per bulan (Rp)<input id="ai" type="number" value="${s.iuran||0}"></label><label>Saldo awal (Rp)<input id="as" type="number" value="${s.saldo_awal||0}"></label>
-<label>Jatuh tempo (tanggal)<input id="aj" type="number" min="1" max="28" value="${s.jatuh_tempo_hari||10}"></label><label>Isi pesan tagihan<textarea id="at" rows="5">${esc(s.tpl_tagih||"")}</textarea></label><p class="m">Kata ganti: {nama} {bulan} {nominal} {jatuh_tempo} {tautan}</p><button class="b" data-a="simpanAtur">Simpan</button></div><button class="b g" data-a="keluar">Keluar</button>`}
+<label>Jatuh tempo (tanggal)<input id="aj" type="number" min="1" max="28" value="${s.jatuh_tempo_hari||10}"></label><label>Isi pesan tagihan<textarea id="at" rows="5">${esc(s.tpl_tagih||"")}</textarea></label><p class="m">Kata ganti: {nama} {bulan} {nominal} {jatuh_tempo} {tautan}</p><label><input id="ao" type="checkbox" ${s.daftar_otomatis?"checked":""}>Santri baru langsung aktif tanpa persetujuan Bendahara</label><button class="b" data-a="simpanAtur">Simpan</button></div><button class="b g" data-a="keluar">Keluar</button>`}
 
 function render(){
   const a=$("#app"),n=$("#nav");
-  if(!S.u){n.hidden=true;a.innerHTML=vAuth();return}
-  if(!S.me||!S.me.aktif){n.hidden=true;a.innerHTML=`<div class="k"><h2>Akun belum aktif</h2><p>Email ini belum terdaftar di daftar santri. Hubungi Bendahara.</p><button class="b" data-a="keluar">Keluar</button></div>`;return}
+  if(S.tahan){n.hidden=true;if(!S.tahanTampil){a.innerHTML=vSukses();S.tahanTampil=true}return}
+  if(!S.u){n.hidden=true;a.innerHTML=vAuth();if(mode==="kode")setTimeout(()=>{const k=$("#kd");if(k){k.focus();otpGambar()}tickHitung()},60);return}
+  if(!S.me||!S.me.aktif){n.hidden=true;const t=!S.me?["Akun belum terdaftar","Email ini belum ada di daftar santri. Hubungi Bendahara."]:S.me.menunggu?["Menunggu persetujuan","Pendaftaranmu sudah diterima. Bendahara akan memeriksa dan mengaktifkan akunmu. Halaman ini berubah sendiri setelah disetujui."]:["Akun dinonaktifkan","Hubungi Bendahara untuk mengaktifkan kembali."];a.innerHTML=`<div class="k"><h2>${t[0]}</h2><p>${t[1]}</p><button class="b g" data-a="keluar">Keluar</button></div>`;return}
   const b=S.me.role==="bendahara",T=b?[["verif","Verifikasi"],["status","Status"],["kas","Kas"],["santri","Santri"],["ingat","Ingatkan"],["atur","Atur"]]:[["tagihan","Tagihan"],["dana","Dana"],["profil","Profil"]];
   if(!T.some(t=>t[0]===S.tab))S.tab=T[0][0];
   n.hidden=false;n.innerHTML=T.map(([k,l])=>`<button data-a="tab" data-v="${k}" class="${S.tab===k?"on":""}">${l}</button>`).join("");
@@ -148,6 +181,14 @@ function render(){
 }
 
 /* ---------- Aksi ---------- */
+function otpGambar(){const k=$("#kd");if(!k)return;const v=k.value.replace(/\D/g,""),f=document.activeElement===k;document.querySelectorAll(".ob").forEach((b,i)=>{b.textContent=v[i]||"";b.classList.toggle("isi",!!v[i]);b.classList.toggle("aktif",f&&i===Math.min(v.length,OTP_PANJANG-1))})}
+document.addEventListener("input",e=>{if(e.target.id==="kd"){e.target.value=e.target.value.replace(/\D/g,"").slice(0,OTP_PANJANG);otpGambar();pesan("");if(e.target.value.length===OTP_PANJANG)A.verifikasi()}});
+document.addEventListener("focusin",e=>{if(e.target.id==="kd")otpGambar()});
+document.addEventListener("focusout",e=>{if(e.target.id==="kd")otpGambar()});
+let tHit;
+function mulaiHitung(){S.sampai=Date.now()+60000;clearInterval(tHit);tHit=setInterval(tickHitung,1000);tickHitung()}
+function tickHitung(){const el=$("#hit"),b=$("#ulang");if(!el){clearInterval(tHit);return}const s=Math.max(0,Math.ceil((S.sampai-Date.now())/1000));el.textContent=s>0?"Kirim ulang kode dalam "+String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"):"";if(b)b.hidden=s>0}
+function vSukses(){return `<div class="suk"><div class="gw"><div class="ring"></div><svg width="84" height="84" viewBox="0 0 64 64" aria-hidden="true"><g class="gb"><path class="sh" d="M20 28v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#a3e635" stroke-width="5" stroke-linecap="round"/><rect x="12" y="28" width="40" height="29" rx="8" fill="#a3e635"/><circle cx="32" cy="41" r="4.2" fill="#10291c"/><rect x="30.4" y="43" width="3.2" height="7" rx="1.6" fill="#10291c"/></g></svg></div><h2>Terverifikasi</h2><p>Email kampusmu sudah dikonfirmasi. Menyiapkan akunmu...</p></div>`}
 const A={
   mode(el){mode=el.dataset.v;render()},
   tab(el){S.tab=el.dataset.v;S.edit=null;render()},
@@ -156,16 +197,33 @@ const A={
     if(!id||!pw)return pesan("Isi NIM/email dan sandi.");
     if(!id.includes("@")){const{data}=await sb.rpc("email_dari_nim",{p_nim:id});if(!data)return pesan("NIM tidak ditemukan.");email=data}
     const{error}=await sb.auth.signInWithPassword({email,password:pw});
-    if(error)pesan(/confirm/i.test(error.message)?"Email belum diverifikasi. Cek kotak masuk kampus.":"NIM/email atau sandi salah.");
+    if(error){if(/confirm/i.test(error.message)){S.verif=email;mode="kode";render();mulaiHitung();sb.auth.resend({type:"signup",email});info("Email belum diverifikasi. Kode baru dikirim.")}else pesan("NIM/email atau sandi salah.")}
   },
   async daftar(){
-    const email=$("#id").value.trim().toLowerCase(),pw=$("#pw").value;
-    if(!email.includes("@"))return pesan("Daftar memakai email kampus lengkap.");
+    const email=$("#id").value.trim().toLowerCase(),pw=$("#pw").value,nama=$("#nm").value.trim(),nim=$("#ni").value.trim(),wa=$("#wa").value.trim();
+    if(!nama||!nim)return pesan("Isi nama lengkap dan NIM.");
+    if(!email.includes("@"))return pesan("Isi email kampus lengkap.");
     if(pw.length<8)return pesan("Sandi minimal 8 karakter.");
-    const{data,error}=await sb.auth.signUp({email,password:pw});
-    if(error)return pesan("Pendaftaran ditolak. Pastikan memakai @student.unu-jogja.ac.id dan sudah didaftarkan Bendahara.");
-    if(!data.session){mode="masuk";render();info("Cek email kampusmu, klik tautan verifikasi, lalu masuk.")}
+    const{data,error}=await sb.auth.signUp({email,password:pw,options:{data:{nama,nim,wa}}});
+    if(error)return pesan(/rate|limit/i.test(error.message)?"Terlalu banyak percobaan. Coba lagi beberapa menit lagi.":"Pendaftaran ditolak. Pastikan memakai email kampus @student.unu-jogja.ac.id.");
+    if(data.user&&data.user.identities&&data.user.identities.length===0)return pesan("Email ini sudah terdaftar. Silakan masuk.");
+    if(data.session)return;
+    S.verif=email;mode="kode";render();mulaiHitung();info("Kode verifikasi dikirim ke email kampusmu.");
   },
+  async verifikasi(){
+    const el=$("#kd"),token=el?el.value.trim():"";
+    if(token.length<OTP_PANJANG)return pesan("Lengkapi "+OTP_PANJANG+" digit kode.");
+    if(S.cek)return;S.cek=true;S.tahan=true;
+    const{error}=await sb.auth.verifyOtp({email:S.verif,token,type:"signup"});
+    S.cek=false;
+    if(error){S.tahan=false;pesan("Kode salah atau sudah kedaluwarsa.");const o=$("#otp");if(o){o.classList.add("salah");setTimeout(()=>o.classList.remove("salah"),500)}el.value="";otpGambar();return}
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    S.tahanTampil=false;render();
+    setTimeout(()=>{S.tahan=false;S.tahanTampil=false;render()},2800);
+  },
+  async kirimUlang(){const{error}=await sb.auth.resend({type:"signup",email:S.verif});if(error)return info("Gagal kirim ulang: "+error.message);mulaiHitung();info("Kode baru dikirim.")},
+  async setujui(el){const{error}=await sb.from("roster").update({aktif:true,menunggu:false}).eq("email",el.dataset.v);info(error?error.message:"Santri disetujui.");load()},
+  async abaikan(el){const{error}=await sb.from("roster").update({menunggu:false}).eq("email",el.dataset.v);info(error?error.message:"Pendaftar diabaikan.");load()},
   async keluar(){S.me=null;await sb.auth.signOut()},
   pilih(el){const b=el.dataset.v;S.pilih.has(b)?S.pilih.delete(b):S.pilih.add(b);render()},
   async kirim(){
@@ -192,13 +250,13 @@ const A={
   async hapusK(el){if(!confirm("Hapus pengeluaran ini?"))return;const{error}=await sb.from("pengeluaran").delete().eq("id",el.dataset.v);info(error?error.message:"Dihapus.");load()},
   async simpanS(){
     const em=$("#se").value.trim().toLowerCase(),o={email:em,nama:$("#sn").value.trim(),nim:$("#si").value.trim()||null,wa:$("#sw").value.trim()||null,
-      mulai:($("#sm").value||ym(new Date()).slice(0,7))+"-01",role:$("#sr").value,aktif:$("#sa").checked};
+      mulai:($("#sm").value||ym(new Date()).slice(0,7))+"-01",role:$("#sr").value,aktif:$("#sa").checked,menunggu:false};
     if(!em||!o.nama)return info("Email dan nama wajib diisi.");
     const{error}=await sb.from("roster").upsert(o,{onConflict:"email"});
     if(error)return info(error.message);S.edit=null;info("Tersimpan.");load();
   },
   async simpanAtur(){
-    const o={nama_pondok:$("#an").value,nama_bendahara:$("#ab").value,iuran:+$("#ai").value,saldo_awal:+$("#as").value,jatuh_tempo_hari:+$("#aj").value,tpl_tagih:$("#at").value};
+    const o={nama_pondok:$("#an").value,nama_bendahara:$("#ab").value,iuran:+$("#ai").value,saldo_awal:+$("#as").value,jatuh_tempo_hari:+$("#aj").value,tpl_tagih:$("#at").value,daftar_otomatis:$("#ao").checked};
     const{error}=await sb.from("settings").update(o).eq("id",1);info(error?error.message:"Pengaturan tersimpan.");load();
   }
 };
@@ -206,6 +264,6 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(e
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pw"){const b=document.querySelector('[data-a="masuk"],[data-a="daftar"]');if(b)b.click()}});
 
 /* ---------- Mulai ---------- */
-sb.auth.onAuthStateChange((_e,session)=>{S.u=session?.user||null;setTimeout(()=>{if(S.u){langganan();load()}else{if(S.ch){sb.removeChannel(S.ch);S.ch=null}render()}},0)});
+sb.auth.onAuthStateChange((_e,session)=>{S.u=session?.user||null;setTimeout(()=>{if(S.u){mode="masuk";langganan();load()}else{if(S.ch){sb.removeChannel(S.ch);S.ch=null}render()}},0)});
 render();
 </script></body></html>
