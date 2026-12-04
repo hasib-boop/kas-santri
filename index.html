@@ -46,6 +46,31 @@ nav button{flex:1;border:0;background:none;color:var(--mu);font-weight:700;font-
 @keyframes cincin{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.35);opacity:0}}
 @keyframes muncul{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.sh{animation:none;transform:translateY(-8px) rotate(-34deg)}.ring,.gb,.suk h2,.suk p,.otp.salah{animation:none}.suk h2,.suk p{opacity:1}}
+.sc{position:relative;margin:-20px -16px 0;height:300px;overflow:hidden;background:#0b2217}
+.sc svg{display:block;width:100%;height:100%}
+.id{position:absolute;left:20px;right:20px;top:24px;display:flex;gap:12px;align-items:center;color:#fff}
+.id b{display:block;font-size:17px;line-height:1.25;max-width:240px;margin-top:4px;animation:muncul .6s 1.3s backwards}
+.id .tag{animation:muncul .6s 1.3s backwards}
+.lg{width:58px;height:58px;flex:none;border-radius:17px;background:var(--ak);color:var(--nv);font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;overflow:hidden;animation:jatuh .8s .9s cubic-bezier(.3,1.6,.5,1) backwards}
+.lg img{width:100%;height:100%;object-fit:contain}
+.sheet{position:relative;background:var(--pn);border-radius:28px 28px 0 0;margin:-14px -16px 0;padding:24px 20px 30px;box-shadow:0 -10px 30px rgba(8,23,15,.18);animation:naikSheet .7s 1.5s cubic-bezier(.2,.8,.2,1) backwards}
+.sheet h2{margin:0 0 6px;font-size:24px}
+.bt{animation:kerlip 2.8s ease-in-out infinite alternate}
+.ms{animation:naikMs 1s .3s cubic-bezier(.2,.8,.2,1) backwards}
+.jd{animation:nyala .8s 1.3s backwards}
+.bl{animation:terbit 1.3s .2s ease-out backwards}
+.sn{animation:jalan 2.1s .9s cubic-bezier(.3,.6,.4,1) backwards}
+.sn .bb{animation:ayun .42s ease-in-out infinite alternate}
+@keyframes kerlip{from{opacity:.15}to{opacity:1}}
+@keyframes naikMs{from{transform:translateY(80px);opacity:0}}
+@keyframes nyala{from{opacity:0}}
+@keyframes terbit{from{transform:translate(-50px,100px);opacity:0}}
+@keyframes jalan{from{transform:translateX(-190px)}}
+@keyframes ayun{to{transform:translateY(-2px)}}
+@keyframes jatuh{from{transform:translateY(-34px) scale(.6);opacity:0}}
+@keyframes naikSheet{from{transform:translateY(70px);opacity:0}}
+.noanim .ms,.noanim .jd,.noanim .bl,.noanim .sn,.noanim .sn .bb,.noanim .lg,.noanim .id b,.noanim .id .tag,.sheet.noanim{animation:none}
+@media (prefers-reduced-motion:reduce){.ms,.jd,.bl,.sn,.sn .bb,.lg,.id b,.id .tag,.sheet,.bt{animation:none}.bt{opacity:.8}}
 </style></head>
 <body><main id="app"></main><nav id="nav" hidden></nav><div id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
@@ -54,6 +79,8 @@ nav button{flex:1;border:0;background:none;color:var(--mu);font-weight:700;font-
 const SB_URL="https://iirssutilikqhpxchqmx.supabase.co", SB_KEY="sb_publishable_WeIu3S-7KsTXabdw6DlnTw_45r1tm8a";
 /* ================================================================== */
 const sb=supabase.createClient(SB_URL,SB_KEY);
+/* PROFIL PONDOK: ganti nama/motto, dan isi logo dengan alamat gambar atau data:image/... bila sudah ada */
+const PROFIL={nama:"Pondok Pesantren Mahasiswa UNU Yogyakarta",singkat:"UNU",logo:""};
 const OTP_PANJANG=6; // samakan dengan Supabase > Authentication > Sign In / Providers > Email > Email OTP length
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rp=n=>"Rp"+Number(n||0).toLocaleString("id-ID"),BLN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
@@ -91,15 +118,30 @@ function langganan(){
 }
 
 /* ---------- Tampilan ---------- */
+function heroAnim(ap){
+  const bt=[[34,28],[86,16],[148,40],[236,20],[298,46],[334,14],[58,76],[272,70],[196,12]].map(([x,y],i)=>`<circle class="bt" cx="${x}" cy="${y}" r="1.7" fill="#f6e7b4" style="animation-delay:${(i*.37).toFixed(2)}s"/>`).join("");
+  const logo=PROFIL.logo?`<img src="${esc(PROFIL.logo)}" alt="Logo ${esc(PROFIL.nama)}">`:esc(PROFIL.singkat);
+  return `<div class="sc${ap?"":" noanim"}"><svg viewBox="0 0 360 262" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Siluet masjid saat fajar">
+<defs><linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2217"/><stop offset=".62" stop-color="#1c5a3b"/><stop offset="1" stop-color="#e9c46a"/></linearGradient></defs>
+<rect width="360" height="262" fill="url(#lf)"/>${bt}
+<g class="bl"><path d="M318 96a15 15 0 1 0 14 20a12 12 0 1 1-14-20z" fill="#f6e7b4"/></g>
+<g class="ms" fill="#0a1c13"><rect x="92" y="122" width="14" height="118"/><path d="M92 122l7-16 7 16z"/><rect x="97" y="100" width="4" height="8"/>
+<rect x="254" y="122" width="14" height="118"/><path d="M254 122l7-16 7 16z"/><rect x="259" y="100" width="4" height="8"/>
+<rect x="116" y="176" width="128" height="64"/><path d="M130 176a50 50 0 0 1 100 0z"/><rect x="178.8" y="118" width="2.4" height="12"/>
+<path d="M116 178a16 16 0 0 1 32 0z"/><path d="M212 178a16 16 0 0 1 32 0z"/>
+<g class="jd" fill="#f6c453"><rect x="134" y="196" width="8" height="14" rx="4"/><rect x="176" y="194" width="8" height="30" rx="4"/><rect x="218" y="196" width="8" height="14" rx="4"/><rect x="95" y="156" width="4" height="8"/><rect x="257" y="156" width="4" height="8"/></g></g>
+<g class="sn"><g class="bb"><circle cx="146" cy="212" r="5" fill="#e8b98a"/><rect x="141" y="205" width="10" height="4.5" rx="1.8" fill="#10291c"/><rect x="140" y="217" width="12" height="12" rx="3" fill="#f1f5f0"/><path d="M139 229h14l2 11h-18z" fill="#2f7d55"/></g></g>
+<rect y="240" width="360" height="22" fill="#08170f"/></svg>
+<div class="id"><div class="lg">${logo}</div><div><span class="tag">Kas Santri</span><b>${esc(PROFIL.nama)}</b></div></div></div>`}
 function vAuth(){
-  const hero=`<div class="hero"><span class="tag">UNU Yogyakarta</span><h1>Kas Santri</h1><p>Masuk atau daftar dengan email kampus @student.unu-jogja.ac.id</p></div>`;
   if(mode==="kode")return `<div class="dk"><div class="ik"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#10291c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></div>
 <h2>Konfirmasi</h2><p class="m">Masukkan kode ${OTP_PANJANG} digit yang dikirim ke <b style="color:#fff">${esc(S.verif)}</b>. Cek juga folder spam.</p>
 <div class="otp" id="otp">${Array.from({length:OTP_PANJANG},(_,i)=>`<span class="ob" data-i="${i}"></span>`).join("")}<input id="kd" class="oi" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="${OTP_PANJANG}" aria-label="Kode verifikasi"></div>
 <p id="err" role="alert"></p><p id="hit" class="m" style="margin:8px 0 0"></p><button id="ulang" class="tl" data-a="kirimUlang" hidden>Kirim ulang kode</button>
 <button class="b" data-a="verifikasi">Verifikasi</button><button class="b g" data-a="mode" data-v="masuk">Kembali</button></div>`;
   const m=mode==="masuk";
-  return hero+`<div class="k"><h2>${m?"Masuk":"Daftar santri baru"}</h2>
+  const ap=!S.introSelesai;if(ap)setTimeout(()=>{S.introSelesai=true},3400);
+  return heroAnim(ap)+`<div class="sheet${ap?"":" noanim"}"><h2>${m?"Selamat datang":"Daftar santri baru"}</h2><p class="m" style="margin:0 0 4px">${m?"Masuk untuk melihat iuran dan kas pondok.":"Isi data dirimu, lalu verifikasi lewat email kampus."}</p>
 ${m?"":`<label>Nama lengkap<input id="nm" autocomplete="name"></label><label>NIM<input id="ni" inputmode="numeric"></label><label>WhatsApp (opsional, 08...)<input id="wa" inputmode="tel" autocomplete="tel"></label>`}
 <label>${m?"NIM atau email kampus":"Email kampus"}<input id="id" autocomplete="username" placeholder="nama@student.unu-jogja.ac.id"></label>
 <label>Sandi${m?"":" (minimal 8 karakter)"}<input id="pw" type="password" autocomplete="${m?"current-password":"new-password"}"></label>
