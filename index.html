@@ -80,19 +80,20 @@ p{margin:.35em 0}
   gap:10px;
   margin-bottom:16px;
 }
-.user-chip{display:flex;align-items:center;gap:10px}
+.user-chip{display:flex;align-items:center;gap:10px;min-width:0}
 .avatar{
-  width:42px;height:42px;border-radius:50%;
+  width:44px;height:44px;border-radius:50%;
   background:#0f1509;color:var(--lime);
   font-weight:800;font-size:15px;
   display:flex;align-items:center;justify-content:center;
   overflow:hidden;flex:none;
-  border:2px solid rgba(15,21,9,.15);
+  border:2px solid rgba(15,21,9,.2);
 }
 .avatar img{width:100%;height:100%;object-fit:cover}
-.user-meta b{display:block;font-size:15px;font-weight:800;color:#0d1307;line-height:1.2}
-.user-meta span{display:block;font-size:12px;font-weight:600;color:rgba(13,19,7,.68)}
-.top-icons{display:flex;gap:8px}
+.user-meta{min-width:0}
+.user-meta b{display:block;font-size:14px;font-weight:800;color:#0d1307;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-meta span{display:block;font-size:11px;font-weight:700;color:rgba(13,19,7,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-icons{display:flex;gap:8px;flex:none}
 .ic-btn{
   width:38px;height:38px;border-radius:50%;
   background:#11170b;color:#fff;border:0;
@@ -238,42 +239,83 @@ nav button.mid{
 nav button.mid span{display:none}
 nav button.mid.on{background:#0b1006;color:#fff}
 
-/* Auth / Welcome Redesign (Bersih tanpa animasi masjid lama) */
+/* Auth / Welcome Redesign + Identitas Resmi UNU Jogja */
 .auth-wrap{padding-top:6px}
 .auth-hero{
   background:linear-gradient(165deg,#c7fb48 0%,#9fda1c 100%);
   color:#0d1307;
   border-radius:30px;
-  padding:22px 20px 24px;
+  padding:20px 18px 22px;
   margin-top:8px;
   position:relative;
   box-shadow:0 18px 38px rgba(182,240,52,.16);
 }
-.auth-brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.auth-brand{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
 .brand-pill{
   display:inline-flex;align-items:center;gap:10px;
   background:#10160a;color:#f5f9ef;
   padding:6px 14px 6px 6px;border-radius:999px;
-  font-size:13px;font-weight:700;
+  font-size:12px;font-weight:700;
 }
 .brand-logo{
-  width:32px;height:32px;border-radius:50%;
-  background:var(--lime);color:#0d1307;
-  font-weight:800;font-size:12px;
+  width:34px;height:34px;border-radius:50%;
+  background:#0a0d07;color:var(--lime);
+  font-weight:800;font-size:11px;
   display:flex;align-items:center;justify-content:center;overflow:hidden;
+  border:1px solid rgba(182,240,52,.35);
 }
 .brand-logo img{width:100%;height:100%;object-fit:cover}
 .year-pill{
-  background:rgba(16,22,10,.12);color:#0d1307;
-  padding:5px 12px;border-radius:999px;
-  font-size:12px;font-weight:800;
+  background:#10160a;color:var(--lime);
+  padding:5px 11px;border-radius:999px;
+  font-size:11px;font-weight:800;white-space:nowrap;
 }
-.auth-hero h1{font-size:26px;line-height:1.2;margin:0 0 6px;color:#0b1006}
-.auth-hero p{font-size:13px;font-weight:600;color:rgba(13,19,7,.75);margin:0}
+.id-banner{
+  background:#0a0d07;
+  color:#ffffff;
+  border-radius:20px;
+  padding:12px 14px;
+  border:1px solid rgba(182,240,52,.28);
+  margin-bottom:14px;
+}
+.id-banner-top{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.id-banner-crop{
+  width:100%;
+  max-height:76px;
+  border-radius:12px;
+  overflow:hidden;
+  background:#050704;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:10px;
+  border:1px solid rgba(255,255,255,.08);
+}
+.id-banner-crop img{
+  width:100%;
+  height:76px;
+  object-fit:cover;
+  object-position:top center;
+  display:block;
+}
+.id-title-main{font-size:13px;font-weight:800;letter-spacing:.03em;color:#fff;line-height:1.25}
+.id-title-sub{font-size:11px;font-weight:600;color:#d6e2cb;line-height:1.3;margin-top:2px}
+.id-handle{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:8px;padding:3px 9px;border-radius:999px;
+  background:rgba(182,240,52,.14);color:var(--lime);
+  font-size:11px;font-weight:700;
+}
+.auth-hero h1{font-size:22px;line-height:1.2;margin:0 0 4px;color:#0b1006}
+.auth-hero p{font-size:13px;font-weight:600;color:rgba(13,19,7,.78);margin:0}
 .auth-switch{
   display:grid;grid-template-columns:1fr 1fr;gap:6px;
   background:rgba(13,19,7,.12);padding:4px;border-radius:999px;
-  margin-top:18px;
+  margin-top:16px;
 }
 .auth-switch button{
   border:0;border-radius:999px;padding:9px 12px;
@@ -324,8 +366,13 @@ nav button.mid.on{background:#0b1006;color:#fff}
 const SB_URL="https://iirssutilikqhpxchqmx.supabase.co", SB_KEY="sb_publishable_WeIu3S-7KsTXabdw6DlnTw_45r1tm8a";
 /* ================================================================== */
 const sb=supabase.createClient(SB_URL,SB_KEY);
-/* PROFIL PONDOK: ganti nama/motto, dan isi logo dengan alamat gambar atau data:image/... bila sudah ada */
-const PROFIL={nama:"Pondok Pesantren Mahasiswa UNU Yogyakarta",singkat:"UNU",logo:""};
+/* PROFIL PONDOK: menggunakan identitas resmi TEMPLATE SG UNU.jpg */
+const PROFIL={
+  nama:"Pondok Pesantren Mahasiswa Universitas Nahdlatul Ulama Yogyakarta",
+  singkat:"UNU",
+  handle:"@ponpesunujogja",
+  logo:"TEMPLATE SG UNU.jpg"
+};
 const OTP_PANJANG=6;
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rp=n=>"Rp"+Number(n||0).toLocaleString("id-ID"),BLN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
@@ -365,9 +412,9 @@ function langganan(){
 
 /* ---------- Komponen Header Fintech ---------- */
 function topHeader(title,amount,badge,sub,actions){
-  const logo=PROFIL.logo?`<img src="${esc(PROFIL.logo)}" alt="Logo">`:inisial(S.me?.nama||PROFIL.singkat);
+  const logo=PROFIL.logo?`<img src="${esc(PROFIL.logo)}" alt="Logo ${esc(PROFIL.nama)}">`:inisial(S.me?.nama||PROFIL.singkat);
   const uname=S.me?.nama||PROFIL.nama;
-  const subUser=S.me?.nim?"NIM "+S.me.nim:PROFIL.singkat+" Yogyakarta";
+  const subUser=S.me?.nim?`NIM ${S.me.nim} · ${PROFIL.handle}`:`${PROFIL.singkat} Yogyakarta · ${PROFIL.handle}`;
   return `<div class="top-lime">
     <div class="topbar">
       <div class="user-chip">
@@ -392,7 +439,7 @@ function topHeader(title,amount,badge,sub,actions){
   </div>`;
 }
 
-/* ---------- Tampilan Auth / Welcome (Model Baru) ---------- */
+/* ---------- Tampilan Auth / Welcome + Identitas UNU Jogja ---------- */
 function vAuth(){
   if(mode==="kode")return `<div class="dk"><div class="ik"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0d1307" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></div>
 <h2>Konfirmasi Email</h2><p class="m">Masukkan kode ${OTP_PANJANG} digit yang dikirim ke <b style="color:var(--tx)">${esc(S.verif)}</b>. Cek juga folder spam.</p>
@@ -400,15 +447,26 @@ function vAuth(){
 <p id="err" role="alert"></p><p id="hit" class="m" style="margin:8px 0 0"></p><button id="ulang" class="tl" data-a="kirimUlang" hidden>Kirim ulang kode</button>
 <button class="b" data-a="verifikasi">Verifikasi</button><button class="b g" data-a="mode" data-v="masuk">Kembali</button></div>`;
   const m=mode==="masuk";
-  const logo=PROFIL.logo?`<img src="${esc(PROFIL.logo)}" alt="Logo">`:esc(PROFIL.singkat);
+  const logo=PROFIL.logo?`<img src="${esc(PROFIL.logo)}" alt="Identitas ${esc(PROFIL.nama)}">`:esc(PROFIL.singkat);
   return `<div class="auth-wrap">
     <div class="auth-hero">
       <div class="auth-brand">
         <div class="brand-pill"><div class="brand-logo">${logo}</div><span>Kas Santri</span></div>
-        <span class="year-pill">UNU Jogja</span>
+        <span class="year-pill">${esc(PROFIL.handle)}</span>
       </div>
-      <h1>${esc(PROFIL.nama)}</h1>
-      <p>${m?"Portal transparansi iuran & kas pondok santri.":"Daftarkan akun santri baru dengan email kampus."}</p>
+      <div class="id-banner">
+        ${PROFIL.logo?`<div class="id-banner-crop"><img src="${esc(PROFIL.logo)}" alt="Header Resmi ${esc(PROFIL.nama)}"></div>`:""}
+        <div class="id-banner-top">
+          <div class="brand-logo">${logo}</div>
+          <div>
+            <div class="id-title-main">PONDOK PESANTREN MAHASISWA</div>
+            <div class="id-title-sub">Universitas Nahdlatul Ulama Yogyakarta</div>
+          </div>
+        </div>
+        <div class="id-handle"><span>◈</span><span>${esc(PROFIL.handle)}</span></div>
+      </div>
+      <h1>${m?"Selamat datang":"Daftar santri baru"}</h1>
+      <p>${m?"Sistem pencatatan iuran & kas pondok santri.":"Daftarkan akun santri baru dengan email kampus."}</p>
       <div class="auth-switch">
         <button class="${m?"act":""}" data-a="mode" data-v="masuk">Masuk</button>
         <button class="${!m?"act":""}" data-a="mode" data-v="daftar">Daftar Santri</button>
@@ -464,7 +522,8 @@ function vDana(){
 
 function vProfil(){
   return topHeader("Akun Santri",esc(S.me.nama),S.me.role.toUpperCase(),esc(S.me.email),"")+
-  `<div class="k"><div class="row"><span class="m">Nama Lengkap</span><b>${esc(S.me.nama)}</b></div>
+  `<div class="k"><div class="row"><span class="m">Pondok</span><b>${esc(PROFIL.nama)}</b></div>
+  <div class="row"><span class="m">Nama Lengkap</span><b>${esc(S.me.nama)}</b></div>
   <div class="row"><span class="m">Email Kampus</span><b>${esc(S.me.email)}</b></div>
   <div class="row"><span class="m">NIM</span><b>${esc(S.me.nim||"-")}</b></div>
   <div class="row"><span class="m">WhatsApp</span><b>${esc(S.me.wa||"-")}</b></div>
