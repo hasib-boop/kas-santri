@@ -1,343 +1,128 @@
-<!doctype html>
-<html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d1208"><title>Keuangan Santri UNU Yogyakarta</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keuangan Santri UNU Yogyakarta</title>
 <style>
 :root{
-  --bg:#0d1208;
-  --pn:#151c0e;
-  --pn2:#1c2513;
-  --lime:#b6f034;
-  --lime2:#99d918;
-  --lime-soft:#d9fc82;
-  --tx:#f5f9ef;
-  --mu:#8f9e80;
-  --ln:#25311a;
-  --ok:#1b3814;
-  --ok-t:#96f056;
-  --wn:#36290f;
-  --wt:#f6c453;
-  --bd:#3b1814;
-  --bt:#ff8978;
+  --bg:#0d1307;--pn:#161f0e;--pn2:#1e2914;--ln:#2c3a1f;
+  --lime:#b6f034;--lime2:#9cd61c;--tx:#f3f7ee;--mu:#8f9e80;
+  --ok:#1c3314;--ok-t:#a8f052;--w:#382a10;--w-t:#ffd06b;--d:#3a1919;--d-t:#ff8978;--bt:#ff6b5b;
 }
-*{box-sizing:border-box}
-button,input,select,textarea{font:inherit}
-body{
-  margin:0;
-  background:radial-gradient(ellipse at 50% 0%,#263814 0%,var(--bg) 42%);
-  color:var(--tx);
-  font:500 15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;
-  padding-bottom:112px;
-  min-height:100dvh;
-}
-main{max-width:480px;margin:0 auto;padding:0 16px 24px}
-h1{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:18px 0 6px}
-h2{font-size:17px;font-weight:700;letter-spacing:-.01em;margin:20px 0 10px}
-p{margin:.35em 0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--tx);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+body{padding-bottom:84px}
+main{max-width:480px;margin:0 auto;padding:14px 16px 24px}
+h1{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:4px 0 8px}
+h2{font-size:16px;font-weight:700;letter-spacing:-.01em;margin:10px 0 8px}
 .m{color:var(--mu);font-size:13px}
+.k{background:var(--pn);border:1px solid var(--ln);border-radius:20px;padding:16px;margin:12px 0}
+.k.hl{border-color:rgba(182,240,52,.45);background:linear-gradient(180deg,rgba(182,240,52,.08),var(--pn))}
+.k.wn-box{border-color:rgba(255,208,107,.45);background:linear-gradient(180deg,rgba(255,208,107,.08),var(--pn))}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.row:last-child{border-bottom:0;padding-bottom:0}
+.row:first-child{padding-top:0}
+.tx-left{display:flex;gap:11px;align-items:center;min-width:0}
+.tx-ic{width:40px;height:40px;border-radius:14px;background:var(--pn2);color:var(--lime);display:grid;place-items:center;font-weight:800;flex:none}
+.tx-ic.out{color:var(--bt)}
+.tx-title{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin:16px 0 6px}
+.sec-head h2{margin:0}
+.pill-link{border:1px solid var(--ln);background:var(--pn);color:var(--lime);font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;cursor:pointer}
+.p{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;text-transform:capitalize}
+.p.ok{background:var(--ok);color:var(--ok-t)}
+.p.w{background:var(--w);color:var(--w-t)}
+.p.d{background:var(--d);color:var(--d-t)}
 
-/* Top Lime Header Container */
-.top-lime{
-  position:relative;
-  margin:0 -16px 26px;
-  padding:18px 18px 26px;
-  background:linear-gradient(170deg,#c5fa46 0%,#a6e222 100%);
-  color:#0e1408;
-  border-radius:0 0 34px 34px;
-  box-shadow:0 18px 40px rgba(182,240,52,.15);
-}
-.top-lime::after{
-  content:"";
-  position:absolute;
-  left:50%;
-  bottom:-11px;
-  transform:translateX(-50%);
-  width:42px;
-  height:22px;
-  background:#a6e222;
-  border-radius:0 0 22px 22px;
-  box-shadow:inset 0 -3px 6px rgba(0,0,0,.08);
-}
-.top-lime::before{
-  content:"⌄";
-  position:absolute;
-  left:50%;
-  bottom:-8px;
-  transform:translateX(-50%);
-  z-index:2;
-  color:#0e1408;
-  font-size:14px;
-  font-weight:800;
-  line-height:1;
-}
+/* Buttons & Inputs */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:13px 16px;margin-top:12px;border:0;border-radius:14px;background:var(--lime);color:#0d1307;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;text-align:center}
+.b:active{transform:scale(.99)}
+.b:disabled{opacity:.5;cursor:not-allowed}
+.b.g{background:var(--pn2);color:var(--tx);border:1px solid var(--ln)}
+.b.s{width:auto;padding:7px 12px;font-size:12px;margin:4px 6px 0 0;border-radius:10px}
+.tl{border:0;background:none;color:var(--lime);font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:6px 0;display:inline-block}
+label{display:block;font-size:13px;font-weight:600;color:var(--mu);margin-top:12px}
+input,select,textarea{width:100%;margin-top:5px;padding:12px 13px;border-radius:13px;border:1px solid var(--ln);background:#0a0f06;color:var(--tx);font:inherit;font-size:14px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lime)}
+input[type=checkbox]{width:auto;margin-right:8px;accent-color:var(--lime)}
+input[type=file]{padding:9px;font-size:13px}
+.pwf{position:relative}.pwf input{padding-right:42px}
+.eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);margin-top:2px;border:0;background:none;color:var(--mu);cursor:pointer;display:grid;place-items:center;padding:4px}
+.eye svg{width:18px;height:18px}
 
-/* Bar Profil Atas di dalam Area Lime */
-.topbar{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-bottom:16px;
-}
-.user-chip{display:flex;align-items:center;gap:10px;min-width:0}
-.avatar{
-  width:42px;height:42px;border-radius:50%;
-  background:#0f1509;color:var(--lime);
-  font-weight:800;font-size:15px;
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;flex:none;
-  border:2px solid rgba(15,21,9,.15);
-}
+/* Top Header Fintech */
+.top-lime{background:linear-gradient(165deg,#c7fb48,#9fda1c);color:#0d1307;border-radius:26px;padding:16px;margin-bottom:14px;box-shadow:0 16px 34px rgba(182,240,52,.14)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+.user-chip{display:flex;gap:10px;align-items:center;min-width:0}
+.avatar{width:42px;height:42px;border-radius:50%;background:#14240b;color:var(--lime);display:grid;place-items:center;font-weight:800;font-size:15px;overflow:hidden;flex:none}
 .avatar img{width:100%;height:100%;object-fit:cover}
 .user-meta{min-width:0}
-.user-meta b{display:block;font-size:15px;font-weight:800;color:#0d1307;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.user-meta span{display:block;font-size:12px;font-weight:600;color:rgba(13,19,7,.68)}
-.top-icons{display:flex;gap:8px;flex:none}
-.ic-btn{
-  width:38px;height:38px;border-radius:50%;
-  background:#11170b;color:#fff;border:0;
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;
-}
-.mode-pill{
-  height:38px;padding:0 12px;border-radius:999px;
-  background:#11170b;color:var(--lime);border:0;
-  font-size:12px;font-weight:800;
-  display:inline-flex;align-items:center;gap:6px;
-  cursor:pointer;
-}
+.user-meta b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-meta span{display:block;font-size:12px;opacity:.78;font-weight:600}
+.top-icons{display:flex;gap:6px;align-items:center;flex:none}
+.mode-pill{border:0;background:rgba(13,19,7,.12);color:#0d1307;font:inherit;font-size:12px;font-weight:800;padding:7px 11px;border-radius:999px;cursor:pointer}
+.ic-btn{width:34px;height:34px;border-radius:50%;border:0;background:rgba(13,19,7,.12);color:#0d1307;display:grid;place-items:center;cursor:pointer}
+.bal-card{background:rgba(255,255,255,.35);border-radius:20px;padding:14px 16px}
+.bal-head{display:flex;justify-content:space-between;font-size:12px;font-weight:700;opacity:.8}
+.bal-amt{font-size:30px;font-weight:800;letter-spacing:-.03em;margin:4px 0 8px}
+.bal-flow{display:flex;gap:14px;font-size:12px;font-weight:700;flex-wrap:wrap}
+.up{color:#125909}.dn-arr{color:#8f180c}
 
-/* Inner Balance Card */
-.bal-card{
-  background:#0d1c12;
-  border:1px solid rgba(255,255,255,.12);
-  border-radius:24px;
-  padding:20px 20px 18px;
-  color:#f5f9ef;
-  box-shadow:0 12px 28px rgba(10,18,8,.28);
-}
-.bal-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:#b8c7b0}
-.bal-amt{font-size:34px;font-weight:800;letter-spacing:-.03em;color:#ffffff;margin:6px 0 12px;line-height:1.1}
-.bal-flow{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:16px;
-  font-size:13px;
-  font-weight:700;
-  color:#e4efe0;
-}
-.bal-flow span{display:inline-flex;align-items:center;gap:5px}
-.bal-flow .up{color:#96f056}
-.bal-flow .dn-arr{color:#ff8978}
-
-/* Cards & List Items */
-.k{
-  background:var(--pn);
-  border:1px solid var(--ln);
-  border-radius:22px;
-  padding:16px;
-  margin:12px 0;
-}
-.k.hl{border-color:var(--lime);background:linear-gradient(180deg,#1c2812 0%,var(--pn) 100%)}
-.sec-head{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px}
-.sec-head h2{margin:0}
-.pill-link{
-  background:var(--pn2);border:1px solid var(--ln);color:var(--tx);
-  border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;
-  cursor:pointer;
-}
-
-.row{
-  display:flex;justify-content:space-between;gap:12px;align-items:center;
-  padding:12px 0;border-top:1px solid var(--ln);
-}
-.row:first-child{border:0;padding-top:2px}
-.row:last-child{padding-bottom:2px}
-.tx-left{display:flex;align-items:center;gap:12px;min-width:0}
-.tx-ic{
-  width:42px;height:42px;border-radius:50%;
-  background:#1d2814;color:var(--lime);
-  display:flex;align-items:center;justify-content:center;
-  flex:none;font-weight:800;font-size:15px;
-}
-.tx-ic.out{background:#291a16;color:var(--bt)}
-.tx-title{font-weight:700;font-size:14px;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-/* Status Pills */
-.p{display:inline-block;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;text-transform:capitalize}
-.ok{background:var(--ok);color:var(--ok-t)}
-.w{background:var(--wn);color:var(--wt)}
-.d{background:var(--bd);color:var(--bt)}
-
-/* Bulan Chips */
-.ch{display:flex;flex-wrap:wrap;gap:8px}
-.ch button{
-  border:1px solid var(--ln);background:var(--pn2);color:var(--tx);
-  border-radius:14px;padding:10px 14px;font-weight:700;font-size:13px;cursor:pointer;
-}
+/* Bill Banner & Chips */
+.bill-banner{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0}
+.bill-banner b{display:block;font-size:15px;margin-top:2px}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ch button{border:1px solid var(--ln);background:var(--pn2);color:var(--tx);font:inherit;font-size:13px;font-weight:700;padding:8px 13px;border-radius:12px;cursor:pointer}
 .ch button.on{background:var(--lime);color:#0d1307;border-color:var(--lime)}
-
-/* Ringkasan Tagihan Santri di Beranda */
-.bill-banner{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  background:var(--pn);border:1px solid var(--ln);border-radius:20px;
-  padding:14px 16px;margin:0 0 14px;
-}
-.bill-banner b{display:block;font-size:16px;color:var(--tx)}
-
-/* Kuitansi Digital Modal / Card */
-.kwt-box{
-  background:#f7faf3;color:#0d1307;
-  border-radius:24px;padding:22px 20px;margin:14px 0;
-  border:2px dashed #99d918;position:relative;
-}
-.kwt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1.5px solid #dce6d0;padding-bottom:12px;margin-bottom:12px}
-.kwt-stamp{
-  display:inline-block;border:2.5px solid #1e7e18;color:#1e7e18;
-  font-weight:800;font-size:13px;letter-spacing:2px;
-  padding:3px 10px;border-radius:8px;transform:rotate(-4deg);
-}
-.kwt-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:13px;border-bottom:1px solid #e7eee0}
-.kwt-row:last-of-type{border:0}
-.kwt-tot{background:#e7f7c8;border-radius:14px;padding:12px 14px;margin-top:12px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:16px}
-
-/* Form Inputs & Buttons */
-label{display:block;font-size:12px;font-weight:700;color:var(--mu);margin:12px 0 0}
-input,select,textarea{
-  display:block;width:100%;padding:12px 14px;
-  border:1px solid var(--ln);border-radius:14px;
-  background:#0f140a;color:var(--tx);margin-top:6px;
-}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lime)}
-input[type=checkbox]{display:inline-block;width:auto;margin-right:8px}
-
-.b{
-  display:block;width:100%;border:0;border-radius:999px;
-  padding:14px 18px;background:var(--lime);color:#0d1307;
-  font-weight:800;font-size:14px;cursor:pointer;margin:14px 0 0;
-  text-align:center;text-decoration:none;
-}
-.b.g{background:var(--pn2);color:var(--tx);border:1px solid var(--ln);font-weight:700}
-.b.s{width:auto;display:inline-block;padding:8px 14px;margin:4px 6px 0 0;font-size:13px}
 
 /* Table */
 table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:10px 4px;text-align:center;border-top:1px solid var(--ln)}
-td:first-child,th:first-child{text-align:left}
+th,td{padding:9px 6px;border-bottom:1px solid var(--ln);text-align:center}
+th:first-child,td:first-child{text-align:left;font-weight:600}
+th{color:var(--mu);font-size:12px}
 
-/* Bottom Floating Lime Dock */
-nav[hidden]{display:none!important}
-nav{
-  position:fixed;left:50%;transform:translateX(-50%);
-  bottom:calc(12px + env(safe-area-inset-bottom,0px));
-  width:min(448px,calc(100% - 28px));
-  background:linear-gradient(180deg,#ccf952 0%,#ade629 100%);
-  border-radius:30px;
-  padding:8px 10px;
-  display:flex;align-items:center;justify-content:space-around;
-  box-shadow:0 16px 36px rgba(0,0,0,.6);
-  z-index:20;
-}
-nav button{
-  flex:1;border:0;background:none;
-  color:rgba(14,20,8,.62);
-  font-weight:700;font-size:11px;
-  padding:6px 2px;border-radius:18px;
-  display:flex;flex-direction:column;align-items:center;gap:3px;
-  cursor:pointer;transition:all .15s;
-}
-nav button svg{width:19px;height:19px;stroke-width:2.1}
-nav button.on{color:#0b1006;font-weight:800}
-nav button.mid{
-  flex:none;width:52px;height:52px;border-radius:50%;
-  background:#11170b;color:var(--lime);
-  margin:-22px 4px 0;
-  box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 0 5px #b7ee35;
-  justify-content:center;padding:0;
-}
-nav button.mid span{display:none}
-nav button.mid.on{background:#0b1006;color:#fff}
+/* Bottom Nav */
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(13,19,7,.95);backdrop-filter:blur(10px);border-top:1px solid var(--ln);display:flex;justify-content:space-around;padding:8px 4px 10px;z-index:20}
+nav button{border:0;background:none;color:var(--mu);font:inherit;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:4px 8px;border-radius:12px}
+nav button svg{width:20px;height:20px;stroke-width:2}
+nav button.on{color:var(--lime)}
+nav button.mid svg{background:var(--lime);color:#0d1307;width:34px;height:34px;padding:7px;border-radius:50%;margin-top:-12px;box-shadow:0 6px 16px rgba(182,240,52,.35)}
 
-/* Auth / Welcome */
+/* Auth & OTP */
 .auth-wrap{padding-top:6px}
-.auth-hero{
-  background:linear-gradient(165deg,#c7fb48 0%,#9fda1c 100%);
-  color:#0d1307;
-  border-radius:30px;
-  padding:22px 20px 24px;
-  margin-top:8px;
-  position:relative;
-  box-shadow:0 18px 38px rgba(182,240,52,.16);
-}
-.auth-brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
-.brand-pill{
-  display:inline-flex;align-items:center;gap:10px;
-  background:#10160a;color:#f5f9ef;
-  padding:6px 14px 6px 6px;border-radius:999px;
-  font-size:13px;font-weight:700;
-}
-.brand-logo{
-  width:32px;height:32px;border-radius:50%;
-  background:var(--lime);color:#0d1307;
-  font-weight:800;font-size:12px;
-  display:flex;align-items:center;justify-content:center;overflow:hidden;
-}
-.brand-logo img{width:100%;height:100%;object-fit:contain;background:#fff;padding:3px;box-sizing:border-box}
-.auth-logo{display:block;width:84px;height:auto;background:#fff;border-radius:22px;padding:10px 12px;margin:18px 0 4px;box-shadow:0 8px 22px rgba(0,0,0,.18)}
-.sbc{display:flex;gap:8px;align-items:center;justify-content:center;border:0;border-radius:14px;background:var(--lime);color:#0d1307;font:inherit;font-weight:800;padding:12px;cursor:pointer;margin:6px 0}
-.year-pill{
-  background:rgba(16,22,10,.12);color:#0d1307;
-  padding:5px 12px;border-radius:999px;
-  font-size:12px;font-weight:800;
-}
-.auth-hero h1{font-size:26px;line-height:1.2;margin:0 0 6px;color:#0b1006}
-.auth-hero p{font-size:13px;font-weight:600;color:rgba(13,19,7,.75);margin:0}
-.auth-switch{
-  display:grid;grid-template-columns:1fr 1fr;gap:6px;
-  background:rgba(13,19,7,.12);padding:4px;border-radius:999px;
-  margin-top:18px;
-}
-.auth-switch button{
-  border:0;border-radius:999px;padding:9px 12px;
-  font-size:13px;font-weight:800;cursor:pointer;
-  background:transparent;color:rgba(13,19,7,.75);
-}
-.auth-switch button.act{background:#10160a;color:var(--lime)}
+.auth-hero{background:linear-gradient(165deg,#c7fb48,#9fda1c);color:#0d1307;border-radius:26px;padding:18px;margin-bottom:14px}
+.auth-brand{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.brand-pill{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px}
+.brand-logo{width:30px;height:30px;border-radius:9px;background:#0d1307;color:var(--lime);display:grid;place-items:center;font-weight:800;font-size:12px;overflow:hidden}
+.brand-logo img{width:100%;height:100%;object-fit:cover}
+.year-pill{background:rgba(13,19,7,.14);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800}
+.auth-logo{width:54px;height:54px;border-radius:14px;object-fit:cover;margin-bottom:8px;background:#fff;padding:3px}
+.auth-hero h1{font-size:20px;margin:2px 0 4px}
+.auth-hero p{font-size:13px;opacity:.82;font-weight:500}
+.auth-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(13,19,7,.12);padding:4px;border-radius:14px;margin-top:14px}
+.auth-switch button{border:0;background:none;color:#0d1307;font:inherit;font-size:13px;font-weight:800;padding:9px;border-radius:11px;cursor:pointer}
+.auth-switch button.act{background:#0d1307;color:var(--lime)}
+.sheet,.dk{background:var(--pn);border:1px solid var(--ln);border-radius:22px;padding:18px}
+#err{color:var(--bt);font-size:13px;font-weight:600;margin-top:10px}
+.ik{width:52px;height:52px;border-radius:16px;background:var(--lime);display:grid;place-items:center;margin-bottom:12px}
+.otp{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:16px 0 8px}
+.ob{height:50px;border-radius:13px;border:1.5px solid var(--ln);background:#0a0f06;display:grid;place-items:center;font-size:20px;font-weight:800}
+.ob.isi{border-color:var(--lime)}.ob.aktif{box-shadow:0 0 0 3px rgba(182,240,52,.25)}
+.oi{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0}
+.otp.salah .ob{border-color:var(--bt)}
+.suk{text-align:center;padding:48px 16px}.gw{position:relative;width:110px;height:110px;margin:0 auto 16px;display:grid;place-items:center}
+.ring{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(182,240,52,.35)}
 
-.sheet{
-  background:var(--pn);
-  border:1px solid var(--ln);
-  border-radius:28px;
-  padding:20px;
-  margin-top:14px;
-}
+/* Kuitansi Modal */
+.kwt-box{background:#f7faef;color:#0d1307;border-radius:20px;padding:18px;margin-bottom:12px;border:2px dashed #8db824}
+.kwt-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #d5e0be;padding-bottom:12px;margin-bottom:12px}
+.kwt-stamp{background:#183b0a;color:#b6f034;font-weight:800;font-size:12px;padding:4px 10px;border-radius:8px;letter-spacing:.06em}
+.kwt-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:13px;border-bottom:1px dotted #d5e0be}
+.kwt-tot{display:flex;justify-content:space-between;font-weight:800;font-size:16px;padding-top:12px;margin-top:4px}
 
-/* OTP & Verification */
-.dk{background:var(--pn);border:1px solid var(--ln);border-radius:28px;padding:24px 20px;margin:14px 0}
-.dk h2{font-size:24px;margin:14px 0 4px}
-.pwf{position:relative;margin-top:6px}.pwf input{margin-top:0;padding-right:50px}.eye{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;color:var(--mu);display:grid;place-items:center;cursor:pointer;border-radius:12px}.eye:hover,.eye[aria-pressed=true]{color:var(--lime)}.eye:focus-visible{outline:2px solid var(--lime)}.eye svg{width:20px;height:20px}
-.sheet .tl{background:none;border:0;color:var(--lime);font-weight:700;padding:10px 0 0;cursor:pointer;font-size:13px}
-.dk .tl{background:none;border:0;color:var(--lime);font-weight:700;padding:8px 0;cursor:pointer}
-.ik{width:56px;height:56px;border-radius:18px;background:var(--lime);display:flex;align-items:center;justify-content:center}
-.otp{position:relative;display:flex;gap:6px;margin:18px 0 4px}
-.ob{flex:1;max-width:46px;height:54px;border-radius:14px;background:#0f140a;border:1.5px solid var(--ln);color:var(--tx);font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.ob.isi{background:#1c2613}.ob.aktif{border-color:var(--lime);box-shadow:0 0 0 3px rgba(182,240,52,.2)}
-.oi{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;margin:0;background:none;color:transparent;caret-color:transparent}
-.otp.salah{animation:geser .4s}.otp.salah .ob{border-color:#ff8978}
-@keyframes geser{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
-
-.suk{background:var(--pn);border:1px solid var(--ln);border-radius:28px;padding:48px 20px;margin:14px 0;text-align:center;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.gw{position:relative;width:110px;height:110px;display:flex;align-items:center;justify-content:center}
-.ring{position:absolute;inset:0;border-radius:50%;border:3px solid var(--lime);opacity:0;animation:cincin 1.1s .4s ease-out both}
-.sh{transform-origin:20px 28px;animation:buka .9s .3s cubic-bezier(.3,.7,.3,1) both}
-@keyframes buka{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-8px) rotate(-34deg)}}
-@keyframes cincin{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.35);opacity:0}}
-
-#err{color:var(--bt);min-height:1.2em;font-size:13px;font-weight:600;margin-top:8px}
 #toast{
-  position:fixed;left:50%;bottom:92px;transform:translateX(-50%);
+  position:fixed;left:50%;bottom:82px;transform:translateX(-50%);
   background:#1f2a15;border:1px solid rgba(182,240,52,.4);color:var(--tx);
   padding:10px 18px;border-radius:999px;max-width:90%;display:none;
   font-size:13px;font-weight:600;z-index:30;box-shadow:0 10px 24px rgba(0,0,0,.5);
@@ -383,6 +168,7 @@ nav button.mid.on{background:#0b1006;color:#fff}
 .sbm{display:flex;gap:10px;align-items:center;padding:4px 8px 16px}.sbm b{display:block}.sbm small{color:var(--mu)}
 .sbn{display:flex;flex-direction:column;gap:4px}.sbn button,.sbg{display:flex;gap:12px;align-items:center;border:0;background:none;color:var(--mu);font:inherit;font-weight:700;padding:12px;border-radius:14px;cursor:pointer;text-align:left}
 .sbn button.on{background:var(--pn2);color:var(--lime)}.sbn svg{width:19px;height:19px;stroke-width:2}.sbg{margin-top:auto;border:1px solid var(--ln);justify-content:center}
+.sbc{border:0;background:var(--lime);color:#0d1307;font:inherit;font-weight:800;padding:12px;border-radius:14px;cursor:pointer;margin-bottom:8px}
 nav.p7 button{font-size:10px}
 @media(min-width:900px){
  body.pwide nav{display:none}body.pwide{padding-bottom:24px}.pw .sb{display:flex}
@@ -404,13 +190,31 @@ const BLNF=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","
 const ym=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-01",bl=b=>BLN[+b.slice(5,7)-1]+" "+b.slice(2,4),blf=b=>BLNF[+b.slice(5,7)-1]+" "+b.slice(0,4);
 const bulan6=()=>{const n=new Date();return[...Array(6)].map((_,i)=>ym(new Date(n.getFullYear(),n.getMonth()-5+i,1)))};
 const pill=(c,t)=>`<span class="p ${c}">${t}</span>`,sibuk=()=>document.activeElement?.matches("input,select,textarea");
-const S={u:null,me:null,st:{},iuran:[],bukti:[],keluar:[],dana:null,roster:[],tab:"",pilih:new Set(),edit:null,gantiMode:false,kwt:null,verifBaru:null};
+const S={u:null,me:null,st:{},iuran:[],bukti:[],keluar:[],dana:null,roster:[],tab:"",pilih:new Set(),edit:null,gantiMode:false,kwt:null,verifBaru:null,waAntre:null,busy:false};
 let mode="masuk",toastT;
 const info=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toastT);toastT=setTimeout(()=>e.style.display="none",3500)};
 const pesan=t=>{const e=$("#err");if(e)e.textContent=t};
 const nama=e=>S.roster.find(r=>r.email.toLowerCase()===e.toLowerCase())?.nama||e;
 const inisial=n=>(n||"U").trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
-const nomorWa=w=>{let d=String(w||"").replace(/\D/g,"");if(d.startsWith("0"))d="62"+d.slice(1);else if(d.startsWith("8"))d="62"+d;return d.length>=10?d:""};
+const nomorWa=w=>{let d=String(w||"").replace(/\D/g,"");if(d.startsWith("0"))d="62"+d.slice(1);else if(d.startsWith("8"))d="62"+d;return d.length>=10&&d.length<=15?d:""};
+
+/* Kompresi Foto Otomatis (Cepat & Hemat Kuota) */
+function kompresFoto(file,maxW=1080,q=0.78){
+  return new Promise((res,rej)=>{
+    const u=URL.createObjectURL(file),im=new Image();
+    im.onload=()=>{
+      URL.revokeObjectURL(u);
+      const scale=Math.min(1,maxW/Math.max(im.naturalWidth,im.naturalHeight));
+      const c=document.createElement("canvas");
+      c.width=Math.round(im.naturalWidth*scale);
+      c.height=Math.round(im.naturalHeight*scale);
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      c.toBlob(b=>b?res(b):rej(new Error("Gagal memproses foto")),"image/jpeg",q);
+    };
+    im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("Format foto tidak didukung"))};
+    im.src=u;
+  });
+}
 
 /* ---------- Data & realtime ---------- */
 async function load(){
@@ -430,7 +234,7 @@ function paint(){if(sibuk()){S.tunda=1;return}render()}
 document.addEventListener("focusout",()=>{if(S.tunda){S.tunda=0;setTimeout(()=>sibuk()?S.tunda=1:render(),150)}});
 function langganan(){
   if(S.ch)return;let t;
-  const r=()=>{clearTimeout(t);t=setTimeout(load,300)};
+  const r=()=>{clearTimeout(t);t=setTimeout(load,350)};
   S.ch=sb.channel("kas");
   ["roster","settings","bukti","iuran","pengeluaran"].forEach(tb=>S.ch.on("postgres_changes",{event:"*",schema:"public",table:tb},r));
   S.ch.subscribe();
@@ -461,6 +265,29 @@ function topHeader(title,amount,masukTxt,keluarTxt){
         <span><span class="up">▲</span> Masuk ${masukTxt}</span>
         <span><span class="dn-arr">▼</span> Keluar ${keluarTxt}</span>
       </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- Banner Jadwal Otomatis Tanggal 20 untuk Bendahara ---------- */
+function bannerJadwalTgl20(){
+  const jtHari=S.st.jatuh_tempo_hari||20;
+  const tglSkrg=new Date().getDate(),blnKey=bln0();
+  if(tglSkrg<jtHari||localStorage.getItem("ingat_tgl20")===blnKey)return "";
+  const rs=S.roster.filter(x=>x.role==="santri"&&x.aktif).map(r=>[r,tunggak(r)]).filter(x=>x[1].length);
+  if(!rs.length)return "";
+  const waList=rs.filter(([r])=>nomorWa(r.wa));
+  const emailList=rs.map(([r])=>r.email).filter(Boolean);
+  const mailAllHref=emailList.length?`mailto:?bcc=${encodeURIComponent(emailList.join(","))}&subject=${encodeURIComponent("Pengingat Tagihan Iuran Pondok - "+BLNF[new Date().getMonth()]+" "+new Date().getFullYear())}&body=${encodeURIComponent(pesanTagihMassal())}`:"";
+  return `<div class="k wn-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <b>⏰ Jadwal Tagih Tanggal ${jtHari}</b>
+      ${pill("w",rs.length+" Santri Nunggak")}
+    </div>
+    <p class="m" style="margin-top:6px">Pengingat bulanan otomatis siap dikirim ke <b>${rs.length} santri</b> yang belum membayar bulan ini.</p>
+    <div style="margin-top:8px">
+      ${waList.length?`<button class="b s" data-a="mulaiAntreWa">1-Klik Kirim WA Semua (${waList.length})</button>`:""}
+      ${mailAllHref?`<a class="b s g" data-a="tandaiTgl20" href="${mailAllHref}">1-Klik Kirim Email Semua (${emailList.length})</a>`:""}
     </div>
   </div>`;
 }
@@ -547,20 +374,20 @@ ${kotakOtp()}<p id="hit" class="m" style="margin:8px 0 0"></p><button id="ulang"
       </div>
       ${PROFIL.logo?`<img class="auth-logo" src="${esc(PROFIL.logo)}" alt="Logo UNU Yogyakarta">`:""}
       <h1>${esc(PROFIL.nama)}</h1>
-      <p>${m?"Portal transparansi iuran & kas pondok santri.":"Daftarkan akun santri baru dengan email kampus."}</p>
+      <p>${m?"Portal transparansi iuran & kas pondok santri.":"Daftarkan akun santri baru dengan email kampus & WhatsApp aktif."}</p>
       <div class="auth-switch">
         <button class="${m?"act":""}" data-a="mode" data-v="masuk">Masuk</button>
         <button class="${!m?"act":""}" data-a="mode" data-v="daftar">Daftar Santri</button>
       </div>
     </div>
     <div class="sheet">
-      ${m?"":`<label>Nama lengkap<input id="nm" autocomplete="name" placeholder="Nama sesuai SIAKAD"></label>
-      <label>NIM<input id="ni" inputmode="numeric" placeholder="Nomor Induk Mahasiswa"></label>
-      <label>WhatsApp (opsional)<input id="wa" inputmode="tel" autocomplete="tel" placeholder="08..."></label>`}
-      <label>${m?"NIM atau email kampus":"Email kampus"}<input id="id" autocomplete="username" placeholder="nama@student.unu-jogja.ac.id"></label>
-      <label>Sandi${m?"":" (minimal 8 karakter)"}${pwBox("pw",m?"current-password":"new-password")}</label>
+      ${m?"":`<label>Nama lengkap *<input id="nm" autocomplete="name" placeholder="Nama sesuai SIAKAD"></label>
+      <label>NIM *<input id="ni" inputmode="numeric" placeholder="Nomor Induk Mahasiswa"></label>
+      <label>Nomor WhatsApp Aktif *<input id="wa" type="tel" inputmode="tel" autocomplete="tel" required placeholder="Wajib diisi, contoh: 081234567890"></label>`}
+      <label>${m?"NIM atau email kampus":"Email kampus *"}<input id="id" autocomplete="username" placeholder="nama@student.unu-jogja.ac.id"></label>
+      <label>Sandi${m?"":" * (minimal 8 karakter)"}${pwBox("pw",m?"current-password":"new-password")}</label>
       ${m?`<button type="button" class="tl" data-a="mode" data-v="lupa">Lupa kata sandi?</button>`:""}
-      ${m?"":`<p class="m" style="margin-top:8px">Buat sandi khusus aplikasi ini (jangan gunakan sandi SIAKAD). Kode OTP dikirim ke email kampus.</p>`}
+      ${m?"":`<p class="m" style="margin-top:8px">No. WhatsApp aktif wajib diisi untuk pengiriman kuitansi lunas dan pengingat tagihan bulanan.</p>`}
       <p id="err" role="alert"></p>
       <button class="b" data-a="${m?"masuk":"daftar"}">${m?"Masuk":"Daftar Sekarang"}</button>
     </div>
@@ -586,10 +413,10 @@ function vTagihan(){
   <label>Metode<select id="mt"><option>Transfer bank</option><option>Tunai</option><option>E-wallet</option></select></label>
   <label>Foto bukti<input id="fl" type="file" accept="image/*"></label>
   <label>Catatan (opsional)<input id="ct" placeholder="Contoh: transfer a.n. ..."></label>
-  <button class="b" data-a="kirim">Kirim Bukti Pembayaran</button>`:`<p>Semua bulan sudah dibayar atau sedang diverifikasi. Jazakallah khairan!</p>`}</div>`;
+  <button class="b" data-a="kirim" ${S.busy?"disabled":""}>${S.busy?"Mengunggah...":"Kirim Bukti Pembayaran"}</button>`:`<p>Semua bulan sudah dibayar atau sedang diverifikasi. Jazakallah khairan!</p>`}</div>`;
 }
 
-/* 4A. TAB RIWAYAT PEMBAYARAN SANTRI (TERPISAH DARI PENGELUARAN PONDOK) */
+/* TAB RIWAYAT PEMBAYARAN SANTRI (TERPISAH DARI PENGELUARAN PONDOK) */
 function vRiwayat(){
   const me=S.me,d=S.dana||{};
   const riw=S.bukti.filter(x=>x.email===me.email);
@@ -613,7 +440,7 @@ function vRiwayat(){
   </div>`).join("")||`<p class="m">Belum ada riwayat pembayaran yang dikirim.</p>`}</div>`;
 }
 
-/* 2 & 4B. TAB TRANSPARANSI PENGELUARAN KEUANGAN PONDOK + BUKTI NOTA (TERPISAH) */
+/* TAB TRANSPARANSI PENGELUARAN KEUANGAN PONDOK + BUKTI NOTA (TERPISAH) */
 function vTransparansi(){
   const d=S.dana||{};
   const keluarTampil=S.keluar.filter(x=>x.tampil);
@@ -656,7 +483,7 @@ function vProfil(){
     <div class="row"><span class="m">NIM</span><b>${esc(me.nim||"-")}</b></div>
     <div class="row"><span class="m">Email Kampus</span><b style="font-size:13px">${esc(me.email)}</b></div>
     <div class="row"><span class="m">Mulai Ditagih</span><b>${me.mulai?blf(me.mulai):"-"}</b></div>
-    <label>Nomor WhatsApp<input id="p-wa" inputmode="tel" value="${esc(me.wa||"")}" placeholder="Contoh: 08123456789"></label>
+    <label>Nomor WhatsApp Aktif *<input id="p-wa" type="tel" inputmode="tel" value="${esc(me.wa||"")}" placeholder="Wajib diisi, contoh: 08123456789"></label>
     <button class="b" data-a="simpanProfilSantri">Simpan Data Diri</button>
   </div>
   <div class="k">
@@ -667,7 +494,7 @@ function vProfil(){
   <button class="b g" data-a="keluar">Keluar dari Akun</button>`;
 }
 
-/* 3. BENDAHARA: VERIFIKASI + KIRIM NOTA / KUITANSI OTOMATIS */
+/* BENDAHARA: VERIFIKASI + KIRIM NOTA / KUITANSI OTOMATIS */
 function vVerif(){
   const m=S.bukti.filter(x=>x.status==="menunggu"),d=S.dana||{};
   const vb=S.verifBaru?S.bukti.find(x=>x.id==S.verifBaru):null;
@@ -690,11 +517,12 @@ function vVerif(){
     </div>`;
   }
   return topHeader("Saldo kas pondok saat ini",rp(d.saldo),rp(d.masuk_bulan_ini),rp(d.keluar_bulan_ini))+
+  bannerJadwalTgl20()+
   kwtCard+
   `<div class="sec-head"><h2>Antrean Verifikasi</h2><span class="pill-link">${m.length} menunggu</span></div>`+
   (m.map(x=>`<div class="k"><div class="row"><div class="tx-left"><div class="tx-ic">↙</div><div><div class="tx-title">${esc(nama(x.email))}</div><span class="m">${x.bulan.map(bl).join(", ")} · ${x.metode}</span></div></div><b>${rp(x.jumlah)}</b></div>
   ${x.catatan?`<p class="m" style="margin-top:8px">Catatan: ${esc(x.catatan)}</p>`:""}
-  <div style="margin-top:10px">${x.file_path?`<button class="b s g" data-a="lihat" data-v="${esc(x.file_path)}">Lihat Foto</button>`:""}<button class="b s" data-a="terima" data-v="${x.id}">Terima & Terbitkan Nota</button><button class="b s g" data-a="tolak" data-v="${x.id}">Tolak</button></div></div>`).join("")||`<div class="k"><p class="m">Tidak ada bukti menunggu verifikasi.</p></div>`);
+  <div style="margin-top:10px">${x.file_path?`<button class="b s g" data-a="lihat" data-v="${esc(x.file_path)}">Lihat Foto</button>`:""}<button class="b s" data-a="terima" data-v="${x.id}" ${S.busy?"disabled":""}>Terima & Terbitkan Nota</button><button class="b s g" data-a="tolak" data-v="${x.id}" ${S.busy?"disabled":""}>Tolak</button></div></div>`).join("")||`<div class="k"><p class="m">Tidak ada bukti menunggu verifikasi.</p></div>`);
 }
 
 function vStatus(){
@@ -706,7 +534,7 @@ function vStatus(){
   <div class="k"><table><tr><th>Santri</th>${bs.map(b=>`<th>${bl(b)}</th>`).join("")}</tr>${rs.map(r=>`<tr><td>${esc(r.nama)}</td>${bs.map(b=>`<td>${c(r,b)}</td>`).join("")}</tr>`).join("")}</table><p class="m" style="margin-top:10px">✓ lunas · … menunggu · ✕ belum · – belum ditagih</p></div>`;
 }
 
-/* 1. BENDAHARA: KAS + UNGGAH FOTO / KAMERA BUKTI NOTA PENGELUARAN */
+/* BENDAHARA: KAS + UNGGAH FOTO / KAMERA BUKTI NOTA PENGELUARAN */
 function vKas(){
   const e=S.keluar.find(x=>x.id===S.edit)||{},d=S.dana||{};
   return topHeader("Saldo kas pondok saat ini",rp(d.saldo),rp(d.masuk_bulan_ini),rp(d.keluar_bulan_ini))+
@@ -718,38 +546,80 @@ function vKas(){
   <label>Foto Nota / Bukti Belanja (Kamera atau Galeri)<input id="kfl" type="file" accept="image/*"></label>
   ${e.file_path?`<p class="m" style="margin-top:6px">Nota tersimpan. Pilih foto baru di atas jika ingin mengganti. <button type="button" class="lnk" style="color:var(--lime)" data-a="lihat" data-v="${esc(e.file_path)}">[Lihat nota saat ini]</button></p>`:""}
   <label><input id="kv" type="checkbox" ${e.tampil===false?"":"checked"}>Tampilkan ke santri (Transparansi)</label>
-  <button class="b" data-a="simpanK">Simpan Pengeluaran</button>${S.edit?`<button class="b g" data-a="batal">Batal edit</button>`:""}</div>
+  <button class="b" data-a="simpanK" ${S.busy?"disabled":""}>${S.busy?"Menyimpan...":"Simpan Pengeluaran"}</button>${S.edit?`<button class="b g" data-a="batal">Batal edit</button>`:""}</div>
   <div class="sec-head"><h2>Riwayat Keluar</h2></div>
   <div class="k">${S.keluar.map(x=>`<div class="row" style="align-items:flex-start"><div class="tx-left"><div class="tx-ic out">↗</div><div style="min-width:0"><div class="tx-title">${esc(x.uraian)}</div><span class="m">${x.tanggal} · ${esc(x.kategori)} · ${rp(x.jumlah)}</span><div style="margin-top:6px">${x.file_path?`<button class="b s g" data-a="lihat" data-v="${esc(x.file_path)}">Lihat Nota</button>`:""}<button class="b s g" data-a="editK" data-v="${x.id}">Edit</button><button class="b s g" data-a="hapusK" data-v="${x.id}">Hapus</button></div></div></div></div>`).join("")}</div>`;
 }
 
 function vSantri(){
   const e=S.roster.find(r=>r.email===S.edit)||{};
-  const pn=S.roster.filter(r=>r.menunggu),pend=pn.length?`<div class="k"><h2>Pendaftar Baru (${pn.length})</h2>${pn.map(r=>`<div class="row"><div><b>${esc(r.nama)}</b><br><span class="m">${esc(r.email)} · NIM ${esc(r.nim||"-")}</span></div><div><button class="b s" data-a="setujui" data-v="${esc(r.email)}">Setujui</button><button class="b s g" data-a="abaikan" data-v="${esc(r.email)}">Abaikan</button></div></div>`).join("")}</div>`:"";
+  const pn=S.roster.filter(r=>r.menunggu),pend=pn.length?`<div class="k"><h2>Pendaftar Baru (${pn.length})</h2>${pn.map(r=>`<div class="row"><div><b>${esc(r.nama)}</b><br><span class="m">${esc(r.email)} · NIM ${esc(r.nim||"-")} · WA ${esc(r.wa||"-")}</span></div><div><button class="b s" data-a="setujui" data-v="${esc(r.email)}">Setujui</button><button class="b s g" data-a="abaikan" data-v="${esc(r.email)}">Abaikan</button></div></div>`).join("")}</div>`:"";
   return `<h1>Daftar Santri</h1>${pend}<div class="k"><h2>${S.edit?"Edit santri":"Tambah santri"}</h2>
   <label>Email kampus<input id="se" value="${esc(e.email||"")}" ${S.edit?"readonly":""}></label><label>Nama<input id="sn" value="${esc(e.nama||"")}"></label>
-  <label>NIM<input id="si" inputmode="numeric" value="${esc(e.nim||"")}"></label><label>WhatsApp (628…)<input id="sw" value="${esc(e.wa||"")}"></label>
+  <label>NIM<input id="si" inputmode="numeric" value="${esc(e.nim||"")}"></label><label>Nomor WhatsApp Aktif *<input id="sw" type="tel" inputmode="tel" value="${esc(e.wa||"")}" placeholder="Contoh: 081234567890"></label>
   <label>Mulai ditagih<input id="sm" type="month" value="${(e.mulai||ym(new Date())).slice(0,7)}"></label>
   <label>Peran<select id="sr"><option value="santri" ${e.role!=="bendahara"?"selected":""}>Santri</option><option value="bendahara" ${e.role==="bendahara"?"selected":""}>Bendahara</option></select></label>
   <label><input id="sa" type="checkbox" ${e.aktif===false?"":"checked"}>Aktif</label><button class="b" data-a="simpanS">Simpan Data Santri</button>${S.edit?`<button class="b g" data-a="batal">Batal edit</button>`:""}</div>
-  <div class="k">${S.roster.map(r=>`<div class="row"><div class="tx-left"><div class="avatar" style="width:38px;height:38px;font-size:13px">${inisial(r.nama)}</div><div><b>${esc(r.nama)}</b> ${r.aktif?"":pill(r.menunggu?"w":"d",r.menunggu?"menunggu":"nonaktif")}<br><span class="m">${esc(r.email)} · ${esc(r.nim||"tanpa NIM")}</span></div></div><button class="b s g" data-a="editS" data-v="${esc(r.email)}">Edit</button></div>`).join("")}</div>`;
+  <div class="k">${S.roster.map(r=>`<div class="row"><div class="tx-left"><div class="avatar" style="width:38px;height:38px;font-size:13px">${inisial(r.nama)}</div><div><b>${esc(r.nama)}</b> ${r.aktif?"":pill(r.menunggu?"w":"d",r.menunggu?"menunggu":"nonaktif")}<br><span class="m">${esc(r.email)} · WA ${esc(r.wa||"kosong")}</span></div></div><button class="b s g" data-a="editS" data-v="${esc(r.email)}">Edit</button></div>`).join("")}</div>`;
 }
 
-function tunggak(r){const now=ym(new Date()),lewat=new Date().getDate()>(S.st.jatuh_tempo_hari||10);return bulan6().filter(b=>b>=r.mulai&&!status(r.email,b)&&(b<now||lewat))}
+/* 1. INGATKAN TAGIHAN: 1-KLIK MASSAL WA & EMAIL + JADWAL TANGGAL 20 */
+function tunggak(r){const now=ym(new Date()),lewat=new Date().getDate()>=(S.st.jatuh_tempo_hari||20);return bulan6().filter(b=>b>=r.mulai&&!status(r.email,b)&&(b<now||lewat))}
 function pesanTagih(r,bs){
   const t=S.st.tpl_tagih||"Assalamualaikum {nama}. Iuran {bulan} sebesar {nominal} belum tercatat. Mohon bayar paling lambat {jatuh_tempo}, lalu unggah bukti di {tautan}.";
-  const n=new Date(),jt=new Date(n.getFullYear(),n.getMonth(),S.st.jatuh_tempo_hari||10);
+  const n=new Date(),jt=new Date(n.getFullYear(),n.getMonth(),S.st.jatuh_tempo_hari||20);
   const m={nama:r.nama,bulan:bs.map(blf).join(" & "),nominal:rp(bs.length*(S.st.iuran||0)),jatuh_tempo:n>jt?"pekan ini":jt.getDate()+" "+BLN[jt.getMonth()]+" "+jt.getFullYear(),tautan:location.origin};
   return t.replace(/\{(\w+)\}/g,(x,k)=>m[k]??x)}
-function vIngat(){
-  const rs=S.roster.filter(x=>x.role==="santri"&&x.aktif).map(r=>[r,tunggak(r)]).filter(x=>x[1].length);
-  return `<h1>Ingatkan Tagihan</h1><p class="m">${rs.length} santri belum membayar. Tekan WhatsApp untuk membuka chat dengan pesan siap kirim.</p>`+
-  (rs.map(([r,bs])=>{const w=nomorWa(r.wa);return `<div class="k"><b>${esc(r.nama)}</b><p class="m">Belum bayar: ${bs.map(bl).join(", ")} · ${rp(bs.length*(S.st.iuran||0))}</p>
-  ${w?`<a class="b s" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(pesanTagih(r,bs))}">WhatsApp</a>`:`<p class="m">Nomor WA belum diisi di tab Santri.</p>`}<button class="b s g" data-a="salin" data-v="${esc(r.email)}">Salin pesan</button></div>`}).join("")||`<div class="k"><p>Semua santri sudah membayar. Alhamdulillah.</p></div>`);
+function pesanTagihMassal(){
+  const n=new Date();
+  return `Assalamualaikum Wr. Wb.\n\nPengingat Tagihan Iuran Bulanan ${S.st.nama_pondok||PROFIL.nama}.\nBagi santri yang belum melunasi iuran hingga bulan ${BLNF[n.getMonth()]} ${n.getFullYear()} (${rp(S.st.iuran||0)}/bulan), mohon segera melakukan pembayaran dan mengunggah bukti transfer melalui portal:\n${location.origin}\n\nTerima kasih.\nBendahara ${S.st.nama_pondok||PROFIL.nama}`;
 }
+function vIngat(){
+  const jtHari=S.st.jatuh_tempo_hari||20;
+  const rs=S.roster.filter(x=>x.role==="santri"&&x.aktif).map(r=>[r,tunggak(r)]).filter(x=>x[1].length);
+  const waList=rs.filter(([r])=>nomorWa(r.wa));
+  const emailList=rs.map(([r])=>r.email).filter(Boolean);
+  const tglSkrg=new Date().getDate(),blnKey=bln0();
+  const sudahTgl20=localStorage.getItem("ingat_tgl20")===blnKey;
+  const mailAllHref=emailList.length?`mailto:?bcc=${encodeURIComponent(emailList.join(","))}&subject=${encodeURIComponent("Pengingat Tagihan Iuran Pondok - "+BLNF[new Date().getMonth()]+" "+new Date().getFullYear())}&body=${encodeURIComponent(pesanTagihMassal())}`:"";
+
+  let antreBox="";
+  if(S.waAntre&&waList.length){
+    const idx=Math.min(S.waAntre.idx,waList.length-1);
+    const [curR,curBs]=waList[idx];
+    const w=nomorWa(curR.wa);
+    const sisa=waList.length-idx;
+    antreBox=`<div class="k hl">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b>Antrean Kirim WhatsApp (${idx+1} / ${waList.length})</b>
+        <button class="pill-link" data-a="tutupAntreWa">Selesai</button>
+      </div>
+      <p class="m" style="margin-top:6px">Tujuan berikutnya: <b>${esc(curR.nama)}</b> (${esc(curR.wa)}) · Tunggakan ${rp(curBs.length*(S.st.iuran||0))}</p>
+      <a class="b" target="_blank" rel="noopener" data-a="lanjutAntreWa" href="https://wa.me/${w}?text=${encodeURIComponent(pesanTagih(curR,curBs))}">Kirim ke ${esc(curR.nama)} & Lanjut (${sisa} tersisa)</a>
+    </div>`;
+  }
+
+  return `<h1>Ingatkan Tagihan</h1>
+  <div class="k ${tglSkrg>=jtHari&&!sudahTgl20&&rs.length?"wn-box":""}">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <b>Kirim Pengingat Massal (1 Klik)</b>
+      ${pill(tglSkrg>=jtHari&&!sudahTgl20?"w":"ok","Jadwal Tgl "+jtHari)}
+    </div>
+    <p class="m" style="margin-top:6px">Total <b>${rs.length} santri</b> menunggak (${waList.length} punya WA aktif, ${emailList.length} email). Jadwal otomatis rutin setiap <b>tanggal ${jtHari}</b> setiap bulan.</p>
+    ${rs.length?`<div style="margin-top:10px">
+      ${waList.length?`<button class="b" style="margin-top:6px" data-a="mulaiAntreWa">1-Klik Kirim WA Semua (${waList.length} Santri)</button>`:""}
+      ${mailAllHref?`<a class="b g" style="margin-top:8px" data-a="tandaiTgl20" href="${mailAllHref}">1-Klik Kirim Email Semua (${emailList.length} Santri)</a>`:""}
+    </div>`:`<p class="m" style="margin-top:6px">Tidak ada tunggakan untuk dikirim saat ini.</p>`}
+  </div>
+  ${antreBox}
+  <div class="sec-head"><h2>Rincian Per Santri</h2><span class="pill-link">${rs.length} santri</span></div>`+
+  (rs.map(([r,bs])=>{const w=nomorWa(r.wa);return `<div class="k"><b>${esc(r.nama)}</b><p class="m">Belum bayar: ${bs.map(bl).join(", ")} · ${rp(bs.length*(S.st.iuran||0))}</p>
+  ${w?`<a class="b s" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(pesanTagih(r,bs))}">WhatsApp</a>`:`<p class="m">Nomor WA belum diisi di tab Santri.</p>`}<button class="b s g" data-a="salin" data-v="${esc(r.email)}">Salin pesan</button></div>`}).join("")||`<div class="k"><p>Semua santri sudah membayar. Alhamdulillah.</p></div>`);
+}
+
 function vAtur(){const s=S.st;return `<h1>Pengaturan</h1><div class="k"><label>Nama pondok<input id="an" value="${esc(s.nama_pondok||"")}"></label><label>Nama Bendahara<input id="ab" value="${esc(s.nama_bendahara||"")}"></label>
 <label>Iuran per bulan (Rp)<input id="ai" type="number" value="${s.iuran||0}"></label><label>Saldo awal (Rp)<input id="as" type="number" value="${s.saldo_awal||0}"></label>
-<label>Jatuh tempo (tanggal)<input id="aj" type="number" min="1" max="28" value="${s.jatuh_tempo_hari||10}"></label><label>Isi pesan tagihan<textarea id="at" rows="5">${esc(s.tpl_tagih||"")}</textarea></label><p class="m">Kata ganti: {nama} {bulan} {nominal} {jatuh_tempo} {tautan}</p><label><input id="ao" type="checkbox" ${s.daftar_otomatis?"checked":""}>Santri baru langsung aktif tanpa persetujuan Bendahara</label><button class="b" data-a="simpanAtur">Simpan Pengaturan</button></div>
+<label>Tanggal pengingat otomatis setiap bulan<input id="aj" type="number" min="1" max="28" value="${s.jatuh_tempo_hari||20}"></label><label>Isi pesan tagihan<textarea id="at" rows="5">${esc(s.tpl_tagih||"")}</textarea></label><p class="m">Kata ganti: {nama} {bulan} {nominal} {jatuh_tempo} {tautan}</p><label><input id="ao" type="checkbox" ${s.daftar_otomatis?"checked":""}>Santri baru langsung aktif tanpa persetujuan Bendahara</label><button class="b" data-a="simpanAtur">Simpan Pengaturan</button></div>
 <div class="k"><h2 style="margin-top:0">Mode Tampilan</h2><button class="b g" data-a="bukaMode">⇄ Ganti Mode Aplikasi</button></div>
 <button class="b g" data-a="keluar">Keluar</button>`}
 
@@ -801,6 +671,32 @@ const A={
   tutupKwt(){S.kwt=null;render()},
   tutupVerifBaru(){S.verifBaru=null;render()},
   tab(el){S.sec="pondok";S.gantiMode=false;S.kwt=null;S.tab=el.dataset.v;S.edit=null;render();scrollTo(0,0)},
+  mulaiAntreWa(){
+    localStorage.setItem("ingat_tgl20",bln0());
+    S.waAntre={idx:0};
+    render();
+    const rs=S.roster.filter(x=>x.role==="santri"&&x.aktif).map(r=>[r,tunggak(r)]).filter(x=>x[1].length).filter(([r])=>nomorWa(r.wa));
+    if(rs.length){
+      const [r,bs]=rs[0];
+      window.open(`https://wa.me/${nomorWa(r.wa)}?text=${encodeURIComponent(pesanTagih(r,bs))}`,"_blank","noopener");
+    }
+  },
+  lanjutAntreWa(){
+    if(!S.waAntre)return;
+    const rs=S.roster.filter(x=>x.role==="santri"&&x.aktif).map(r=>[r,tunggak(r)]).filter(x=>x[1].length).filter(([r])=>nomorWa(r.wa));
+    setTimeout(()=>{
+      if(S.waAntre.idx+1<rs.length){
+        S.waAntre.idx++;
+        render();
+      }else{
+        S.waAntre=null;
+        info("Semua pengingat WhatsApp telah dikirim.");
+        render();
+      }
+    },400);
+  },
+  tutupAntreWa(){S.waAntre=null;render()},
+  tandaiTgl20(){localStorage.setItem("ingat_tgl20",bln0());info("Membuka aplikasi email untuk semua santri...")},
   async masuk(){
     const id=$("#id").value.trim().toLowerCase(),pw=$("#pw").value;let email=id;
     if(!id||!pw)return pesan("Isi NIM/email dan sandi.");
@@ -809,8 +705,10 @@ const A={
     if(error){if(/confirm/i.test(error.message)){S.verif=email;mode="kode";render();mulaiHitung();sb.auth.resend({type:"signup",email});info("Email belum diverifikasi. Kode baru dikirim.")}else pesan("NIM/email atau sandi salah.")}
   },
   async daftar(){
-    const email=$("#id").value.trim().toLowerCase(),pw=$("#pw").value,nama=$("#nm").value.trim(),nim=$("#ni").value.trim(),wa=$("#wa").value.trim();
+    const email=$("#id").value.trim().toLowerCase(),pw=$("#pw").value,nama=$("#nm").value.trim(),nim=$("#ni").value.trim(),waRaw=$("#wa").value.trim();
+    const wa=nomorWa(waRaw);
     if(!nama||!nim)return pesan("Isi nama lengkap dan NIM.");
+    if(!wa)return pesan("Wajib mengisi Nomor WhatsApp aktif (contoh: 081234567890).");
     if(!email.includes("@"))return pesan("Isi email kampus lengkap.");
     if(pw.length<8)return pesan("Sandi minimal 8 karakter.");
     const{data,error}=await sb.auth.signUp({email,password:pw,options:{data:{nama,nim,wa}}});
@@ -864,54 +762,73 @@ const A={
   async keluar(){S.me=null;S.pd=null;S.gantiMode=false;S.kwt=null;await sb.auth.signOut()},
   pilih(el){const b=el.dataset.v;S.pilih.has(b)?S.pilih.delete(b):S.pilih.add(b);render()},
   async kirim(){
+    if(S.busy)return;
     const f=$("#fl").files[0],bulan=[...S.pilih].sort();
     if(!bulan.length)return info("Pilih bulan yang dibayar.");
     if(!f)return info("Pilih foto bukti dulu.");
-    if(f.size>5e6)return info("Foto maksimal 5 MB.");
-    const path=S.me.email.toLowerCase()+"/"+Date.now()+"."+(f.name.split(".").pop()||"jpg").toLowerCase();
-    const up=await sb.storage.from("bukti").upload(path,f);if(up.error)return info("Gagal unggah: "+up.error.message);
-    const{error}=await sb.rpc("kirim_bukti",{p_bulan:bulan,p_metode:$("#mt").value,p_catatan:$("#ct").value||null,p_file:path});
-    if(error)return info(error.message);S.pilih.clear();S.tab="riwayat";info("Bukti terkirim. Menunggu verifikasi.");load();
+    S.busy=true;render();
+    try{
+      const blob=await kompresFoto(f);
+      const path=S.me.email.toLowerCase()+"/"+Date.now()+".jpg";
+      const up=await sb.storage.from("bukti").upload(path,blob,{contentType:"image/jpeg"});
+      if(up.error)throw new Error("Gagal unggah: "+up.error.message);
+      const{error}=await sb.rpc("kirim_bukti",{p_bulan:bulan,p_metode:$("#mt").value,p_catatan:$("#ct").value||null,p_file:path});
+      if(error)throw new Error(error.message);
+      S.pilih.clear();S.tab="riwayat";info("Bukti terkirim. Menunggu verifikasi.");await load();
+    }catch(e){info(e.message)}finally{S.busy=false;render()}
   },
   async simpanProfilSantri(){
-    const wa=$("#p-wa").value.trim()||null;
+    const wa=nomorWa($("#p-wa").value.trim());
+    if(!wa)return info("Wajib mengisi Nomor WhatsApp aktif (minimal 10 digit).");
     const{error}=await sb.from("roster").update({wa}).eq("email",S.me.email);
     if(error)return info("Gagal menyimpan: "+error.message);
     info("Data diri berhasil diperbarui.");load();
   },
   async lihat(el){const{data}=await sb.storage.from("bukti").createSignedUrl(el.dataset.v,300);if(data)window.open(data.signedUrl,"_blank");else info("Foto tidak bisa dibuka.")},
   async terima(el){
+    if(S.busy)return;
     const id=el.dataset.v;
-    const{error}=await sb.rpc("terima_bukti",{p_id:id});
-    if(error)return info(error.message);
-    S.verifBaru=id;
-    info("Diterima. Nota lunas siap dikirim ke santri.");
-    load();
+    S.busy=true;render();
+    try{
+      const{error}=await sb.rpc("terima_bukti",{p_id:id});
+      if(error)throw new Error(error.message);
+      S.verifBaru=id;
+      info("Diterima. Nota lunas siap dikirim ke santri.");
+      await load();
+    }catch(e){info(e.message)}finally{S.busy=false;render()}
   },
-  async tolak(el){if(!confirm("Tolak bukti ini?"))return;const{error}=await sb.rpc("tolak_bukti",{p_id:el.dataset.v});info(error?error.message:"Bukti ditolak.");load()},
+  async tolak(el){if(S.busy||!confirm("Tolak bukti ini?"))return;S.busy=true;render();try{const{error}=await sb.rpc("tolak_bukti",{p_id:el.dataset.v});info(error?error.message:"Bukti ditolak.");await load()}finally{S.busy=false;render()}},
   editK(el){S.edit=el.dataset.v;render();scrollTo(0,0)},editS(el){S.edit=el.dataset.v;render();scrollTo(0,0)},batal(){S.edit=null;render()},
   async salin(el){const r=S.roster.find(x=>x.email===el.dataset.v);try{await navigator.clipboard.writeText(pesanTagih(r,tunggak(r)));info("Pesan disalin.")}catch(e){info("Gagal menyalin.")}},
   async simpanK(){
+    if(S.busy)return;
     const lama=S.edit?S.keluar.find(x=>x.id===S.edit):null;
     const f=$("#kfl")?.files?.[0];
-    let file_path=lama?.file_path||null;
-    if(f){
-      if(f.size>5e6)return info("Foto nota maksimal 5 MB.");
-      const path="pengeluaran/"+Date.now()+"."+(f.name.split(".").pop()||"jpg").toLowerCase();
-      const up=await sb.storage.from("bukti").upload(path,f);
-      if(up.error)return info("Gagal unggah foto nota: "+up.error.message);
-      file_path=path;
-    }
-    const o={tanggal:$("#kt").value,kategori:$("#kk").value,uraian:$("#ku").value.trim(),jumlah:+$("#kj").value,tampil:$("#kv").checked,dibuat_oleh:S.u.email,file_path};
-    if(!o.uraian||!(o.jumlah>0)||!o.tanggal)return info("Lengkapi tanggal, uraian, dan jumlah.");
-    const{error}=await(S.edit?sb.from("pengeluaran").update(o).eq("id",S.edit):sb.from("pengeluaran").insert(o));
-    if(error)return info(error.message);S.edit=null;info("Pengeluaran & bukti nota tersimpan.");load();
+    const uraian=$("#ku").value.trim(),jumlah=+$("#kj").value,tanggal=$("#kt").value;
+    if(!uraian||!(jumlah>0)||!tanggal)return info("Lengkapi tanggal, uraian, dan jumlah.");
+    S.busy=true;render();
+    try{
+      let file_path=lama?.file_path||null;
+      if(f){
+        const blob=await kompresFoto(f);
+        const path="pengeluaran/"+Date.now()+".jpg";
+        const up=await sb.storage.from("bukti").upload(path,blob,{contentType:"image/jpeg"});
+        if(up.error)throw new Error("Gagal unggah foto nota: "+up.error.message);
+        file_path=path;
+      }
+      const o={tanggal,kategori:$("#kk").value,uraian,jumlah,tampil:$("#kv").checked,dibuat_oleh:S.u.email,file_path};
+      const{error}=await(S.edit?sb.from("pengeluaran").update(o).eq("id",S.edit):sb.from("pengeluaran").insert(o));
+      if(error)throw new Error(error.message);
+      S.edit=null;info("Pengeluaran & bukti nota tersimpan.");await load();
+    }catch(e){info(e.message)}finally{S.busy=false;render()}
   },
   async hapusK(el){if(!confirm("Hapus pengeluaran ini?"))return;const{error}=await sb.from("pengeluaran").delete().eq("id",el.dataset.v);info(error?error.message:"Dihapus.");load()},
   async simpanS(){
-    const em=$("#se").value.trim().toLowerCase(),o={email:em,nama:$("#sn").value.trim(),nim:$("#si").value.trim()||null,wa:$("#sw").value.trim()||null,
+    const em=$("#se").value.trim().toLowerCase(),wa=nomorWa($("#sw").value.trim());
+    if(!em||!$("#sn").value.trim())return info("Email dan nama wajib diisi.");
+    if(!wa)return info("Nomor WhatsApp aktif wajib diisi.");
+    const o={email:em,nama:$("#sn").value.trim(),nim:$("#si").value.trim()||null,wa,
       mulai:($("#sm").value||ym(new Date()).slice(0,7))+"-01",role:$("#sr").value,aktif:$("#sa").checked,menunggu:false};
-    if(!em||!o.nama)return info("Email dan nama wajib diisi.");
     const{error}=await sb.from("roster").upsert(o,{onConflict:"email"});
     if(error)return info(error.message);S.edit=null;info("Tersimpan.");load();
   },
