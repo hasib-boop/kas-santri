@@ -2,320 +2,75 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kas Santri UNU Yogyakarta</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#0d1208;
-  --pn:#151c0e;
-  --pn2:#1c2513;
-  --lime:#b6f034;
-  --lime2:#99d918;
-  --lime-soft:#d9fc82;
-  --tx:#f5f9ef;
-  --mu:#8f9e80;
-  --ln:#25311a;
-  --ok:#1b3814;
-  --ok-t:#96f056;
-  --wn:#36290f;
-  --wt:#f6c453;
-  --bd:#3b1814;
-  --bt:#ff8978;
-}
-*{box-sizing:border-box}
-button,input,select,textarea{font:inherit}
-body{
-  margin:0;
-  background:radial-gradient(ellipse at 50% 0%,#263814 0%,var(--bg) 42%);
-  color:var(--tx);
-  font:500 15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;
-  padding-bottom:112px;
-  min-height:100dvh;
-}
-main{max-width:480px;margin:0 auto;padding:0 16px 24px}
-h1{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:18px 0 6px}
-h2{font-size:17px;font-weight:700;letter-spacing:-.01em;margin:20px 0 10px}
-p{margin:.35em 0}
-.m{color:var(--mu);font-size:13px}
-
-/* Top Lime Header Container ala Referensi */
-.top-lime{
-  position:relative;
-  margin:0 -16px 26px;
-  padding:18px 18px 26px;
-  background:linear-gradient(170deg,#c5fa46 0%,#a6e222 100%);
-  color:#0e1408;
-  border-radius:0 0 34px 34px;
-  box-shadow:0 18px 40px rgba(182,240,52,.15);
-}
-.top-lime::after{
-  content:"";
-  position:absolute;
-  left:50%;
-  bottom:-11px;
-  transform:translateX(-50%);
-  width:42px;
-  height:22px;
-  background:#a6e222;
-  border-radius:0 0 22px 22px;
-  box-shadow:inset 0 -3px 6px rgba(0,0,0,.08);
-}
-.top-lime::before{
-  content:"⌄";
-  position:absolute;
-  left:50%;
-  bottom:-8px;
-  transform:translateX(-50%);
-  z-index:2;
-  color:#0e1408;
-  font-size:14px;
-  font-weight:800;
-  line-height:1;
-}
-
-/* Bar Profil Atas di dalam Area Lime */
-.topbar{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-bottom:16px;
-}
-.user-chip{display:flex;align-items:center;gap:10px}
-.avatar{
-  width:42px;height:42px;border-radius:50%;
-  background:#0f1509;color:var(--lime);
-  font-weight:800;font-size:15px;
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;flex:none;
-  border:2px solid rgba(15,21,9,.15);
-}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.user-meta b{display:block;font-size:15px;font-weight:800;color:#0d1307;line-height:1.2}
-.user-meta span{display:block;font-size:12px;font-weight:600;color:rgba(13,19,7,.68)}
-.top-icons{display:flex;gap:8px}
-.ic-btn{
-  width:38px;height:38px;border-radius:50%;
-  background:#11170b;color:#fff;border:0;
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;
-}
-
-/* Inner Glass Balance Card di dalam Area Lime */
-.bal-card{
-  background:rgba(255,255,255,.32);
-  border:1px solid rgba(255,255,255,.45);
-  border-radius:24px;
-  padding:18px;
-}
-.bal-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:rgba(13,19,7,.75)}
-.bal-amt{font-size:32px;font-weight:800;letter-spacing:-.03em;color:#0b1006;margin:4px 0 8px}
-.bal-badge{
-  display:inline-flex;align-items:center;gap:6px;
-  background:#14240b;color:var(--lime);
-  padding:3px 10px;border-radius:999px;
-  font-size:11px;font-weight:700;
-}
-.bal-sub{font-size:12px;font-weight:600;color:rgba(13,19,7,.75);margin-left:6px}
-
-/* 4 Quick Action Circles ala Referensi */
-.qa-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:8px;
-  margin-top:16px;
-  text-align:center;
-}
-.qa-item{
-  background:none;border:0;padding:0;cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;gap:6px;
-  color:#0d1307;font-size:12px;font-weight:700;
-}
-.qa-circle{
-  width:46px;height:46px;border-radius:50%;
-  background:#11170b;color:#f5f9ef;
-  display:flex;align-items:center;justify-content:center;
-  transition:transform .15s;
-}
-.qa-item:active .qa-circle{transform:scale(.94)}
-
-/* Cards & List Items Dark Olive */
-.k{
-  background:var(--pn);
-  border:1px solid var(--ln);
-  border-radius:22px;
-  padding:16px;
-  margin:12px 0;
-}
-.sec-head{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px}
-.sec-head h2{margin:0}
-.pill-link{
-  background:var(--pn2);border:1px solid var(--ln);color:var(--tx);
-  border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;
-}
-
-.row{
-  display:flex;justify-content:space-between;gap:12px;align-items:center;
-  padding:12px 0;border-top:1px solid var(--ln);
-}
-.row:first-child{border:0;padding-top:2px}
-.row:last-child{padding-bottom:2px}
-.tx-left{display:flex;align-items:center;gap:12px;min-width:0}
-.tx-ic{
-  width:42px;height:42px;border-radius:50%;
-  background:#1d2814;color:var(--lime);
-  display:flex;align-items:center;justify-content:center;
-  flex:none;font-weight:800;font-size:15px;
-}
-.tx-ic.out{background:#291a16;color:var(--bt)}
-.tx-title{font-weight:700;font-size:14px;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-/* Status Pills */
-.p{display:inline-block;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;text-transform:capitalize}
-.ok{background:var(--ok);color:var(--ok-t)}
-.w{background:var(--wn);color:var(--wt)}
-.d{background:var(--bd);color:var(--bt)}
-
-/* Bulan Chips */
-.ch{display:flex;flex-wrap:wrap;gap:8px}
-.ch button{
-  border:1px solid var(--ln);background:var(--pn2);color:var(--tx);
-  border-radius:14px;padding:10px 14px;font-weight:700;font-size:13px;cursor:pointer;
-}
-.ch button.on{background:var(--lime);color:#0d1307;border-color:var(--lime)}
-
-/* Form Inputs & Buttons */
-label{display:block;font-size:12px;font-weight:700;color:var(--mu);margin:12px 0 0}
-input,select,textarea{
-  display:block;width:100%;padding:12px 14px;
-  border:1px solid var(--ln);border-radius:14px;
-  background:#0f140a;color:var(--tx);margin-top:6px;
-}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lime)}
+:root{--bg:#f1f5f0;--pn:#fff;--nv:#10291c;--tx:#12201a;--mu:#556458;--ut:#166534;--ak:#a3e635;--ln:#d9e2d8;--ok:#e1efe3;--wn:#fde7c8;--wt:#7a3f0e;--bd:#f8d4cd;--bt:#7a2519}
+*{box-sizing:border-box}button,input,select,textarea{font:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:500 16px/1.45 "DM Sans",system-ui,sans-serif;padding-bottom:90px}
+main{max-width:560px;margin:0 auto;padding:20px 16px}
+h1{font-size:32px;margin:.2em 0}h2{font-size:20px;margin:18px 0 8px}p{margin:.4em 0}.m{color:var(--mu);font-size:14px}
+.k{background:var(--pn);border:1px solid var(--ln);border-radius:20px;padding:16px;margin:12px 0}
+.hero{background:var(--nv);color:#fff;border-radius:24px;padding:20px;margin:12px 0}.hero .big{font-size:34px;font-weight:800}
+.tag{display:inline-block;border:2px solid var(--ak);color:var(--ak);border-radius:8px;padding:2px 8px;font-size:13px}
+label{display:block;font-size:14px;color:var(--mu);margin:10px 0 0}
+input,select,textarea{display:block;width:100%;padding:12px;border:1px solid var(--ln);border-radius:14px;background:#fff;color:var(--tx);margin-top:4px}
 input[type=checkbox]{display:inline-block;width:auto;margin-right:8px}
-
-.b{
-  display:block;width:100%;border:0;border-radius:999px;
-  padding:14px 18px;background:var(--lime);color:#0d1307;
-  font-weight:800;font-size:14px;cursor:pointer;margin:14px 0 0;
-}
-.b.g{background:var(--pn2);color:var(--tx);border:1px solid var(--ln);font-weight:700}
-.b.s{width:auto;display:inline-block;padding:8px 14px;margin:4px 6px 0 0;font-size:13px}
-
-/* Table */
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:10px 4px;text-align:center;border-top:1px solid var(--ln)}
-td:first-child,th:first-child{text-align:left}
-
-/* Bottom Floating Lime Dock ala Referensi */
-nav{
-  position:fixed;left:50%;transform:translateX(-50%);
-  bottom:calc(12px + env(safe-area-inset-bottom,0px));
-  width:min(448px,calc(100% - 28px));
-  background:linear-gradient(180deg,#ccf952 0%,#ade629 100%);
-  border-radius:30px;
-  padding:8px 10px;
-  display:flex;align-items:center;justify-content:space-around;
-  box-shadow:0 16px 36px rgba(0,0,0,.6);
-  z-index:20;
-}
-nav button{
-  flex:1;border:0;background:none;
-  color:rgba(14,20,8,.62);
-  font-weight:700;font-size:11px;
-  padding:6px 2px;border-radius:18px;
-  display:flex;flex-direction:column;align-items:center;gap:3px;
-  cursor:pointer;transition:all .15s;
-}
-nav button svg{width:19px;height:19px;stroke-width:2.1}
-nav button.on{color:#0b1006;font-weight:800}
-nav button.mid{
-  flex:none;width:52px;height:52px;border-radius:50%;
-  background:#11170b;color:var(--lime);
-  margin:-22px 4px 0;
-  box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 0 5px #b7ee35;
-  justify-content:center;padding:0;
-}
-nav button.mid span{display:none}
-nav button.mid.on{background:#0b1006;color:#fff}
-
-/* Auth / Welcome Redesign (Bersih tanpa animasi masjid lama) */
-.auth-wrap{padding-top:6px}
-.auth-hero{
-  background:linear-gradient(165deg,#c7fb48 0%,#9fda1c 100%);
-  color:#0d1307;
-  border-radius:30px;
-  padding:22px 20px 24px;
-  margin-top:8px;
-  position:relative;
-  box-shadow:0 18px 38px rgba(182,240,52,.16);
-}
-.auth-brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
-.brand-pill{
-  display:inline-flex;align-items:center;gap:10px;
-  background:#10160a;color:#f5f9ef;
-  padding:6px 14px 6px 6px;border-radius:999px;
-  font-size:13px;font-weight:700;
-}
-.brand-logo{
-  width:32px;height:32px;border-radius:50%;
-  background:var(--lime);color:#0d1307;
-  font-weight:800;font-size:12px;
-  display:flex;align-items:center;justify-content:center;overflow:hidden;
-}
-.brand-logo img{width:100%;height:100%;object-fit:cover}
-.year-pill{
-  background:rgba(16,22,10,.12);color:#0d1307;
-  padding:5px 12px;border-radius:999px;
-  font-size:12px;font-weight:800;
-}
-.auth-hero h1{font-size:26px;line-height:1.2;margin:0 0 6px;color:#0b1006}
-.auth-hero p{font-size:13px;font-weight:600;color:rgba(13,19,7,.75);margin:0}
-.auth-switch{
-  display:grid;grid-template-columns:1fr 1fr;gap:6px;
-  background:rgba(13,19,7,.12);padding:4px;border-radius:999px;
-  margin-top:18px;
-}
-.auth-switch button{
-  border:0;border-radius:999px;padding:9px 12px;
-  font-size:13px;font-weight:800;cursor:pointer;
-  background:transparent;color:rgba(13,19,7,.75);
-}
-.auth-switch button.act{background:#10160a;color:var(--lime)}
-
-.sheet{
-  background:var(--pn);
-  border:1px solid var(--ln);
-  border-radius:28px;
-  padding:20px;
-  margin-top:14px;
-}
-
-/* OTP & Verification */
-.dk{background:var(--pn);border:1px solid var(--ln);border-radius:28px;padding:24px 20px;margin:14px 0}
-.dk h2{font-size:24px;margin:14px 0 4px}
-.dk .tl{background:none;border:0;color:var(--lime);font-weight:700;padding:8px 0;cursor:pointer}
-.ik{width:56px;height:56px;border-radius:18px;background:var(--lime);display:flex;align-items:center;justify-content:center}
+.b{display:block;width:100%;border:0;border-radius:16px;padding:14px;background:var(--ut);color:#fff;font-weight:700;cursor:pointer;margin:10px 0 0}
+.b.g{background:none;color:var(--ut);border:1.5px solid var(--ut)}.b.s{width:auto;display:inline-block;padding:8px 14px;margin:0 6px 0 0;font-size:14px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--ln)}.row:first-child{border:0}
+.p{display:inline-block;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700}.ok{background:var(--ok);color:var(--ut)}.w{background:var(--wn);color:var(--wt)}.d{background:var(--bd);color:var(--bt)}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.ch button{border:1.5px solid var(--ut);background:#fff;color:var(--ut);border-radius:14px;padding:10px 16px;font-weight:700}.ch button.on{background:var(--ut);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 4px;text-align:center;border-top:1px solid var(--ln)}td:first-child,th:first-child{text-align:left}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--bg);border-top:1px solid var(--ln);padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0;background:none;color:var(--mu);font-weight:700;font-size:14px;padding:10px 2px}nav button.on{color:var(--ut)}
+#err{color:var(--bt);min-height:1.2em}#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--nv);color:#fff;padding:10px 16px;border-radius:14px;max-width:90%;display:none}
+.dk{background:var(--nv);color:#fff;border-radius:28px;padding:26px 20px;margin:12px 0;text-align:left}
+.dk h2{color:#fff;font-size:26px;margin:14px 0 4px}.dk .m{color:#b9cdbf}.dk #err{color:#ffb4a8;min-height:1.4em;margin:10px 0 0}
+.dk .b{background:var(--ak);color:var(--nv)}.dk .b.g{background:none;color:var(--ak);border:1.5px solid var(--ak)}
+.dk .tl{background:none;border:0;color:var(--ak);font-weight:700;padding:8px 0;cursor:pointer}
+.ik{width:64px;height:64px;border-radius:20px;background:var(--ak);display:flex;align-items:center;justify-content:center}
 .otp{position:relative;display:flex;gap:6px;margin:18px 0 4px}
-.ob{flex:1;max-width:46px;height:54px;border-radius:14px;background:#0f140a;border:1.5px solid var(--ln);color:var(--tx);font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.ob.isi{background:#1c2613}.ob.aktif{border-color:var(--lime);box-shadow:0 0 0 3px rgba(182,240,52,.2)}
+.ob{flex:1;max-width:46px;height:56px;border-radius:12px;background:#1b3a2b;border:1.5px solid transparent;color:#fff;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center;transition:border-color .15s,background .15s}
+.ob.isi{background:#24493a}.ob.aktif{border-color:var(--ak);box-shadow:0 0 0 3px rgba(163,230,53,.2)}
 .oi{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;margin:0;background:none;color:transparent;caret-color:transparent}
-.otp.salah{animation:geser .4s}.otp.salah .ob{border-color:#ff8978}
+.otp.salah{animation:geser .4s}.otp.salah .ob{border-color:#ff8b7a}
 @keyframes geser{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
-
-.suk{background:var(--pn);border:1px solid var(--ln);border-radius:28px;padding:48px 20px;margin:14px 0;text-align:center;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.gw{position:relative;width:110px;height:110px;display:flex;align-items:center;justify-content:center}
-.ring{position:absolute;inset:0;border-radius:50%;border:3px solid var(--lime);opacity:0;animation:cincin 1.1s .4s ease-out both}
-.sh{transform-origin:20px 28px;animation:buka .9s .3s cubic-bezier(.3,.7,.3,1) both}
-@keyframes buka{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-8px) rotate(-34deg)}}
+.suk{background:var(--nv);color:#fff;border-radius:28px;padding:48px 20px;margin:12px 0;text-align:center;min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.suk h2{color:#fff;font-size:28px;margin:18px 0 6px;animation:muncul .5s .9s both}.suk p{color:#b9cdbf;margin:0;animation:muncul .5s 1.1s both}
+.gw{position:relative;width:120px;height:120px;display:flex;align-items:center;justify-content:center}
+.ring{position:absolute;inset:0;border-radius:50%;border:3px solid var(--ak);opacity:0;animation:cincin 1.1s .55s ease-out both}
+.gw svg{overflow:visible}.sh{transform-origin:20px 28px;animation:buka .9s .35s cubic-bezier(.3,.7,.3,1) both}
+.gb{animation:kunci .5s .25s ease both}
+@keyframes buka{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(-8px) rotate(0)}100%{transform:translateY(-8px) rotate(-34deg)}}
+@keyframes kunci{0%{transform:scale(1)}50%{transform:scale(.93)}100%{transform:scale(1)}}
 @keyframes cincin{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.35);opacity:0}}
-
-#err{color:var(--bt);min-height:1.2em;font-size:13px;font-weight:600;margin-top:8px}
-#toast{
-  position:fixed;left:50%;bottom:92px;transform:translateX(-50%);
-  background:#1f2a15;border:1px solid rgba(182,240,52,.4);color:var(--tx);
-  padding:10px 18px;border-radius:999px;max-width:90%;display:none;
-  font-size:13px;font-weight:600;z-index:30;box-shadow:0 10px 24px rgba(0,0,0,.5);
-}
+@keyframes muncul{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sh{animation:none;transform:translateY(-8px) rotate(-34deg)}.ring,.gb,.suk h2,.suk p,.otp.salah{animation:none}.suk h2,.suk p{opacity:1}}
+.sc{position:relative;margin:-20px -16px 0;height:300px;overflow:hidden;background:#0b2217}
+.sc svg{display:block;width:100%;height:100%}
+.id{position:absolute;left:20px;right:20px;top:24px;display:flex;gap:12px;align-items:center;color:#fff}
+.id b{display:block;font-size:17px;line-height:1.25;max-width:240px;margin-top:4px;animation:muncul .6s 1.3s backwards}
+.id .tag{animation:muncul .6s 1.3s backwards}
+.lg{width:58px;height:58px;flex:none;border-radius:17px;background:var(--ak);color:var(--nv);font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;overflow:hidden;animation:jatuh .8s .9s cubic-bezier(.3,1.6,.5,1) backwards}
+.lg img{width:100%;height:100%;object-fit:contain}
+.sheet{position:relative;background:var(--pn);border-radius:28px 28px 0 0;margin:-14px -16px 0;padding:24px 20px 30px;box-shadow:0 -10px 30px rgba(8,23,15,.18);animation:naikSheet .7s 1.5s cubic-bezier(.2,.8,.2,1) backwards}
+.sheet h2{margin:0 0 6px;font-size:24px}
+.bt{animation:kerlip 2.8s ease-in-out infinite alternate}
+.ms{animation:naikMs 1s .3s cubic-bezier(.2,.8,.2,1) backwards}
+.jd{animation:nyala .8s 1.3s backwards}
+.bl{animation:terbit 1.3s .2s ease-out backwards}
+.sn{animation:jalan 2.1s .9s cubic-bezier(.3,.6,.4,1) backwards}
+.sn .bb{animation:ayun .42s ease-in-out infinite alternate}
+@keyframes kerlip{from{opacity:.15}to{opacity:1}}
+@keyframes naikMs{from{transform:translateY(80px);opacity:0}}
+@keyframes nyala{from{opacity:0}}
+@keyframes terbit{from{transform:translate(-50px,100px);opacity:0}}
+@keyframes jalan{from{transform:translateX(-190px)}}
+@keyframes ayun{to{transform:translateY(-2px)}}
+@keyframes jatuh{from{transform:translateY(-34px) scale(.6);opacity:0}}
+@keyframes naikSheet{from{transform:translateY(70px);opacity:0}}
+.noanim .ms,.noanim .jd,.noanim .bl,.noanim .sn,.noanim .sn .bb,.noanim .lg,.noanim .id b,.noanim .id .tag,.sheet.noanim{animation:none}
+@media (prefers-reduced-motion:reduce){.ms,.jd,.bl,.sn,.sn .bb,.lg,.id b,.id .tag,.sheet,.bt{animation:none}.bt{opacity:.8}}
 </style></head>
 <body><main id="app"></main><nav id="nav" hidden></nav><div id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
@@ -326,7 +81,7 @@ const SB_URL="https://iirssutilikqhpxchqmx.supabase.co", SB_KEY="sb_publishable_
 const sb=supabase.createClient(SB_URL,SB_KEY);
 /* PROFIL PONDOK: ganti nama/motto, dan isi logo dengan alamat gambar atau data:image/... bila sudah ada */
 const PROFIL={nama:"Pondok Pesantren Mahasiswa UNU Yogyakarta",singkat:"UNU",logo:""};
-const OTP_PANJANG=6;
+const OTP_PANJANG=6; // samakan dengan Supabase > Authentication > Sign In / Providers > Email > Email OTP length
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rp=n=>"Rp"+Number(n||0).toLocaleString("id-ID"),BLN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
 const ym=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-01",bl=b=>BLN[+b.slice(5,7)-1]+" "+b.slice(2,4);
@@ -337,7 +92,6 @@ let mode="masuk",toastT;
 const info=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toastT);toastT=setTimeout(()=>e.style.display="none",3500)};
 const pesan=t=>{const e=$("#err");if(e)e.textContent=t};
 const nama=e=>S.roster.find(r=>r.email.toLowerCase()===e.toLowerCase())?.nama||e;
-const inisial=n=>(n||"U").trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
 
 /* ---------- Data & realtime ---------- */
 async function load(){
@@ -363,154 +117,82 @@ function langganan(){
   S.ch.subscribe();
 }
 
-/* ---------- Komponen Header Fintech ---------- */
-function topHeader(title,amount,badge,sub,actions){
-  const logo=PROFIL.logo?`<img src="${esc(PROFIL.logo)}" alt="Logo">`:inisial(S.me?.nama||PROFIL.singkat);
-  const uname=S.me?.nama||PROFIL.nama;
-  const subUser=S.me?.nim?"NIM "+S.me.nim:PROFIL.singkat+" Yogyakarta";
-  return `<div class="top-lime">
-    <div class="topbar">
-      <div class="user-chip">
-        <div class="avatar">${logo}</div>
-        <div class="user-meta"><b>${esc(uname)}</b><span>${esc(subUser)}</span></div>
-      </div>
-      <div class="top-icons">
-        <button class="ic-btn" data-a="tab" data-v="${S.me?.role==="bendahara"?"atur":"profil"}" title="Profil" aria-label="Profil">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-        </button>
-        <button class="ic-btn" data-a="keluar" title="Keluar" aria-label="Keluar">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="bal-card">
-      <div class="bal-head"><span>${title}</span><span>•••</span></div>
-      <div class="bal-amt">${amount}</div>
-      <div><span class="bal-badge">${badge}</span><span class="bal-sub">${sub}</span></div>
-      ${actions?`<div class="qa-grid">${actions}</div>`:""}
-    </div>
-  </div>`;
-}
-
-/* ---------- Tampilan Auth / Welcome (Model Baru) ---------- */
+/* ---------- Tampilan ---------- */
+function heroAnim(ap){
+  const bt=[[34,28],[86,16],[148,40],[236,20],[298,46],[334,14],[58,76],[272,70],[196,12]].map(([x,y],i)=>`<circle class="bt" cx="${x}" cy="${y}" r="1.7" fill="#f6e7b4" style="animation-delay:${(i*.37).toFixed(2)}s"/>`).join("");
+  const logo=PROFIL.logo?`<img src="${esc(PROFIL.logo)}" alt="Logo ${esc(PROFIL.nama)}">`:esc(PROFIL.singkat);
+  return `<div class="sc${ap?"":" noanim"}"><svg viewBox="0 0 360 262" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Siluet masjid saat fajar">
+<defs><linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2217"/><stop offset=".62" stop-color="#1c5a3b"/><stop offset="1" stop-color="#e9c46a"/></linearGradient></defs>
+<rect width="360" height="262" fill="url(#lf)"/>${bt}
+<g class="bl"><path d="M318 96a15 15 0 1 0 14 20a12 12 0 1 1-14-20z" fill="#f6e7b4"/></g>
+<g class="ms" fill="#0a1c13"><rect x="92" y="122" width="14" height="118"/><path d="M92 122l7-16 7 16z"/><rect x="97" y="100" width="4" height="8"/>
+<rect x="254" y="122" width="14" height="118"/><path d="M254 122l7-16 7 16z"/><rect x="259" y="100" width="4" height="8"/>
+<rect x="116" y="176" width="128" height="64"/><path d="M130 176a50 50 0 0 1 100 0z"/><rect x="178.8" y="118" width="2.4" height="12"/>
+<path d="M116 178a16 16 0 0 1 32 0z"/><path d="M212 178a16 16 0 0 1 32 0z"/>
+<g class="jd" fill="#f6c453"><rect x="134" y="196" width="8" height="14" rx="4"/><rect x="176" y="194" width="8" height="30" rx="4"/><rect x="218" y="196" width="8" height="14" rx="4"/><rect x="95" y="156" width="4" height="8"/><rect x="257" y="156" width="4" height="8"/></g></g>
+<g class="sn"><g class="bb"><circle cx="146" cy="212" r="5" fill="#e8b98a"/><rect x="141" y="205" width="10" height="4.5" rx="1.8" fill="#10291c"/><rect x="140" y="217" width="12" height="12" rx="3" fill="#f1f5f0"/><path d="M139 229h14l2 11h-18z" fill="#2f7d55"/></g></g>
+<rect y="240" width="360" height="22" fill="#08170f"/></svg>
+<div class="id"><div class="lg">${logo}</div><div><span class="tag">Kas Santri</span><b>${esc(PROFIL.nama)}</b></div></div></div>`}
 function vAuth(){
-  if(mode==="kode")return `<div class="dk"><div class="ik"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0d1307" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></div>
-<h2>Konfirmasi Email</h2><p class="m">Masukkan kode ${OTP_PANJANG} digit yang dikirim ke <b style="color:var(--tx)">${esc(S.verif)}</b>. Cek juga folder spam.</p>
+  if(mode==="kode")return `<div class="dk"><div class="ik"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#10291c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></div>
+<h2>Konfirmasi</h2><p class="m">Masukkan kode ${OTP_PANJANG} digit yang dikirim ke <b style="color:#fff">${esc(S.verif)}</b>. Cek juga folder spam.</p>
 <div class="otp" id="otp">${Array.from({length:OTP_PANJANG},(_,i)=>`<span class="ob" data-i="${i}"></span>`).join("")}<input id="kd" class="oi" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="${OTP_PANJANG}" aria-label="Kode verifikasi"></div>
 <p id="err" role="alert"></p><p id="hit" class="m" style="margin:8px 0 0"></p><button id="ulang" class="tl" data-a="kirimUlang" hidden>Kirim ulang kode</button>
 <button class="b" data-a="verifikasi">Verifikasi</button><button class="b g" data-a="mode" data-v="masuk">Kembali</button></div>`;
   const m=mode==="masuk";
-  const logo=PROFIL.logo?`<img src="${esc(PROFIL.logo)}" alt="Logo">`:esc(PROFIL.singkat);
-  return `<div class="auth-wrap">
-    <div class="auth-hero">
-      <div class="auth-brand">
-        <div class="brand-pill"><div class="brand-logo">${logo}</div><span>Kas Santri</span></div>
-        <span class="year-pill">UNU Jogja</span>
-      </div>
-      <h1>${esc(PROFIL.nama)}</h1>
-      <p>${m?"Portal transparansi iuran & kas pondok santri.":"Daftarkan akun santri baru dengan email kampus."}</p>
-      <div class="auth-switch">
-        <button class="${m?"act":""}" data-a="mode" data-v="masuk">Masuk</button>
-        <button class="${!m?"act":""}" data-a="mode" data-v="daftar">Daftar Santri</button>
-      </div>
-    </div>
-    <div class="sheet">
-      ${m?"":`<label>Nama lengkap<input id="nm" autocomplete="name" placeholder="Nama sesuai SIAKAD"></label>
-      <label>NIM<input id="ni" inputmode="numeric" placeholder="Nomor Induk Mahasiswa"></label>
-      <label>WhatsApp (opsional)<input id="wa" inputmode="tel" autocomplete="tel" placeholder="08..."></label>`}
-      <label>${m?"NIM atau email kampus":"Email kampus"}<input id="id" autocomplete="username" placeholder="nama@student.unu-jogja.ac.id"></label>
-      <label>Sandi${m?"":" (minimal 8 karakter)"}<input id="pw" type="password" autocomplete="${m?"current-password":"new-password"}" placeholder="••••••••"></label>
-      ${m?"":`<p class="m" style="margin-top:8px">Buat sandi khusus aplikasi ini (jangan gunakan sandi SIAKAD). Kode OTP dikirim ke email kampus.</p>`}
-      <p id="err" role="alert"></p>
-      <button class="b" data-a="${m?"masuk":"daftar"}">${m?"Masuk ke Kas Santri":"Daftar Sekarang"}</button>
-    </div>
-  </div>`;
-}
+  const ap=!S.introSelesai;if(ap)setTimeout(()=>{S.introSelesai=true},3400);
+  return heroAnim(ap)+`<div class="sheet${ap?"":" noanim"}"><h2>${m?"Selamat datang":"Daftar santri baru"}</h2><p class="m" style="margin:0 0 4px">${m?"Masuk untuk melihat iuran dan kas pondok.":"Isi data dirimu, lalu verifikasi lewat email kampus."}</p>
+${m?"":`<label>Nama lengkap<input id="nm" autocomplete="name"></label><label>NIM<input id="ni" inputmode="numeric"></label><label>WhatsApp (opsional, 08...)<input id="wa" inputmode="tel" autocomplete="tel"></label>`}
+<label>${m?"NIM atau email kampus":"Email kampus"}<input id="id" autocomplete="username" placeholder="nama@student.unu-jogja.ac.id"></label>
+<label>Sandi${m?"":" (minimal 8 karakter)"}<input id="pw" type="password" autocomplete="${m?"current-password":"new-password"}"></label>
+${m?"":`<p class="m">Buat sandi baru khusus aplikasi ini. Jangan pakai sandi SIAKAD atau email kampus. Kode verifikasi dikirim ke email kampusmu.</p>`}
+<p id="err" role="alert"></p><button class="b" data-a="${m?"masuk":"daftar"}">${m?"Masuk":"Daftar"}</button>
+<button class="b g" data-a="mode" data-v="${m?"daftar":"masuk"}">${m?"Belum punya akun? Daftar":"Sudah punya akun? Masuk"}</button></div>`}
 
 function status(email,b){return S.iuran.find(x=>x.email===email&&x.bulan===b)?.status}
 function vTagihan(){
   const me=S.me,bs=bulan6(),aktif=bs.filter(b=>b>=me.mulai),belum=aktif.filter(b=>!status(me.email,b)),iur=S.st.iuran||0;
   const total=[...S.pilih].length*iur,riw=S.bukti.filter(x=>x.email===me.email);
-  const qa=`
-    <button class="qa-item" data-a="fokusBayar"><span class="qa-circle">↗</span>Bayar</button>
-    <button class="qa-item" data-a="tab" data-v="dana"><span class="qa-circle">↙</span>Kas Pondok</button>
-    <button class="qa-item" data-a="tab" data-v="tagihan"><span class="qa-circle">⊞</span>Tagihan</button>
-    <button class="qa-item" data-a="tab" data-v="profil"><span class="qa-circle">◉</span>Profil</button>`;
-  return topHeader("Total Tagihan Saya",rp(belum.length*iur),belum.length?`${belum.length} Bulan`:"Lunas",`Iuran ${rp(iur)}/bulan`,qa)+
-  `<div class="sec-head"><h2>Status Iuran</h2><span class="pill-link">6 Bulan</span></div>
-  <div class="k ch">${bs.map(b=>{const s=status(me.email,b);return `<div style="min-width:30%"><b>${bl(b)}</b><br>${b<me.mulai?pill("ok","–"):s==="lunas"?pill("ok","Lunas"):s==="menunggu"?pill("w","Menunggu"):pill("d","Belum")}</div>`}).join("")}</div>
-  <div id="sec-bayar" class="sec-head"><h2>Unggah Bukti Bayar</h2></div>
-  <div class="k">${belum.length?`<p class="m">Pilih bulan yang dibayar</p><div class="ch">${belum.map(b=>`<button data-a="pilih" data-v="${b}" class="${S.pilih.has(b)?"on":""}">${S.pilih.has(b)?"✓ ":""}${bl(b)}</button>`).join("")}</div>
-  <p style="margin-top:12px"><b>Total ${rp(total)}</b></p>
-  <label>Metode<select id="mt"><option>Transfer bank</option><option>Tunai</option><option>E-wallet</option></select></label>
-  <label>Foto bukti<input id="fl" type="file" accept="image/*"></label>
-  <label>Catatan (opsional)<input id="ct" placeholder="Contoh: transfer a.n. ..."></label>
-  <button class="b" data-a="kirim">Kirim Bukti Pembayaran</button>`:`<p>Semua bulan sudah dibayar atau sedang diverifikasi. Jazakallah khairan!</p>`}</div>
-  <div class="sec-head"><h2>Riwayat Transaksi</h2><span class="pill-link">${riw.length} data</span></div>
-  <div class="k">${riw.map(x=>`<div class="row"><div class="tx-left"><div class="tx-ic">↙</div><div><div class="tx-title">${x.bulan.map(bl).join(", ")}</div><span class="m">${x.metode}${x.no_kuitansi?" · "+x.no_kuitansi:""}</span></div></div><div style="text-align:right"><b>${rp(x.jumlah)}</b><br>${pill(x.status==="diterima"?"ok":x.status==="ditolak"?"d":"w",x.status)}</div></div>`).join("")||`<p class="m">Belum ada riwayat bukti.</p>`}</div>`;
-}
+  return `<div class="hero"><p class="m" style="color:#cfe0d4">Yang harus dibayar</p><div class="big">${rp(belum.length*iur)}</div><p>${belum.length} bulan belum dibayar · iuran ${rp(iur)}/bulan</p></div>
+<h2>Status per bulan</h2><div class="k ch">${bs.map(b=>{const s=status(me.email,b);return `<div style="min-width:30%"><b>${bl(b)}</b><br>${b<me.mulai?pill("ok","–"):s==="lunas"?pill("ok","Lunas"):s==="menunggu"?pill("w","Menunggu"):pill("d","Belum")}</div>`}).join("")}</div>
+<h2>Unggah bukti bayar</h2><div class="k">${belum.length?`<p class="m">Pilih bulan yang dibayar</p><div class="ch">${belum.map(b=>`<button data-a="pilih" data-v="${b}" class="${S.pilih.has(b)?"on":""}">${S.pilih.has(b)?"✓ ":""}${bl(b)}</button>`).join("")}</div>
+<p><b>Total ${rp(total)}</b></p><label>Metode<select id="mt"><option>Transfer bank</option><option>Tunai</option><option>E-wallet</option></select></label>
+<label>Foto bukti<input id="fl" type="file" accept="image/*"></label><label>Catatan (opsional)<input id="ct"></label>
+<button class="b" data-a="kirim">Kirim bukti</button>`:`<p>Semua bulan sudah dibayar atau sedang diverifikasi. Jazakallah khairan!</p>`}</div>
+<h2>Riwayat bukti</h2><div class="k">${riw.map(x=>`<div class="row"><div><b>${x.bulan.map(bl).join(", ")}</b><br><span class="m">${rp(x.jumlah)} · ${x.metode}${x.no_kuitansi?" · "+x.no_kuitansi:""}</span></div>${pill(x.status==="diterima"?"ok":x.status==="ditolak"?"d":"w",x.status)}</div>`).join("")||`<p class="m">Belum ada.</p>`}</div>`}
 
-function vDana(){
-  const d=S.dana||{};
-  const qa=`
-    <button class="qa-item" data-a="tab" data-v="tagihan"><span class="qa-circle">↗</span>Bayar</button>
-    <button class="qa-item" data-a="tab" data-v="dana"><span class="qa-circle">↙</span>Saldo</button>
-    <button class="qa-item" data-a="tab" data-v="tagihan"><span class="qa-circle">⊞</span>Status</button>
-    <button class="qa-item" data-a="tab" data-v="profil"><span class="qa-circle">◉</span>Profil</button>`;
-  return topHeader("Saldo Kas Pondok",rp(d.saldo),`+${rp(d.masuk_bulan_ini)}`,`Keluar ${rp(d.keluar_bulan_ini)}`,qa)+
-  `<div class="sec-head"><h2>Pengeluaran Terbaru</h2><span class="pill-link">Transparansi</span></div>
-  <div class="k">${S.keluar.filter(x=>x.tampil).map(x=>`<div class="row"><div class="tx-left"><div class="tx-ic out">↗</div><div><div class="tx-title">${esc(x.uraian)}</div><span class="m">${x.tanggal} · ${x.kategori}</span></div></div><b style="color:var(--bt)">−${rp(x.jumlah)}</b></div>`).join("")||`<p class="m">Belum ada pengeluaran tercatat.</p>`}</div>`;
-}
+function vDana(){const d=S.dana||{};return `<div class="hero"><p class="m" style="color:#cfe0d4">Saldo kas pondok</p><div class="big">${rp(d.saldo)}</div><p>▲ Masuk bulan ini ${rp(d.masuk_bulan_ini)} · ▼ Keluar ${rp(d.keluar_bulan_ini)}</p></div>
+<h2>Pengeluaran terbaru</h2><div class="k">${S.keluar.filter(x=>x.tampil).map(x=>`<div class="row"><div><b>${esc(x.uraian)}</b><br><span class="m">${x.tanggal} · ${x.kategori}</span></div><b style="color:var(--bt)">−${rp(x.jumlah)}</b></div>`).join("")||`<p class="m">Belum ada.</p>`}</div>`}
 
-function vProfil(){
-  return topHeader("Akun Santri",esc(S.me.nama),S.me.role.toUpperCase(),esc(S.me.email),"")+
-  `<div class="k"><div class="row"><span class="m">Nama Lengkap</span><b>${esc(S.me.nama)}</b></div>
-  <div class="row"><span class="m">Email Kampus</span><b>${esc(S.me.email)}</b></div>
-  <div class="row"><span class="m">NIM</span><b>${esc(S.me.nim||"-")}</b></div>
-  <div class="row"><span class="m">WhatsApp</span><b>${esc(S.me.wa||"-")}</b></div>
-  <button class="b g" data-a="keluar">Keluar dari Akun</button></div>`;
-}
+function vProfil(){return `<div class="k"><h2>${esc(S.me.nama)}</h2><p class="m">${esc(S.me.email)}<br>NIM: ${esc(S.me.nim||"-")}</p><button class="b g" data-a="keluar">Keluar</button></div>`}
 
-function vVerif(){
-  const m=S.bukti.filter(x=>x.status==="menunggu");
-  return topHeader("Antrean Verifikasi",`${m.length} Bukti`,"Bendahara","Menunggu konfirmasi","")+
-  `<div class="sec-head"><h2>Bukti Masuk</h2><span class="pill-link">${m.length} menunggu</span></div>`+
-  (m.map(x=>`<div class="k"><div class="row"><div class="tx-left"><div class="tx-ic">↙</div><div><div class="tx-title">${esc(nama(x.email))}</div><span class="m">${x.bulan.map(bl).join(", ")} · ${x.metode}</span></div></div><b>${rp(x.jumlah)}</b></div>
-  ${x.catatan?`<p class="m" style="margin-top:8px">Catatan: ${esc(x.catatan)}</p>`:""}
-  <div style="margin-top:10px">${x.file_path?`<button class="b s g" data-a="lihat" data-v="${esc(x.file_path)}">Lihat Foto</button>`:""}<button class="b s" data-a="terima" data-v="${x.id}">Terima</button><button class="b s g" data-a="tolak" data-v="${x.id}">Tolak</button></div></div>`).join("")||`<div class="k"><p class="m">Tidak ada bukti menunggu verifikasi.</p></div>`);
-}
+function vVerif(){const m=S.bukti.filter(x=>x.status==="menunggu");return `<h1>Verifikasi</h1><p class="m">${m.length} bukti menunggu</p>`+m.map(x=>`<div class="k"><b>${esc(nama(x.email))}</b><p class="m">${x.bulan.map(bl).join(", ")} · ${x.metode}<br>${esc(x.catatan||"")}</p><p><b>${rp(x.jumlah)}</b></p>
+${x.file_path?`<button class="b s g" data-a="lihat" data-v="${esc(x.file_path)}">Lihat bukti</button>`:""}<button class="b s" data-a="terima" data-v="${x.id}">Terima</button><button class="b s g" data-a="tolak" data-v="${x.id}">Tolak</button></div>`).join("")}
 
-function vStatus(){
-  const bs=bulan6().slice(-3),rs=S.roster.filter(r=>r.role==="santri"&&r.aktif);
+function vStatus(){const bs=bulan6().slice(-3),rs=S.roster.filter(r=>r.role==="santri"&&r.aktif);
   const c=(r,b)=>{if(b<r.mulai)return"–";const s=status(r.email,b);return s==="lunas"?"✓":s==="menunggu"?"…":"✕"};
   const lun=rs.filter(r=>c(r,bs[2])==="✓").length;
-  return topHeader(`Lunas Bulan ${bl(bs[2])}`,`${lun} / ${rs.length}`,`${rs.length?Math.round(lun/rs.length*100):0}%`,"Santri aktif","")+
-  `<div class="k"><table><tr><th>Santri</th>${bs.map(b=>`<th>${bl(b)}</th>`).join("")}</tr>${rs.map(r=>`<tr><td>${esc(r.nama)}</td>${bs.map(b=>`<td>${c(r,b)}</td>`).join("")}</tr>`).join("")}</table><p class="m" style="margin-top:10px">✓ lunas · … menunggu · ✕ belum · – belum ditagih</p></div>`;
-}
+  return `<h1>Status bayar</h1><div class="hero"><div class="big">${lun} / ${rs.length}</div><p>lunas bulan ${bl(bs[2])}</p></div>
+<div class="k"><table><tr><th>Santri</th>${bs.map(b=>`<th>${bl(b)}</th>`).join("")}</tr>${rs.map(r=>`<tr><td>${esc(r.nama)}</td>${bs.map(b=>`<td>${c(r,b)}</td>`).join("")}</tr>`).join("")}</table><p class="m">✓ lunas · … menunggu · ✕ belum · – belum ditagih</p></div>`}
 
-function vKas(){
-  const e=S.keluar.find(x=>x.id===S.edit)||{},d=S.dana||{};
-  return topHeader("Saldo Kas Pondok",rp(d.saldo),`+${rp(d.masuk_bulan_ini)}`,`Keluar ${rp(d.keluar_bulan_ini)}`,"")+
-  `<div class="k"><h2>${S.edit?"Edit":"Catat"} Pengeluaran</h2><label>Tanggal<input id="kt" type="date" value="${e.tanggal||new Date().toISOString().slice(0,10)}"></label>
-  <label>Kategori<select id="kk">${["Dapur","Listrik & air","Perawatan","Kegiatan"].map(k=>`<option ${e.kategori===k?"selected":""}>${k}</option>`).join("")}</select></label>
-  <label>Uraian<input id="ku" value="${esc(e.uraian||"")}"></label><label>Jumlah (Rp)<input id="kj" type="number" min="1" value="${e.jumlah||""}"></label>
-  <label><input id="kv" type="checkbox" ${e.tampil===false?"":"checked"}>Tampilkan ke santri</label>
-  <button class="b" data-a="simpanK">Simpan Pengeluaran</button>${S.edit?`<button class="b g" data-a="batal">Batal edit</button>`:""}</div>
-  <div class="sec-head"><h2>Riwayat Keluar</h2></div>
-  <div class="k">${S.keluar.map(x=>`<div class="row"><div class="tx-left"><div class="tx-ic out">↗</div><div><div class="tx-title">${esc(x.uraian)}</div><span class="m">${x.tanggal} · ${x.kategori} · ${rp(x.jumlah)}</span></div></div><div><button class="b s g" data-a="editK" data-v="${x.id}">Edit</button><button class="b s g" data-a="hapusK" data-v="${x.id}">Hapus</button></div></div>`).join("")}</div>`;
-}
+function vKas(){const e=S.keluar.find(x=>x.id===S.edit)||{},d=S.dana||{};
+  return `<h1>Kas pondok</h1><div class="hero"><div class="big">${rp(d.saldo)}</div><p>Keluar bulan ini ${rp(d.keluar_bulan_ini)}</p></div>
+<div class="k"><h2>${S.edit?"Edit":"Catat"} pengeluaran</h2><label>Tanggal<input id="kt" type="date" value="${e.tanggal||new Date().toISOString().slice(0,10)}"></label>
+<label>Kategori<select id="kk">${["Dapur","Listrik & air","Perawatan","Kegiatan"].map(k=>`<option ${e.kategori===k?"selected":""}>${k}</option>`).join("")}</select></label>
+<label>Uraian<input id="ku" value="${esc(e.uraian||"")}"></label><label>Jumlah (Rp)<input id="kj" type="number" min="1" value="${e.jumlah||""}"></label>
+<label><input id="kv" type="checkbox" ${e.tampil===false?"":"checked"}>Tampilkan ke santri</label>
+<button class="b" data-a="simpanK">Simpan</button>${S.edit?`<button class="b g" data-a="batal">Batal edit</button>`:""}</div>
+<div class="k">${S.keluar.map(x=>`<div class="row"><div><b>${esc(x.uraian)}</b><br><span class="m">${x.tanggal} · ${x.kategori} · ${rp(x.jumlah)}</span></div><div><button class="b s g" data-a="editK" data-v="${x.id}">Edit</button><button class="b s g" data-a="hapusK" data-v="${x.id}">Hapus</button></div></div>`).join("")}</div>`}
 
-function vSantri(){
-  const e=S.roster.find(r=>r.email===S.edit)||{};
-  const pn=S.roster.filter(r=>r.menunggu),pend=pn.length?`<div class="k"><h2>Pendaftar Baru (${pn.length})</h2>${pn.map(r=>`<div class="row"><div><b>${esc(r.nama)}</b><br><span class="m">${esc(r.email)} · NIM ${esc(r.nim||"-")}</span></div><div><button class="b s" data-a="setujui" data-v="${esc(r.email)}">Setujui</button><button class="b s g" data-a="abaikan" data-v="${esc(r.email)}">Abaikan</button></div></div>`).join("")}</div>`:"";
-  return `<h1>Daftar Santri</h1>${pend}<div class="k"><h2>${S.edit?"Edit santri":"Tambah santri"}</h2>
-  <label>Email kampus<input id="se" value="${esc(e.email||"")}" ${S.edit?"readonly":""}></label><label>Nama<input id="sn" value="${esc(e.nama||"")}"></label>
-  <label>NIM<input id="si" inputmode="numeric" value="${esc(e.nim||"")}"></label><label>WhatsApp (628…)<input id="sw" value="${esc(e.wa||"")}"></label>
-  <label>Mulai ditagih<input id="sm" type="month" value="${(e.mulai||ym(new Date())).slice(0,7)}"></label>
-  <label>Peran<select id="sr"><option value="santri" ${e.role!=="bendahara"?"selected":""}>Santri</option><option value="bendahara" ${e.role==="bendahara"?"selected":""}>Bendahara</option></select></label>
-  <label><input id="sa" type="checkbox" ${e.aktif===false?"":"checked"}>Aktif</label><button class="b" data-a="simpanS">Simpan Data Santri</button>${S.edit?`<button class="b g" data-a="batal">Batal edit</button>`:""}</div>
-  <div class="k">${S.roster.map(r=>`<div class="row"><div class="tx-left"><div class="avatar" style="width:38px;height:38px;font-size:13px">${inisial(r.nama)}</div><div><b>${esc(r.nama)}</b> ${r.aktif?"":pill(r.menunggu?"w":"d",r.menunggu?"menunggu":"nonaktif")}<br><span class="m">${esc(r.email)} · ${esc(r.nim||"tanpa NIM")}</span></div></div><button class="b s g" data-a="editS" data-v="${esc(r.email)}">Edit</button></div>`).join("")}</div>`;
-}
+function vSantri(){const e=S.roster.find(r=>r.email===S.edit)||{};
+  const pn=S.roster.filter(r=>r.menunggu),pend=pn.length?`<div class="k"><h2>Pendaftar baru (${pn.length})</h2>${pn.map(r=>`<div class="row"><div><b>${esc(r.nama)}</b><br><span class="m">${esc(r.email)} · NIM ${esc(r.nim||"-")}</span></div><div><button class="b s" data-a="setujui" data-v="${esc(r.email)}">Setujui</button><button class="b s g" data-a="abaikan" data-v="${esc(r.email)}">Abaikan</button></div></div>`).join("")}</div>`:"";
+  return `<h1>Daftar santri</h1>${pend}<div class="k"><h2>${S.edit?"Edit santri":"Tambah santri"}</h2>
+<label>Email kampus<input id="se" value="${esc(e.email||"")}" ${S.edit?"readonly":""}></label><label>Nama<input id="sn" value="${esc(e.nama||"")}"></label>
+<label>NIM<input id="si" inputmode="numeric" value="${esc(e.nim||"")}"></label><label>WhatsApp (628…)<input id="sw" value="${esc(e.wa||"")}"></label>
+<label>Mulai ditagih<input id="sm" type="month" value="${(e.mulai||ym(new Date())).slice(0,7)}"></label>
+<label>Peran<select id="sr"><option value="santri" ${e.role!=="bendahara"?"selected":""}>Santri</option><option value="bendahara" ${e.role==="bendahara"?"selected":""}>Bendahara</option></select></label>
+<label><input id="sa" type="checkbox" ${e.aktif===false?"":"checked"}>Aktif</label><button class="b" data-a="simpanS">Simpan</button>${S.edit?`<button class="b g" data-a="batal">Batal edit</button>`:""}</div>
+<div class="k">${S.roster.map(r=>`<div class="row"><div><b>${esc(r.nama)}</b> ${r.aktif?"":pill(r.menunggu?"w":"d",r.menunggu?"menunggu":"nonaktif")}<br><span class="m">${esc(r.email)} · ${esc(r.nim||"tanpa NIM")}</span></div><button class="b s g" data-a="editS" data-v="${esc(r.email)}">Edit</button></div>`).join("")}</div>`}
 
 const BLNF=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"],blf=b=>BLNF[+b.slice(5,7)-1]+" "+b.slice(0,4);
 function tunggak(r){const now=ym(new Date()),lewat=new Date().getDate()>(S.st.jatuh_tempo_hari||10);return bulan6().filter(b=>b>=r.mulai&&!status(r.email,b)&&(b<now||lewat))}
@@ -522,37 +204,21 @@ function pesanTagih(r,bs){
   return t.replace(/\{(\w+)\}/g,(x,k)=>m[k]??x)}
 function vIngat(){
   const rs=S.roster.filter(x=>x.role==="santri"&&x.aktif).map(r=>[r,tunggak(r)]).filter(x=>x[1].length);
-  return `<h1>Ingatkan Tagihan</h1><p class="m">${rs.length} santri belum membayar. Tekan WhatsApp untuk membuka chat dengan pesan siap kirim.</p>`+
+  return `<h1>Ingatkan</h1><p class="m">${rs.length} santri belum membayar. Tekan WhatsApp untuk membuka chat dengan pesan siap kirim, lalu tekan Kirim di WhatsApp.</p>`+
   (rs.map(([r,bs])=>{const w=nomorWa(r.wa);return `<div class="k"><b>${esc(r.nama)}</b><p class="m">Belum bayar: ${bs.map(bl).join(", ")} · ${rp(bs.length*(S.st.iuran||0))}</p>
-  ${w?`<a class="b s" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(pesanTagih(r,bs))}">WhatsApp</a>`:`<p class="m">Nomor WA belum diisi di tab Santri.</p>`}<button class="b s g" data-a="salin" data-v="${esc(r.email)}">Salin pesan</button></div>`}).join("")||`<div class="k"><p>Semua santri sudah membayar. Alhamdulillah.</p></div>`);
-}
+${w?`<a class="b s" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(pesanTagih(r,bs))}">WhatsApp</a>`:`<p class="m">Nomor WA belum diisi di tab Santri.</p>`}<button class="b s g" data-a="salin" data-v="${esc(r.email)}">Salin pesan</button></div>`}).join("")||`<div class="k"><p>Semua santri sudah membayar. Alhamdulillah.</p></div>`)}
 function vAtur(){const s=S.st;return `<h1>Pengaturan</h1><div class="k"><label>Nama pondok<input id="an" value="${esc(s.nama_pondok||"")}"></label><label>Nama Bendahara<input id="ab" value="${esc(s.nama_bendahara||"")}"></label>
 <label>Iuran per bulan (Rp)<input id="ai" type="number" value="${s.iuran||0}"></label><label>Saldo awal (Rp)<input id="as" type="number" value="${s.saldo_awal||0}"></label>
-<label>Jatuh tempo (tanggal)<input id="aj" type="number" min="1" max="28" value="${s.jatuh_tempo_hari||10}"></label><label>Isi pesan tagihan<textarea id="at" rows="5">${esc(s.tpl_tagih||"")}</textarea></label><p class="m">Kata ganti: {nama} {bulan} {nominal} {jatuh_tempo} {tautan}</p><label><input id="ao" type="checkbox" ${s.daftar_otomatis?"checked":""}>Santri baru langsung aktif tanpa persetujuan Bendahara</label><button class="b" data-a="simpanAtur">Simpan Pengaturan</button></div><button class="b g" data-a="keluar">Keluar</button>`}
-
-const NAV_ICONS={
-  tagihan:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>`,
-  dana:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/><circle cx="16" cy="14" r="1"/></svg>`,
-  profil:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>`,
-  verif:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 12l2 2 4-4"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg>`,
-  status:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg>`,
-  kas:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg>`,
-  santri:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="8" r="3.5"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 19a5 5 0 0 1 5-4"/></svg>`,
-  ingat:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`,
-  atur:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`
-};
+<label>Jatuh tempo (tanggal)<input id="aj" type="number" min="1" max="28" value="${s.jatuh_tempo_hari||10}"></label><label>Isi pesan tagihan<textarea id="at" rows="5">${esc(s.tpl_tagih||"")}</textarea></label><p class="m">Kata ganti: {nama} {bulan} {nominal} {jatuh_tempo} {tautan}</p><label><input id="ao" type="checkbox" ${s.daftar_otomatis?"checked":""}>Santri baru langsung aktif tanpa persetujuan Bendahara</label><button class="b" data-a="simpanAtur">Simpan</button></div><button class="b g" data-a="keluar">Keluar</button>`}
 
 function render(){
   const a=$("#app"),n=$("#nav");
   if(S.tahan){n.hidden=true;if(!S.tahanTampil){a.innerHTML=vSukses();S.tahanTampil=true}return}
   if(!S.u){n.hidden=true;a.innerHTML=vAuth();if(mode==="kode")setTimeout(()=>{const k=$("#kd");if(k){k.focus();otpGambar()}tickHitung()},60);return}
   if(!S.me||!S.me.aktif){n.hidden=true;const t=!S.me?["Akun belum terdaftar","Email ini belum ada di daftar santri. Hubungi Bendahara."]:S.me.menunggu?["Menunggu persetujuan","Pendaftaranmu sudah diterima. Bendahara akan memeriksa dan mengaktifkan akunmu. Halaman ini berubah sendiri setelah disetujui."]:["Akun dinonaktifkan","Hubungi Bendahara untuk mengaktifkan kembali."];a.innerHTML=`<div class="k"><h2>${t[0]}</h2><p>${t[1]}</p><button class="b g" data-a="keluar">Keluar</button></div>`;return}
-  const b=S.me.role==="bendahara";
-  const T=b?[["verif","Verif"],["status","Status"],["kas","Kas"],["santri","Santri"],["ingat","Ingat"],["atur","Atur"]]:[["tagihan","Home"],["dana","Kas"],["profil","Profil"]];
+  const b=S.me.role==="bendahara",T=b?[["verif","Verifikasi"],["status","Status"],["kas","Kas"],["santri","Santri"],["ingat","Ingatkan"],["atur","Atur"]]:[["tagihan","Tagihan"],["dana","Dana"],["profil","Profil"]];
   if(!T.some(t=>t[0]===S.tab))S.tab=T[0][0];
-  const midIdx=Math.floor(T.length/2);
-  n.hidden=false;
-  n.innerHTML=T.map(([k,l],i)=>`<button data-a="tab" data-v="${k}" class="${S.tab===k?"on":""}${i===midIdx?" mid":""}">${NAV_ICONS[k]||""}<span>${l}</span></button>`).join("");
+  n.hidden=false;n.innerHTML=T.map(([k,l])=>`<button data-a="tab" data-v="${k}" class="${S.tab===k?"on":""}">${l}</button>`).join("");
   a.innerHTML=({tagihan:vTagihan,dana:vDana,profil:vProfil,verif:vVerif,status:vStatus,kas:vKas,santri:vSantri,ingat:vIngat,atur:vAtur})[S.tab]();
 }
 
@@ -564,11 +230,10 @@ document.addEventListener("focusout",e=>{if(e.target.id==="kd")otpGambar()});
 let tHit;
 function mulaiHitung(){S.sampai=Date.now()+60000;clearInterval(tHit);tHit=setInterval(tickHitung,1000);tickHitung()}
 function tickHitung(){const el=$("#hit"),b=$("#ulang");if(!el){clearInterval(tHit);return}const s=Math.max(0,Math.ceil((S.sampai-Date.now())/1000));el.textContent=s>0?"Kirim ulang kode dalam "+String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"):"";if(b)b.hidden=s>0}
-function vSukses(){return `<div class="suk"><div class="gw"><div class="ring"></div><svg width="84" height="84" viewBox="0 0 64 64" aria-hidden="true"><g class="gb"><path class="sh" d="M20 28v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#b6f034" stroke-width="5" stroke-linecap="round"/><rect x="12" y="28" width="40" height="29" rx="8" fill="#b6f034"/><circle cx="32" cy="41" r="4.2" fill="#0d1307"/><rect x="30.4" y="43" width="3.2" height="7" rx="1.6" fill="#0d1307"/></g></svg></div><h2>Terverifikasi</h2><p>Email kampusmu sudah dikonfirmasi. Menyiapkan akunmu...</p></div>`}
+function vSukses(){return `<div class="suk"><div class="gw"><div class="ring"></div><svg width="84" height="84" viewBox="0 0 64 64" aria-hidden="true"><g class="gb"><path class="sh" d="M20 28v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#a3e635" stroke-width="5" stroke-linecap="round"/><rect x="12" y="28" width="40" height="29" rx="8" fill="#a3e635"/><circle cx="32" cy="41" r="4.2" fill="#10291c"/><rect x="30.4" y="43" width="3.2" height="7" rx="1.6" fill="#10291c"/></g></svg></div><h2>Terverifikasi</h2><p>Email kampusmu sudah dikonfirmasi. Menyiapkan akunmu...</p></div>`}
 const A={
   mode(el){mode=el.dataset.v;render()},
   tab(el){S.tab=el.dataset.v;S.edit=null;render()},
-  fokusBayar(){const e=$("#sec-bayar");if(e)e.scrollIntoView({behavior:"smooth"})},
   async masuk(){
     const id=$("#id").value.trim().toLowerCase(),pw=$("#pw").value;let email=id;
     if(!id||!pw)return pesan("Isi NIM/email dan sandi.");
