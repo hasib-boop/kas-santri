@@ -308,8 +308,9 @@ function langganan(){
 }
 
 /* ---------- Komponen Header Fintech ---------- */
+const avatarIsi=()=>{const d=S.pd||lokal();return d.pf.foto?`<img src="${esc(d.pf.foto)}" alt="Foto">`:esc(inisial(d.pf.nama||S.me?.nama||PROFIL.singkat))};
 function topHeader(title,amount,masukTxt,keluarTxt){
-  const foto=S.pd?.pf?.foto,logo=foto?`<img src="${esc(foto)}" alt="Foto">`:PROFIL.logo?`<img src="${esc(PROFIL.logo)}" alt="Logo">`:inisial(S.me?.nama||PROFIL.singkat);
+  const logo=avatarIsi();
   const uname=S.me?.nama||PROFIL.nama;
   const subUser=S.me?.nim?"NIM "+S.me.nim:PROFIL.singkat+" Yogyakarta";
   return `<div class="top-lime">
@@ -941,7 +942,7 @@ const rowT=(x,h)=>{const d=PD(),pi=x.j==="pindah",kt=ktg(d,x.k),c=x.j==="masuk"?
   return `<div class="row"><div class="tx-left"><div class="tx-ic" style="background:${c}2e;color:${c}">${ic}</div><div style="min-width:0"><div class="tx-title">${esc(x.c||(pi?"Pindah saldo":x.k))}</div><span class="m">${pi?esc(x.d)+" → "+esc(x.ke):esc(x.k)+" · "+esc(x.d)} · ${tgl(x.t)}</span></div></div><div style="text-align:right;flex:none"><b class="${x.j==="masuk"?"mn":x.j==="keluar"?"kl":""}">${x.j==="masuk"?"+":x.j==="keluar"?"−":""}${rp(x.n)}</b>${h?`<br><button class="lnk" data-a="phapus" data-v="${x.id}">Hapus</button>`:""}</div></div>`};
 function vPB(){const d=PD(),m=bln0(),tm=tM(d,m),mn=jum(tm,"masuk"),kl=jum(tm,"keluar"),p=pakaiBln(d,m),total=d.dp.reduce((s,w)=>s+saldoD(d,w),0),lalu=jum(tM(d,geserB(m,-1)),"keluar"),ak=d.kat.filter(k=>d.ang[k.n]).slice(0,4);
   const ins=lalu?`Pengeluaran ${kl<=lalu?"turun":"naik"} ${Math.round(Math.abs(kl-lalu)/lalu*100)}% dibanding ${namaB(geserB(m,-1))}.`:"";
-  const av=d.pf.foto?`<img src="${esc(d.pf.foto)}" alt="">`:esc(inisial(d.pf.nama||S.me?.nama));
+  const av=avatarIsi();
   return `<div class="hd"><div class="hdl"><button class="hav" data-a="ptab" data-v="atur" aria-label="Ubah foto profil">${av}</button><div style="min-width:0"><span class="m">${tglF(hari())}</span><h1>${gr()}${d.pf.nama?", "+esc(d.pf.nama):""}</h1></div></div><button class="pill-link" data-a="bukaMode">⇄ Ganti mode</button></div>
   <div class="g2"><div class="tot"><div class="tot-h"><span>Total saldo</span><span class="bd-m">${namaB(m)}</span></div><div class="tot-a">${rp(total)}</div><div class="tot-b"><div><small>↗ Pemasukan</small><b>${rp(mn)}</b></div><div><small>↙ Pengeluaran</small><b>${rp(kl)}</b></div></div></div>
   <div class="dg">${d.dp.map(w=>`<div class="k dc"><span class="ic">${ikW(w.n)}</span><div><span class="m">${esc(w.n)}</span><b>${rp(saldoD(d,w))}</b></div></div>`).join("")}<button class="k dc" data-a="pform" data-v="pindah"><span class="ic">⇄</span><div><span class="m">Antar dompet</span><b>Pindah saldo</b></div></button></div></div>
@@ -988,7 +989,7 @@ function renderP(a,n){const P=[["home","Beranda","tagihan"],["trx","Transaksi","
   a.innerHTML=sidebar()+`<div class="pc">${({home:vPB,trx:vPT,ang:vPA,tg:vPG,lap:vPL,form:vPF,atur:vPX})[S.pt]()}</div>`}
 const unduh=(isi,nama,tipe)=>{const u=URL.createObjectURL(new Blob([isi],{type:tipe})),l=document.createElement("a");l.href=u;l.download=nama;l.click()};
 Object.assign(A,{
- sec(el){S.sec=el.dataset.v;S.gantiMode=false;S.kwt=null;localStorage.setItem("kas_sec",S.sec);render();scrollTo(0,0)},
+ sec(el){S.sec=el.dataset.v;S.gantiMode=false;S.kwt=null;localStorage.setItem("kas_sec",S.sec);render();scrollTo(0,0);muatP().then(()=>{if(!sibuk())render()})},
  ptab(el){S.pt=el.dataset.v;render();scrollTo(0,0)},pform(el){if(el.dataset.v)S.pj=el.dataset.v;S.pt="form";render();scrollTo(0,0)},pjenis(el){S.pj=el.dataset.v;render()},
  pbl(el){const m=geserB(S.pb,+el.dataset.v);if(m>bln0())return;S.pb=m;render()},pfl(el){S.pf=el.dataset.v;render()},
  psimpan(){const n=+$("#pn").value;if(!(n>0))return info("Isi jumlah.");const d=PD(),o={id:Date.now(),j:S.pj,n,d:$("#pd").value,t:$("#pt").value||hari()};
@@ -1015,7 +1016,7 @@ document.addEventListener("change",e=>{const t=e.target,f=t.files&&t.files[0];
     im.onload=()=>{URL.revokeObjectURL(u);const m=Math.min(im.naturalWidth,im.naturalHeight),z=Math.min(320,m),c=document.createElement("canvas");c.width=c.height=z;c.getContext("2d").drawImage(im,(im.naturalWidth-m)/2,(im.naturalHeight-m)/2,m,m,0,0,z,z);const d=PD();d.pf.foto=c.toDataURL("image/jpeg",.8);d.pf._t=Date.now();if(ketik!==null)d.pf.nama=ketik.trim();PS(d);render();info("Foto profil diperbarui.")};
     im.onerror=()=>{URL.revokeObjectURL(u);info("Foto tidak bisa dibaca. Pakai format JPG atau PNG.")};im.src=u;t.value=""}});
 addEventListener("online",()=>{if(S.u&&S.me&&!S.belum)muatP()});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.u&&S.me&&S.sec==="pribadi"&&!S.belum)muatP().then(()=>{if(!sibuk())render()})});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.u&&S.me&&!S.belum)muatP().then(()=>{if(!sibuk())render()})});
 document.addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(el&&A[el.dataset.a])A[el.dataset.a](el)});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pw"){const b=document.querySelector('[data-a="masuk"],[data-a="daftar"]');if(b)b.click()}});
 
