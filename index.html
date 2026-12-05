@@ -298,8 +298,8 @@ async function load(){
   Object.assign(S,{me:me.data,st:st.data||{},iuran:iu.data||[],bukti:bu.data||[],keluar:ke.data||[],dana:da.data,roster:ro.data||[]});
   await muatP();paint();
 }
-const draf=()=>[...document.querySelectorAll("#fl,#kfl")].some(i=>i.files&&i.files.length)||!!($("#ct")&&$("#ct").value);
-function paint(){if(sibuk()||draf()){S.tunda=1;return}render()}
+const draf=()=>[...document.querySelectorAll("#fl,#kfl,#kfc")].some(i=>i.files&&i.files.length)||!!($("#ct")&&$("#ct").value);
+function paint(){if(sibuk()||draf()||S.kam){S.tunda=1;return}render()}
 document.addEventListener("focusout",()=>{if(S.tunda){S.tunda=0;setTimeout(()=>sibuk()?S.tunda=1:render(),150)}});
 function langganan(){
   if(S.ch)return;let t;
@@ -608,7 +608,10 @@ function vKas(){
   <label>Kategori<select id="kk">${["Dapur","Listrik & air","Perawatan","Kegiatan"].map(k=>`<option ${e.kategori===k?"selected":""}>${k}</option>`).join("")}</select></label>
   <label>Uraian<input id="ku" value="${esc(e.uraian||"")}" placeholder="Contoh: Belanja sayur & beras dapur"></label>
   <label>Jumlah (Rp)<input id="kj" type="number" min="1" value="${e.jumlah||""}"></label>
-  <label>Foto Nota / Bukti Belanja (Kamera atau Galeri)<input id="kfl" type="file" accept="image/*"></label>
+  <label>Foto Nota / Bukti Belanja</label>
+  <div style="display:flex;gap:8px;margin-top:5px"><button type="button" class="b s" style="flex:1;margin:0" data-a="kameraK">📷 Ambil foto</button><button type="button" class="b s g" style="flex:1;margin:0" data-a="galeriK">🖼️ Pilih dari galeri</button></div>
+  <input id="kfc" type="file" accept="image/*" capture="environment" hidden><input id="kfl" type="file" accept="image/*" hidden>
+  <p id="kinfo" class="m" style="margin-top:6px">Belum ada foto dipilih.</p>
   ${e.file_path?`<p class="m" style="margin-top:6px">Nota tersimpan. Pilih foto baru di atas jika ingin mengganti. <button type="button" class="lnk" style="color:var(--lime)" data-a="lihat" data-v="${esc(e.file_path)}">[Lihat nota saat ini]</button></p>`:""}
   <label><input id="kv" type="checkbox" ${e.tampil===false?"":"checked"}>Tampilkan ke santri (Transparansi)</label>
   <button class="b" data-a="simpanK" ${S.busy?"disabled":""}>${S.busy?"Menyimpan...":"Simpan Pengeluaran"}</button>${S.edit?`<button class="b g" data-a="batal">Batal edit</button>`:""}</div>
@@ -728,11 +731,34 @@ let tHit;
 function mulaiHitung(){S.sampai=Date.now()+60000;clearInterval(tHit);tHit=setInterval(tickHitung,1000);tickHitung()}
 function tickHitung(){const el=$("#hit"),b=$("#ulang");if(!el){clearInterval(tHit);return}const s=Math.max(0,Math.ceil((S.sampai-Date.now())/1000));el.textContent=s>0?"Kirim ulang kode dalam "+String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"):"";if(b)b.hidden=s>0}
 function vSukses(){return `<div class="suk"><div class="gw"><div class="ring"></div><svg width="84" height="84" viewBox="0 0 64 64" aria-hidden="true"><g class="gb"><path class="sh" d="M20 28v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#b6f034" stroke-width="5" stroke-linecap="round"/><rect x="12" y="28" width="40" height="29" rx="8" fill="#b6f034"/><circle cx="32" cy="41" r="4.2" fill="#0d1307"/><rect x="30.4" y="43" width="3.2" height="7" rx="1.6" fill="#0d1307"/></g></svg></div><h2>Terverifikasi</h2><p>Email kampusmu sudah dikonfirmasi. Menyiapkan akunmu...</p></div>`}
+/* ---------- Kamera langsung (getUserMedia), cadangan: input capture ---------- */
+async function bukaKamera(){
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){$("#kfc")?.click();return}
+  let st,face="environment";
+  const o=document.createElement("div");
+  o.style.cssText="position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column";
+  o.innerHTML='<video playsinline autoplay muted style="flex:1;min-height:0;width:100%;object-fit:contain"></video><div style="display:flex;gap:10px;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:#0d1307"><button type="button" class="b g" style="margin:0;flex:1" data-c="x">Batal</button><button type="button" class="b" style="margin:0;flex:2" data-c="s">📷 Ambil</button><button type="button" class="b g" style="margin:0;flex:1" data-c="f">Putar</button></div>';
+  const v=o.querySelector("video");
+  const stop=()=>{if(st)st.getTracks().forEach(x=>x.stop())};
+  const tutup=()=>{stop();o.remove();S.kam=false};
+  const mulai=async()=>{stop();st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:face},width:{ideal:1920}},audio:false});v.srcObject=st;await v.play().catch(()=>{})};
+  S.kam=true;document.body.appendChild(o);
+  try{await mulai()}catch(e){tutup();info("Kamera tidak bisa dibuka (izin ditolak?). Memakai kamera bawaan HP.");$("#kfc")?.click();return}
+  o.onclick=e=>{const c=e.target.closest("[data-c]")?.dataset.c;if(!c)return;
+    if(c==="x")tutup();
+    else if(c==="f"){face=face==="environment"?"user":"environment";mulai().catch(()=>info("Kamera tidak tersedia."))}
+    else if(c==="s"){if(!v.videoWidth)return;const cv=document.createElement("canvas");cv.width=v.videoWidth;cv.height=v.videoHeight;cv.getContext("2d").drawImage(v,0,0);
+      cv.toBlob(b=>{if(!b){info("Gagal mengambil foto.");return}
+        const f=new File([b],"nota-"+Date.now()+".jpg",{type:"image/jpeg"}),i=$("#kfc"),g=$("#kfl");tutup();if(!i)return;
+        const dt=new DataTransfer();dt.items.add(f);i.files=dt.files;if(g)g.value="";
+        const n=$("#kinfo");if(n)n.textContent="Foto dari kamera siap diunggah."},"image/jpeg",.9)}};
+}
 const A={
   mode(el){if(S.rv){S.rv=false;S.reset=false;sb.auth.signOut()}mode=el.dataset.v;render()},
   bukaMode(){S.gantiMode=true;render();scrollTo(0,0)},
   tutupMode(){S.gantiMode=false;render()},
   muatUlang(){load()},
+  kameraK(){bukaKamera()},galeriK(){$("#kfl").click()},
   bukaKwt(el){S.kwt=el.dataset.v;render();scrollTo(0,0)},
   tutupKwt(){S.kwt=null;render()},
   tutupVerifBaru(){S.verifBaru=null;render()},
@@ -870,7 +896,7 @@ const A={
   async simpanK(){
     if(S.busy)return;
     const lama=S.edit?S.keluar.find(x=>x.id===S.edit):null;
-    const f=$("#kfl")?.files?.[0];
+    const f=$("#kfc")?.files?.[0]||$("#kfl")?.files?.[0];
     const uraian=$("#ku").value.trim(),jumlah=+$("#kj").value,tanggal=$("#kt").value,kategori=$("#kk").value,tampil=$("#kv").checked;
     if(!uraian||!(jumlah>0)||!tanggal)return info("Lengkapi tanggal, uraian, dan jumlah.");
     S.busy=true;render();
@@ -1016,6 +1042,7 @@ Object.assign(A,{
 document.addEventListener("input",e=>{if(e.target.id==="ps"){S.pq=e.target.value;const l=$("#pl");if(l)l.innerHTML=listT()}});
 document.addEventListener("change",e=>{const t=e.target,f=t.files&&t.files[0];
   if(t.id==="pfk"){S.pfk=t.value;render()}
+  else if((t.id==="kfl"||t.id==="kfc")&&f){const o=$(t.id==="kfl"?"#kfc":"#kfl");if(o)o.value="";const i=$("#kinfo");if(i)i.textContent="Foto dipilih: "+f.name}
   else if(t.id==="pfoto"&&f){const nm=$("#pnm"),ketik=nm?nm.value:null,u=URL.createObjectURL(f),im=new Image();
     im.onload=()=>{URL.revokeObjectURL(u);const m=Math.min(im.naturalWidth,im.naturalHeight),z=Math.min(320,m),c=document.createElement("canvas");c.width=c.height=z;c.getContext("2d").drawImage(im,(im.naturalWidth-m)/2,(im.naturalHeight-m)/2,m,m,0,0,z,z);const d=PD();d.pf.foto=c.toDataURL("image/jpeg",.8);d.pf._t=Date.now();if(ketik!==null)d.pf.nama=ketik.trim();PS(d);render();info("Foto profil diperbarui.")};
     im.onerror=()=>{URL.revokeObjectURL(u);info("Foto tidak bisa dibaca. Pakai format JPG atau PNG.")};im.src=u;t.value=""}});
