@@ -352,6 +352,9 @@ nav button.mid.on{background:#0b1006;color:#fff}
 .rs{background:linear-gradient(165deg,#c7fb48,#9fda1c);color:#0d1307;border-radius:24px;padding:20px;margin:14px 0}.rs b{font-size:44px;display:block;line-height:1.1}
 .chip{display:inline-flex;gap:8px;align-items:center;background:var(--pn2);border:1px solid var(--ln);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;margin:0 6px 8px 0}.chip i{width:9px;height:9px;border-radius:50%}.chip button{border:0;background:none;color:var(--mu);cursor:pointer;font-size:15px;padding:0}
 .av{width:64px;height:64px;border-radius:18px;background:var(--pn2);display:grid;place-items:center;overflow:hidden;font-size:26px;flex:none}.av img{width:100%;height:100%;object-fit:cover}
+.hdl{display:flex;gap:14px;align-items:center;min-width:0}
+.hav{width:54px;height:54px;border-radius:50%;border:2px solid var(--lime);padding:0;background:var(--pn2);color:var(--lime);font:inherit;font-weight:800;font-size:18px;display:grid;place-items:center;overflow:hidden;cursor:pointer;flex:none}.hav img{width:100%;height:100%;object-fit:cover;display:block}
+.hav:focus-visible{outline:3px solid rgba(182,240,52,.5);outline-offset:2px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--pn2);padding:5px;border-radius:16px}.seg button{border:0;border-radius:12px;padding:12px;font-weight:800;background:none;color:var(--mu);cursor:pointer}.seg .on{background:var(--lime);color:#0d1307}
 .sb{display:none;position:fixed;left:0;top:0;bottom:0;width:248px;flex-direction:column;gap:8px;padding:20px 14px;background:#0b1006;border-right:1px solid var(--ln);z-index:10}
 .sbm{display:flex;gap:10px;align-items:center;padding:4px 8px 16px}.sbm b{display:block}.sbm small{color:var(--mu)}
@@ -697,10 +700,18 @@ const pk=()=>"kasp:"+(S.u?.email||"tamu"),kosong=()=>({tx:[],ang:{},tg:[],dp:DP.
 const fix=d=>{d.tx=d.tx||[];d.ang=d.ang||{};d.tg=d.tg||[];d.dp=d.dp&&d.dp.length?d.dp:kosong().dp;d.kat=d.kat&&d.kat.length?d.kat:kosong().kat;d.pf=d.pf||{};return d};
 const lokal=()=>{try{return fix(JSON.parse(localStorage.getItem(pk()))||kosong())}catch(e){return kosong()}};
 const PD=()=>S.pd||(S.pd=lokal());
-const PS=d=>{S.pd=d;try{localStorage.setItem(pk(),JSON.stringify(d))}catch(e){}sb.from("pribadi").upsert({email:S.u.email.toLowerCase(),data:d}).then(r=>{if(r.error)info("Gagal sinkron ke server: "+r.error.message)})};
+const PS=d=>{d._t=Date.now();S.pd=d;try{localStorage.setItem(pk(),JSON.stringify(d))}catch(e){}
+  const em=S.u.email.toLowerCase();S.belum=(S.belum||0)+1;
+  S.rantai=(S.rantai||Promise.resolve()).then(()=>sb.from("pribadi").upsert({email:em,data:S.pd})).then(r=>{if(r&&r.error)info("Belum tersimpan di server: "+r.error.message)}).catch(()=>info("Belum tersimpan di server. Periksa koneksi.")).then(()=>{S.belum--})};
 async function muatP(){const em=S.u.email.toLowerCase(),{data,error}=await sb.from("pribadi").select("data").eq("email",em).maybeSingle();
-  if(error){S.pd=lokal();return info("Tabel 'pribadi' belum siap: data sementara di perangkat.")}
-  if(data)S.pd=fix(data.data);else{const l=lokal();S.pd=l;if(l.tx.length||l.tg.length||Object.keys(l.ang).length)await sb.from("pribadi").upsert({email:em,data:l})}}
+  if(S.belum)return;
+  const l=lokal();
+  if(error){S.pd=l;return info("Tabel 'pribadi' belum siap: data sementara di perangkat.")}
+  const kirim=x=>sb.from("pribadi").upsert({email:em,data:x}).then(r=>{if(r.error)info("Belum tersimpan di server: "+r.error.message)});
+  if(!data){S.pd=l;await kirim(l);return}
+  const sv=fix(data.data);
+  if((l._t||0)>(sv._t||0)){S.pd=l;kirim(l)}
+  else{S.pd=sv;try{localStorage.setItem(pk(),JSON.stringify(sv))}catch(e){}}}
 const ktg=(d,n)=>d.kat.find(k=>k.n===n)||{n,c:"#9a8f80",i:"•"};
 const namaB=m=>BLNF[+m.slice(5,7)-1]+" "+m.slice(0,4),geserB=(m,k)=>{const t=new Date(+m.slice(0,4),+m.slice(5,7)-1+k,1);return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")};
 const tglF=s=>+s.slice(8)+" "+BLNF[+s.slice(5,7)-1]+" "+s.slice(0,4),tgl=s=>+s.slice(8)+" "+BLN[+s.slice(5,7)-1];
@@ -719,7 +730,8 @@ const rowT=(x,h)=>{const d=PD(),pi=x.j==="pindah",kt=ktg(d,x.k),c=x.j==="masuk"?
   return `<div class="row"><div class="tx-left"><div class="tx-ic" style="background:${c}2e;color:${c}">${ic}</div><div style="min-width:0"><div class="tx-title">${esc(x.c||(pi?"Pindah saldo":x.k))}</div><span class="m">${pi?esc(x.d)+" → "+esc(x.ke):esc(x.k)+" · "+esc(x.d)} · ${tgl(x.t)}</span></div></div><div style="text-align:right;flex:none"><b class="${x.j==="masuk"?"mn":x.j==="keluar"?"kl":""}">${x.j==="masuk"?"+":x.j==="keluar"?"−":""}${rp(x.n)}</b>${h?`<br><button class="lnk" data-a="phapus" data-v="${x.id}">Hapus</button>`:""}</div></div>`};
 function vPB(){const d=PD(),m=bln0(),tm=tM(d,m),mn=jum(tm,"masuk"),kl=jum(tm,"keluar"),p=pakaiBln(d,m),total=d.dp.reduce((s,w)=>s+saldoD(d,w),0),lalu=jum(tM(d,geserB(m,-1)),"keluar"),ak=d.kat.filter(k=>d.ang[k.n]).slice(0,4);
   const ins=lalu?`Pengeluaran ${kl<=lalu?"turun":"naik"} ${Math.round(Math.abs(kl-lalu)/lalu*100)}% dibanding ${namaB(geserB(m,-1))}.`:"";
-  return `<div class="hd"><div><span class="m">${tglF(hari())}</span><h1>${gr()}${d.pf.nama?", "+esc(d.pf.nama):""}</h1></div><button class="b s" data-a="pform" data-v="keluar">+ Catat transaksi</button></div>
+  const av=d.pf.foto?`<img src="${esc(d.pf.foto)}" alt="">`:esc(inisial(d.pf.nama||S.me?.nama));
+  return `<div class="hd"><div class="hdl"><button class="hav" data-a="ptab" data-v="atur" aria-label="Ubah foto profil">${av}</button><div style="min-width:0"><span class="m">${tglF(hari())}</span><h1>${gr()}${d.pf.nama?", "+esc(d.pf.nama):""}</h1></div></div><button class="b s" data-a="pform" data-v="keluar">+ Catat transaksi</button></div>
   <div class="g2"><div class="tot"><div class="tot-h"><span>Total saldo</span><span class="bd-m">${namaB(m)}</span></div><div class="tot-a">${rp(total)}</div><div class="tot-b"><div><small>↗ Pemasukan</small><b>${rp(mn)}</b></div><div><small>↙ Pengeluaran</small><b>${rp(kl)}</b></div></div></div>
   <div class="dg">${d.dp.map(w=>`<div class="k dc"><span class="ic">${ikW(w.n)}</span><div><span class="m">${esc(w.n)}</span><b>${rp(saldoD(d,w))}</b></div></div>`).join("")}<button class="k dc" data-a="pform" data-v="pindah"><span class="ic">⇄</span><div><span class="m">Antar dompet</span><b>Pindah saldo</b></div></button></div></div>
   <div class="g2" style="margin-top:14px"><div class="k"><div class="sec-head" style="margin-top:0"><h2>Anggaran bulan ini</h2><button class="pill-link" data-a="ptab" data-v="ang">Lihat semua</button></div>`+
@@ -754,7 +766,7 @@ function vPX(){const d=PD(),pakai=n=>d.tx.some(x=>x.d===n||x.ke===n),pk2=n=>d.tx
   <div class="k"><h2>Mode aplikasi</h2><p class="m">Data Pribadi dan ${b?"Bendahara":"Bayar Bulanan"} disimpan terpisah. Ganti kapan saja.</p><div class="seg"><button data-a="sec" data-v="pribadi" class="on">Pribadi</button><button data-a="sec" data-v="pondok">${b?"Bendahara":"Bayar Bulanan"}</button></div></div>
   <div class="k"><h2>Dompet</h2><p class="m">Isi saldo awal tiap dompet. Saldo sekarang dihitung otomatis dari transaksi.</p>${d.dp.map((w,i)=>`<div class="row" style="flex-wrap:wrap"><div class="tx-left"><span class="ic">${ikW(w.n)}</span><div><b>${esc(w.n)}</b><br><span class="m">Saldo kini ${rp(saldoD(d,w))}</span></div></div><div style="display:flex;gap:6px;align-items:center"><input id="aw${i}" type="number" value="${w.aw||0}" style="width:120px;margin:0" aria-label="Saldo awal ${esc(w.n)}"><button class="b s" data-a="psimpanW" data-v="${i}">Simpan</button>${pakai(w.n)?"":`<button class="b s g" data-a="phapusW" data-v="${i}">Hapus</button>`}</div></div>`).join("")}
   <label>Tambah dompet<input id="wn" placeholder="Contoh: GoPay"></label><label>Saldo awal (Rp)<input id="ww" type="number" value="0"></label><button class="b" data-a="ptambahW">Tambah dompet</button></div></div><div>
-  <div class="k"><h2>Profil</h2><div style="display:flex;gap:14px;align-items:center"><div class="av">${d.pf.foto?`<img src="${esc(d.pf.foto)}" alt="Foto">`:"👤"}</div><label style="margin:0;flex:1">Foto profil<input id="pfoto" type="file" accept="image/*"></label></div><p class="m">Diperkecil otomatis ke 400 px.</p><label>Nama panggilan (opsional)<input id="pnm" value="${esc(d.pf.nama||"")}"></label><button class="b" data-a="psimpanP">Simpan profil</button></div>
+  <div class="k"><h2>Profil</h2><div style="display:flex;gap:14px;align-items:center"><div class="av">${d.pf.foto?`<img src="${esc(d.pf.foto)}" alt="Foto">`:"👤"}</div><label style="margin:0;flex:1">Foto profil<input id="pfoto" type="file" accept="image/*"></label></div><p class="m">Dipotong persegi dan diperkecil otomatis. Foto tersimpan di akunmu.</p>${d.pf.foto?`<button class="b s g" data-a="pfotoH">Hapus foto</button>`:""}<label>Nama panggilan (opsional)<input id="pnm" value="${esc(d.pf.nama||"")}"></label><button class="b" data-a="psimpanP">Simpan profil</button></div>
   <div class="k"><h2>Kategori</h2>${d.kat.map(k=>`<span class="chip"><i style="background:${k.c}"></i>${esc(k.n)}${pk2(k.n)?"":`<button data-a="phapusK" data-v="${esc(k.n)}" aria-label="Hapus ${esc(k.n)}">×</button>`}</span>`).join("")}<label>Kategori baru<input id="kn" placeholder="Contoh: Kos"></label><label>Warna<input id="kc" type="color" value="#5b9bd5" style="height:44px;padding:4px"></label><button class="b" data-a="ptambahK">Tambah kategori</button></div>
   <div class="k"><h2>Cadangan</h2><button class="b g" data-a="pjson">Unduh cadangan (JSON)</button><label>Pulihkan dari cadangan<input id="pimp" type="file" accept="application/json"></label></div>
   <button class="b g" data-a="keluar">Keluar dari akun</button></div></div>`}
@@ -782,6 +794,7 @@ Object.assign(A,{
  phapusW(el){const d=PD();if(d.dp.length<2)return info("Minimal satu dompet.");d.dp.splice(el.dataset.v,1);PS(d);render()},
  ptambahK(){const n=$("#kn").value.trim(),d=PD();if(!n)return info("Isi nama kategori.");if(d.kat.some(k=>k.n.toLowerCase()===n.toLowerCase()))return info("Kategori sudah ada.");d.kat.push({n,c:$("#kc").value,i:"•"});PS(d);render()},
  phapusK(el){const d=PD();d.kat=d.kat.filter(k=>k.n!==el.dataset.v);delete d.ang[el.dataset.v];PS(d);render()},
+ pfotoH(){const d=PD();delete d.pf.foto;PS(d);render();info("Foto dihapus.")},
  psimpanP(){const d=PD();d.pf.nama=$("#pnm").value.trim();PS(d);info("Profil tersimpan.");render()},
  pjson(){unduh(JSON.stringify(PD(),null,1),"kas-pribadi-cadangan.json","application/json")},
  pcsv(){const m=S.pb,r=tM(PD(),m).map(x=>[x.t,x.j,x.k,x.d,x.ke||"",x.n,'"'+(x.c||"").replace(/"/g,'""')+'"'].join(","));unduh("tanggal,jenis,kategori,dompet,ke,jumlah,catatan\n"+r.join("\n"),"kas-pribadi-"+m+".csv","text/csv")},
@@ -789,12 +802,14 @@ Object.assign(A,{
 document.addEventListener("input",e=>{if(e.target.id==="ps"){S.pq=e.target.value;const l=$("#pl");if(l)l.innerHTML=listT()}});
 document.addEventListener("change",e=>{const t=e.target,f=t.files&&t.files[0];
   if(t.id==="pfk"){S.pfk=t.value;render()}
-  else if(t.id==="pfoto"&&f){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);const d=PD();d.pf.foto=c.toDataURL("image/jpeg",.8);PS(d);render()};im.src=r.result};r.readAsDataURL(f)}
+  else if(t.id==="pfoto"&&f){const nm=$("#pnm"),ketik=nm?nm.value:null,u=URL.createObjectURL(f),im=new Image();
+    im.onload=()=>{URL.revokeObjectURL(u);const m=Math.min(im.naturalWidth,im.naturalHeight),z=Math.min(320,m),c=document.createElement("canvas");c.width=c.height=z;c.getContext("2d").drawImage(im,(im.naturalWidth-m)/2,(im.naturalHeight-m)/2,m,m,0,0,z,z);const d=PD();d.pf.foto=c.toDataURL("image/jpeg",.8);if(ketik!==null)d.pf.nama=ketik.trim();PS(d);render();info("Foto profil diperbarui.")};
+    im.onerror=()=>{URL.revokeObjectURL(u);info("Foto tidak bisa dibaca. Pakai format JPG atau PNG.")};im.src=u;t.value=""}
   else if(t.id==="pimp"&&f){const r=new FileReader();r.onload=()=>{try{const d=fix(JSON.parse(r.result));if(!confirm("Timpa data pribadi dengan cadangan ini?"))return;PS(d);render();info("Cadangan dipulihkan.")}catch(x){info("File cadangan tidak valid.")}};r.readAsText(f)}});
 document.addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(el&&A[el.dataset.a])A[el.dataset.a](el)});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pw"){const b=document.querySelector('[data-a="masuk"],[data-a="daftar"]');if(b)b.click()}});
 
 /* ---------- Mulai ---------- */
-sb.auth.onAuthStateChange((_e,session)=>{S.u=session?.user||null;setTimeout(()=>{if(S.u){mode="masuk";langganan();load()}else{if(S.ch){sb.removeChannel(S.ch);S.ch=null}render()}},0)});
+sb.auth.onAuthStateChange((_e,session)=>{S.u=session?.user||null;if(!S.u){S.pd=null;S.rantai=null}setTimeout(()=>{if(S.u){mode="masuk";langganan();load()}else{if(S.ch){sb.removeChannel(S.ch);S.ch=null}render()}},0)});
 render();
 </script></body></html>
