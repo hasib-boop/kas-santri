@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d1208"><title>Kas Santri UNU Yogyakarta</title>
+<meta name="theme-color" content="#0d1208"><title>Keuangan Santri UNU Yogyakarta</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -262,7 +262,10 @@ nav button.mid.on{background:#0b1006;color:#fff}
   font-weight:800;font-size:12px;
   display:flex;align-items:center;justify-content:center;overflow:hidden;
 }
-.brand-logo img{width:100%;height:100%;object-fit:cover}
+.brand-logo img{width:100%;height:100%;object-fit:contain;background:#fff;padding:3px;box-sizing:border-box}
+.auth-logo{display:block;width:84px;height:auto;background:#fff;border-radius:22px;padding:10px 12px;margin:18px 0 4px;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.syn{border:0;border-radius:999px;padding:3px 10px;font:inherit;font-size:11px;font-weight:700;cursor:pointer;background:var(--pn2);color:var(--mu);margin-left:8px}.syn.ok{color:var(--ok-t)}.syn.gagal{color:#ff8978;background:rgba(255,137,120,.12)}
+.sbc{display:flex;gap:8px;align-items:center;justify-content:center;border:0;border-radius:14px;background:var(--lime);color:#0d1307;font:inherit;font-weight:800;padding:12px;cursor:pointer;margin:6px 0}
 .year-pill{
   background:rgba(16,22,10,.12);color:#0d1307;
   padding:5px 12px;border-radius:999px;
@@ -376,7 +379,7 @@ const SB_URL="https://iirssutilikqhpxchqmx.supabase.co", SB_KEY="sb_publishable_
 /* ================================================================== */
 const sb=supabase.createClient(SB_URL,SB_KEY);
 /* PROFIL PONDOK: ganti nama/motto, dan isi logo dengan alamat gambar atau data:image/... bila sudah ada */
-const PROFIL={nama:"Pondok Pesantren Mahasiswa UNU Yogyakarta",singkat:"UNU",logo:""};
+const PROFIL={nama:"Pondok Pesantren Mahasiswa UNU Yogyakarta",singkat:"UNU",logo:"data:image/png;base64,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"};
 const OTP_PANJANG=6;
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rp=n=>"Rp"+Number(n||0).toLocaleString("id-ID"),BLN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
@@ -455,9 +458,10 @@ function vAuth(){
   return `<div class="auth-wrap">
     <div class="auth-hero">
       <div class="auth-brand">
-        <div class="brand-pill"><div class="brand-logo">${logo}</div><span>Kas Santri</span></div>
+        <div class="brand-pill"><div class="brand-logo">${logo}</div><span>Keuangan Santri UNU</span></div>
         <span class="year-pill">UNU Jogja</span>
       </div>
+      ${PROFIL.logo?`<img class="auth-logo" src="${esc(PROFIL.logo)}" alt="Logo UNU Yogyakarta">`:""}
       <h1>${esc(PROFIL.nama)}</h1>
       <p>${m?"Portal transparansi iuran & kas pondok santri.":"Daftarkan akun santri baru dengan email kampus."}</p>
       <div class="auth-switch">
@@ -473,7 +477,7 @@ function vAuth(){
       <label>Sandi${m?"":" (minimal 8 karakter)"}<input id="pw" type="password" autocomplete="${m?"current-password":"new-password"}" placeholder="••••••••"></label>
       ${m?"":`<p class="m" style="margin-top:8px">Buat sandi khusus aplikasi ini (jangan gunakan sandi SIAKAD). Kode OTP dikirim ke email kampus.</p>`}
       <p id="err" role="alert"></p>
-      <button class="b" data-a="${m?"masuk":"daftar"}">${m?"Masuk ke Kas Santri":"Daftar Sekarang"}</button>
+      <button class="b" data-a="${m?"masuk":"daftar"}">${m?"Masuk":"Daftar Sekarang"}</button>
     </div>
   </div>`;
 }
@@ -700,18 +704,21 @@ const pk=()=>"kasp:"+(S.u?.email||"tamu"),kosong=()=>({tx:[],ang:{},tg:[],dp:DP.
 const fix=d=>{d.tx=d.tx||[];d.ang=d.ang||{};d.tg=d.tg||[];d.dp=d.dp&&d.dp.length?d.dp:kosong().dp;d.kat=d.kat&&d.kat.length?d.kat:kosong().kat;d.pf=d.pf||{};return d};
 const lokal=()=>{try{return fix(JSON.parse(localStorage.getItem(pk()))||kosong())}catch(e){return kosong()}};
 const PD=()=>S.pd||(S.pd=lokal());
-const PS=d=>{d._t=Date.now();S.pd=d;try{localStorage.setItem(pk(),JSON.stringify(d))}catch(e){}
+const synPill=()=>{const k=S.sync||{};return k.s==="gagal"?`<button id="syn" class="syn gagal" data-a="ptab" data-v="atur">Belum tersinkron</button>`:k.s==="proses"?`<button id="syn" class="syn" data-a="ptab" data-v="atur">Menyimpan...</button>`:k.s==="ok"?`<button id="syn" class="syn ok" data-a="ptab" data-v="atur">Tersinkron</button>`:`<span id="syn"></span>`},
+  setSync=o=>{S.sync=o;const e=$("#syn");if(e)e.outerHTML=synPill()};
+const PS=d=>{d._t=Date.now();S.pd=d;setSync({s:"proses"});try{localStorage.setItem(pk(),JSON.stringify(d))}catch(e){}
   const em=S.u.email.toLowerCase();S.belum=(S.belum||0)+1;
-  S.rantai=(S.rantai||Promise.resolve()).then(()=>sb.from("pribadi").upsert({email:em,data:S.pd})).then(r=>{if(r&&r.error)info("Belum tersimpan di server: "+r.error.message)}).catch(()=>info("Belum tersimpan di server. Periksa koneksi.")).then(()=>{S.belum--})};
+  S.rantai=(S.rantai||Promise.resolve()).then(()=>sb.from("pribadi").upsert({email:em,data:S.pd})).then(r=>{if(r&&r.error){setSync({s:"gagal",m:r.error.message});info("Belum tersimpan di server: "+r.error.message)}else setSync({s:"ok",t:Date.now()})}).catch(()=>{setSync({s:"gagal",m:"koneksi terputus"});info("Belum tersimpan di server. Periksa koneksi.")}).then(()=>{S.belum--})};
 async function muatP(){const em=S.u.email.toLowerCase(),{data,error}=await sb.from("pribadi").select("data").eq("email",em).maybeSingle();
   if(S.belum)return;
   const l=lokal();
-  if(error){S.pd=l;return info("Tabel 'pribadi' belum siap: data sementara di perangkat.")}
-  const kirim=x=>sb.from("pribadi").upsert({email:em,data:x}).then(r=>{if(r.error)info("Belum tersimpan di server: "+r.error.message)});
+  if(error){S.pd=l;setSync({s:"gagal",m:error.message});return info("Data pribadi belum bisa disinkron: "+error.message)}
+  const kirim=x=>sb.from("pribadi").upsert({email:em,data:x}).then(r=>{if(r.error){setSync({s:"gagal",m:r.error.message});info("Belum tersimpan di server: "+r.error.message)}else setSync({s:"ok",t:Date.now()})});
   if(!data){S.pd=l;await kirim(l);return}
-  const sv=fix(data.data);
-  if((l._t||0)>(sv._t||0)){S.pd=l;kirim(l)}
-  else{S.pd=sv;try{localStorage.setItem(pk(),JSON.stringify(sv))}catch(e){}}}
+  const sv=fix(data.data);let h=(l._t||0)>(sv._t||0)?l:sv;
+  if((l.pf._t||0)>(sv.pf._t||0)&&h!==l)h={...h,pf:l.pf};else if((sv.pf._t||0)>(l.pf._t||0)&&h!==sv)h={...h,pf:sv.pf};
+  S.pd=h;try{localStorage.setItem(pk(),JSON.stringify(h))}catch(e){}
+  if(h!==sv)await kirim(h);else setSync({s:"ok",t:Date.now()})}
 const ktg=(d,n)=>d.kat.find(k=>k.n===n)||{n,c:"#9a8f80",i:"•"};
 const namaB=m=>BLNF[+m.slice(5,7)-1]+" "+m.slice(0,4),geserB=(m,k)=>{const t=new Date(+m.slice(0,4),+m.slice(5,7)-1+k,1);return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")};
 const tglF=s=>+s.slice(8)+" "+BLNF[+s.slice(5,7)-1]+" "+s.slice(0,4),tgl=s=>+s.slice(8)+" "+BLN[+s.slice(5,7)-1];
@@ -731,7 +738,7 @@ const rowT=(x,h)=>{const d=PD(),pi=x.j==="pindah",kt=ktg(d,x.k),c=x.j==="masuk"?
 function vPB(){const d=PD(),m=bln0(),tm=tM(d,m),mn=jum(tm,"masuk"),kl=jum(tm,"keluar"),p=pakaiBln(d,m),total=d.dp.reduce((s,w)=>s+saldoD(d,w),0),lalu=jum(tM(d,geserB(m,-1)),"keluar"),ak=d.kat.filter(k=>d.ang[k.n]).slice(0,4);
   const ins=lalu?`Pengeluaran ${kl<=lalu?"turun":"naik"} ${Math.round(Math.abs(kl-lalu)/lalu*100)}% dibanding ${namaB(geserB(m,-1))}.`:"";
   const av=d.pf.foto?`<img src="${esc(d.pf.foto)}" alt="">`:esc(inisial(d.pf.nama||S.me?.nama));
-  return `<div class="hd"><div class="hdl"><button class="hav" data-a="ptab" data-v="atur" aria-label="Ubah foto profil">${av}</button><div style="min-width:0"><span class="m">${tglF(hari())}</span><h1>${gr()}${d.pf.nama?", "+esc(d.pf.nama):""}</h1></div></div><button class="b s" data-a="pform" data-v="keluar">+ Catat transaksi</button></div>
+  return `<div class="hd"><div class="hdl"><button class="hav" data-a="ptab" data-v="atur" aria-label="Ubah foto profil">${av}</button><div style="min-width:0"><span class="m">${tglF(hari())}</span>${synPill()}<h1>${gr()}${d.pf.nama?", "+esc(d.pf.nama):""}</h1></div></div></div>
   <div class="g2"><div class="tot"><div class="tot-h"><span>Total saldo</span><span class="bd-m">${namaB(m)}</span></div><div class="tot-a">${rp(total)}</div><div class="tot-b"><div><small>↗ Pemasukan</small><b>${rp(mn)}</b></div><div><small>↙ Pengeluaran</small><b>${rp(kl)}</b></div></div></div>
   <div class="dg">${d.dp.map(w=>`<div class="k dc"><span class="ic">${ikW(w.n)}</span><div><span class="m">${esc(w.n)}</span><b>${rp(saldoD(d,w))}</b></div></div>`).join("")}<button class="k dc" data-a="pform" data-v="pindah"><span class="ic">⇄</span><div><span class="m">Antar dompet</span><b>Pindah saldo</b></div></button></div></div>
   <div class="g2" style="margin-top:14px"><div class="k"><div class="sec-head" style="margin-top:0"><h2>Anggaran bulan ini</h2><button class="pill-link" data-a="ptab" data-v="ang">Lihat semua</button></div>`+
@@ -768,10 +775,10 @@ function vPX(){const d=PD(),pakai=n=>d.tx.some(x=>x.d===n||x.ke===n),pk2=n=>d.tx
   <label>Tambah dompet<input id="wn" placeholder="Contoh: GoPay"></label><label>Saldo awal (Rp)<input id="ww" type="number" value="0"></label><button class="b" data-a="ptambahW">Tambah dompet</button></div></div><div>
   <div class="k"><h2>Profil</h2><div style="display:flex;gap:14px;align-items:center"><div class="av">${d.pf.foto?`<img src="${esc(d.pf.foto)}" alt="Foto">`:"👤"}</div><label style="margin:0;flex:1">Foto profil<input id="pfoto" type="file" accept="image/*"></label></div><p class="m">Dipotong persegi dan diperkecil otomatis. Foto tersimpan di akunmu.</p>${d.pf.foto?`<button class="b s g" data-a="pfotoH">Hapus foto</button>`:""}<label>Nama panggilan (opsional)<input id="pnm" value="${esc(d.pf.nama||"")}"></label><button class="b" data-a="psimpanP">Simpan profil</button></div>
   <div class="k"><h2>Kategori</h2>${d.kat.map(k=>`<span class="chip"><i style="background:${k.c}"></i>${esc(k.n)}${pk2(k.n)?"":`<button data-a="phapusK" data-v="${esc(k.n)}" aria-label="Hapus ${esc(k.n)}">×</button>`}</span>`).join("")}<label>Kategori baru<input id="kn" placeholder="Contoh: Kos"></label><label>Warna<input id="kc" type="color" value="#5b9bd5" style="height:44px;padding:4px"></label><button class="b" data-a="ptambahK">Tambah kategori</button></div>
-  <div class="k"><h2>Cadangan</h2><button class="b g" data-a="pjson">Unduh cadangan (JSON)</button><label>Pulihkan dari cadangan<input id="pimp" type="file" accept="application/json"></label></div>
+  <div class="k"><h2>Sinkronisasi</h2><p class="m">${S.sync.s==="gagal"?"Data baru tersimpan di perangkat ini saja, belum di server, jadi tidak muncul di perangkat lain. "+(S.sync.m?"Penyebab: "+esc(S.sync.m)+". ":"")+"Jika tabel belum dibuat, jalankan pribadi.sql di Supabase SQL Editor, lalu tekan tombol di bawah.":S.sync.s==="proses"?"Sedang menyimpan ke server...":"Data pribadimu tersimpan di server dan ikut muncul di HP atau laptop lain"+(S.sync.t?" (terakhir "+new Date(S.sync.t).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+")":"")+"."}</p><button class="b g" data-a="psinkron">Sinkronkan sekarang</button></div>
   <button class="b g" data-a="keluar">Keluar dari akun</button></div></div>`}
 const SBI=[["home","Beranda","tagihan"],["trx","Transaksi","kas"],["ang","Anggaran","dana"],["tg","Tabungan","tgt"],["lap","Laporan","status"],["atur","Atur","atur"]];
-const sidebar=()=>`<aside class="sb"><div class="sbm"><span class="brand-logo">${esc(PROFIL.singkat)}</span><div><b>Kas Santri</b><small>Mode Pribadi</small></div></div><div class="sbn">${SBI.map(([k,l,i])=>`<button data-a="ptab" data-v="${k}" class="${S.pt===k?"on":""}">${NAV_ICONS[i]}<span>${l}</span></button>`).join("")}</div><button class="sbg" data-a="sec" data-v="pondok">⇄ Ganti mode</button></aside>`;
+const sidebar=()=>`<aside class="sb"><div class="sbm"><span class="brand-logo">${PROFIL.logo?`<img src="${esc(PROFIL.logo)}" alt="">`:esc(PROFIL.singkat)}</span><div><b>Keuangan Santri UNU</b><small>Mode Pribadi</small></div></div><button class="sbc" data-a="pform" data-v="keluar">+ Catat transaksi</button><div class="sbn">${SBI.map(([k,l,i])=>`<button data-a="ptab" data-v="${k}" class="${S.pt===k?"on":""}">${NAV_ICONS[i]}<span>${l}</span></button>`).join("")}</div><button class="sbg" data-a="sec" data-v="pondok">⇄ Ganti mode</button></aside>`;
 function renderP(a,n){const P=[["home","Beranda","tagihan"],["trx","Transaksi","kas"],["ang","Anggaran","dana"],["+"],["tg","Tabungan","tgt"],["lap","Laporan","status"],["atur","Atur","atur"]];
   a.className="pw";document.body.classList.add("pwide");n.hidden=false;n.classList.add("p7");
   n.innerHTML=P.map(([k,l,i])=>k==="+"?`<button class="mid" data-a="pform" data-v="keluar" aria-label="Catat transaksi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg><span>Catat</span></button>`:`<button data-a="ptab" data-v="${k}" class="${S.pt===k?"on":""}">${NAV_ICONS[i]}<span>${l}</span></button>`).join("");
@@ -794,18 +801,18 @@ Object.assign(A,{
  phapusW(el){const d=PD();if(d.dp.length<2)return info("Minimal satu dompet.");d.dp.splice(el.dataset.v,1);PS(d);render()},
  ptambahK(){const n=$("#kn").value.trim(),d=PD();if(!n)return info("Isi nama kategori.");if(d.kat.some(k=>k.n.toLowerCase()===n.toLowerCase()))return info("Kategori sudah ada.");d.kat.push({n,c:$("#kc").value,i:"•"});PS(d);render()},
  phapusK(el){const d=PD();d.kat=d.kat.filter(k=>k.n!==el.dataset.v);delete d.ang[el.dataset.v];PS(d);render()},
- pfotoH(){const d=PD();delete d.pf.foto;PS(d);render();info("Foto dihapus.")},
- psimpanP(){const d=PD();d.pf.nama=$("#pnm").value.trim();PS(d);info("Profil tersimpan.");render()},
- pjson(){unduh(JSON.stringify(PD(),null,1),"kas-pribadi-cadangan.json","application/json")},
+ async psinkron(){PS(PD());await S.rantai;await muatP();render();info(S.sync.s==="ok"?"Tersinkron.":"Masih gagal: "+(S.sync.m||"periksa koneksi"))},
+ pfotoH(){const d=PD();delete d.pf.foto;d.pf._t=Date.now();PS(d);render();info("Foto dihapus.")},
+ psimpanP(){const d=PD();d.pf.nama=$("#pnm").value.trim();d.pf._t=Date.now();PS(d);info("Profil tersimpan.");render()},
  pcsv(){const m=S.pb,r=tM(PD(),m).map(x=>[x.t,x.j,x.k,x.d,x.ke||"",x.n,'"'+(x.c||"").replace(/"/g,'""')+'"'].join(","));unduh("tanggal,jenis,kategori,dompet,ke,jumlah,catatan\n"+r.join("\n"),"kas-pribadi-"+m+".csv","text/csv")},
  pcetak(){print()}});
 document.addEventListener("input",e=>{if(e.target.id==="ps"){S.pq=e.target.value;const l=$("#pl");if(l)l.innerHTML=listT()}});
 document.addEventListener("change",e=>{const t=e.target,f=t.files&&t.files[0];
   if(t.id==="pfk"){S.pfk=t.value;render()}
   else if(t.id==="pfoto"&&f){const nm=$("#pnm"),ketik=nm?nm.value:null,u=URL.createObjectURL(f),im=new Image();
-    im.onload=()=>{URL.revokeObjectURL(u);const m=Math.min(im.naturalWidth,im.naturalHeight),z=Math.min(320,m),c=document.createElement("canvas");c.width=c.height=z;c.getContext("2d").drawImage(im,(im.naturalWidth-m)/2,(im.naturalHeight-m)/2,m,m,0,0,z,z);const d=PD();d.pf.foto=c.toDataURL("image/jpeg",.8);if(ketik!==null)d.pf.nama=ketik.trim();PS(d);render();info("Foto profil diperbarui.")};
-    im.onerror=()=>{URL.revokeObjectURL(u);info("Foto tidak bisa dibaca. Pakai format JPG atau PNG.")};im.src=u;t.value=""}
-  else if(t.id==="pimp"&&f){const r=new FileReader();r.onload=()=>{try{const d=fix(JSON.parse(r.result));if(!confirm("Timpa data pribadi dengan cadangan ini?"))return;PS(d);render();info("Cadangan dipulihkan.")}catch(x){info("File cadangan tidak valid.")}};r.readAsText(f)}});
+    im.onload=()=>{URL.revokeObjectURL(u);const m=Math.min(im.naturalWidth,im.naturalHeight),z=Math.min(320,m),c=document.createElement("canvas");c.width=c.height=z;c.getContext("2d").drawImage(im,(im.naturalWidth-m)/2,(im.naturalHeight-m)/2,m,m,0,0,z,z);const d=PD();d.pf.foto=c.toDataURL("image/jpeg",.8);d.pf._t=Date.now();if(ketik!==null)d.pf.nama=ketik.trim();PS(d);render();info("Foto profil diperbarui.")};
+    im.onerror=()=>{URL.revokeObjectURL(u);info("Foto tidak bisa dibaca. Pakai format JPG atau PNG.")};im.src=u;t.value=""}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.u&&S.me&&S.sec==="pribadi"&&!S.belum)muatP().then(()=>{if(!sibuk())render()})});
 document.addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(el&&A[el.dataset.a])A[el.dataset.a](el)});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pw"){const b=document.querySelector('[data-a="masuk"],[data-a="daftar"]');if(b)b.click()}});
 
