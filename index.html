@@ -176,8 +176,75 @@ nav.p7 button{font-size:10px}
  .g2{grid-template-columns:1.15fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g3.sm .big{font-size:20px}.rg{grid-template-columns:repeat(4,1fr)}
 }
 @media print{nav,.b,.sb,.ic-btn,.mode-pill,.top-lime{display:none!important}body{background:#fff;color:#000}main{max-width:none;padding:0}}
+
+/* ===== Perbaikan dock, banner login, animasi, footer ===== */
+nav[hidden]{display:none!important}
+.auth-hero{box-shadow:0 16px 34px rgba(182,240,52,.14)}
+.lockup{display:flex;align-items:center;gap:14px;margin:2px 0 12px}
+.lk-logo{width:64px;height:auto;flex:none;filter:brightness(0)}
+.lk-t{min-width:0}
+.lk-t .kp{display:inline-block;font-style:normal;background:rgba(13,19,7,.14);color:#0d1307;padding:4px 11px;border-radius:999px;font-size:11.5px;font-weight:800;margin-bottom:6px}
+.lk-t b{display:block;font-size:16px;line-height:1.18;font-weight:800;letter-spacing:.03em}
+.lk-t .sub{display:block;font-size:13px;font-weight:600;opacity:.88;margin-top:3px}
+.ft{max-width:480px;margin:6px auto 0;padding:10px 16px 6px;text-align:center;font-size:12px;color:var(--mu)}.ft b{color:var(--tx);font-weight:700}
+@media print{.ft,#splash{display:none!important}}
+
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.55) rotate(-8deg)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+@keyframes heroIn{from{opacity:0;transform:translateY(-34px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes navIn{from{transform:translateY(110%)}to{transform:none}}
+@keyframes ringPulse{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.55);opacity:0}}
+@keyframes unlock{0%{transform:none}60%{transform:translateY(-5px) rotate(-30deg)}100%{transform:translateY(-4px) rotate(-24deg)}}
+@keyframes spFb{to{visibility:hidden;pointer-events:none}}
+
+/* Splash */
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;color:#fff;padding:24px;background:radial-gradient(ellipse at 50% 35%,#0f7a3a 0%,#08481f 55%,#04260f 100%);transition:transform .85s cubic-bezier(.76,0,.24,1),border-radius .85s cubic-bezier(.76,0,.24,1);animation:spFb 0s 5s forwards}
+#splash.out{transform:translateY(-104%);border-radius:0 0 50% 50%/0 0 22vh 22vh}
+.sp-logo{position:relative;width:124px;height:124px;margin:0 auto 20px;display:grid;place-items:center}
+.sp-logo::before,.sp-logo::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(182,240,52,.55);animation:ringPulse 1.7s .5s ease-out infinite}
+.sp-logo::after{animation-delay:1.2s}
+.sp-logo img{width:92px;height:auto;filter:brightness(0) invert(1);animation:pop .9s .1s cubic-bezier(.2,.9,.3,1.25) backwards}
+.sp-t{font-size:24px;font-weight:800;letter-spacing:.01em;animation:up .7s .55s backwards}
+.sp-s{font-size:12.5px;opacity:.85;margin-top:6px;line-height:1.45;animation:up .7s .75s backwards}
+.sp-bar{width:120px;height:3px;border-radius:3px;background:rgba(255,255,255,.18);margin:24px auto 0;overflow:hidden}
+.sp-bar i{display:block;height:100%;background:var(--lime);transform-origin:left;animation:growx 1.4s .4s cubic-bezier(.4,0,.2,1) backwards}
+
+/* Masuk layar login */
+.auth-wrap.first .auth-hero{animation:heroIn .8s calc(var(--d,0s)) cubic-bezier(.2,.8,.2,1) backwards}
+.auth-wrap.first .lk-logo{animation:pop .8s calc(var(--d,0s) + .15s) cubic-bezier(.2,.9,.3,1.2) backwards}
+.auth-wrap.first .lk-t .kp{animation:up .6s calc(var(--d,0s) + .25s) backwards}
+.auth-wrap.first .lk-t b{animation:up .6s calc(var(--d,0s) + .33s) backwards}
+.auth-wrap.first .lk-t .sub{animation:up .6s calc(var(--d,0s) + .41s) backwards}
+.auth-wrap.first .auth-hero p{animation:up .6s calc(var(--d,0s) + .5s) backwards}
+.auth-wrap.first .auth-switch{animation:up .6s calc(var(--d,0s) + .6s) backwards}
+.sheet>*:nth-child(1),.dk>*:nth-child(1){--i:0}.sheet>*:nth-child(2),.dk>*:nth-child(2){--i:1}.sheet>*:nth-child(3),.dk>*:nth-child(3){--i:2}.sheet>*:nth-child(4),.dk>*:nth-child(4){--i:3}.sheet>*:nth-child(5),.dk>*:nth-child(5){--i:4}.sheet>*:nth-child(6),.dk>*:nth-child(6){--i:5}.sheet>*:nth-child(7),.dk>*:nth-child(7){--i:6}.sheet>*:nth-child(8),.dk>*:nth-child(8){--i:7}.sheet>*:nth-child(n+9),.dk>*:nth-child(n+9){--i:8}
+.sheet>*,.dk>*{animation:up .5s calc(.06s*var(--i,0)) cubic-bezier(.2,.8,.2,1) backwards}
+.auth-wrap.first .sheet>*{animation-delay:calc(var(--d,0s) + .55s + .08s*var(--i,0))}
+
+/* Tombol berubah jadi loading */
+.b{transition:width .4s cubic-bezier(.3,.9,.3,1),border-radius .4s,padding .3s,transform .15s}
+.b:active,nav button:active,.hav:active,.pill-link:active{transform:scale(.97)}
+.b.ld{width:54px;height:54px;padding:0;border-radius:50%;font-size:0;color:transparent;display:flex;margin-left:auto;margin-right:auto;pointer-events:none}
+.b.ld::after{content:"";width:22px;height:22px;border-radius:50%;border:3px solid rgba(13,19,7,.25);border-top-color:#0d1307;animation:spin .7s linear infinite}
+
+/* Masuk ke aplikasi */
+.stg{animation:up .55s calc(var(--d,0s) + var(--i,0)*.07s) cubic-bezier(.2,.8,.2,1) backwards}
+.stg .bp i{transform-origin:bottom;animation:grow .8s calc(var(--d,0s) + .3s) cubic-bezier(.2,.8,.2,1) backwards}
+.stg .bar i{transform-origin:left;animation:growx .9s calc(var(--d,0s) + .35s) cubic-bezier(.2,.8,.2,1) backwards}
+nav.ent{animation:navIn .6s calc(var(--d,0s) + .25s) cubic-bezier(.2,.8,.2,1) backwards}
+.gw .ring{animation:ringPulse 1.3s ease-out infinite}
+.gb{transform-origin:32px 42px;animation:scaleIn .6s backwards}
+.sh{transform-origin:44px 28px;animation:unlock .7s .55s cubic-bezier(.3,1.4,.5,1) both}
+.suk h2{animation:up .6s .5s backwards}.suk p{animation:up .6s .65s backwards}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#splash{display:none}}
 </style></head>
-<body><main id="app"></main><nav id="nav" hidden></nav><div id="toast" role="status"></div>
+<body><main id="app"></main><footer class="ft">Dibuat oleh <b>Muh. Hasib</b></footer><nav id="nav" hidden></nav><div id="toast" role="status"></div>
+<div id="splash" aria-hidden="true"><div><div class="sp-logo"><img alt=""></div><div class="sp-t">Keuangan Santri UNU</div><div class="sp-s">Pondok Pesantren Mahasiswa<br>Universitas Nahdlatul Ulama Yogyakarta</div><div class="sp-bar"><i></i></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
 <script>
 const SB_URL="https://iirssutilikqhpxchqmx.supabase.co", SB_KEY="sb_publishable_WeIu3S-7KsTXabdw6DlnTw_45r1tm8a";
@@ -351,7 +418,7 @@ const ikSurat=`<div class="ik"><svg width="30" height="30" viewBox="0 0 24 24" f
 function vAuth(){
   if(mode==="lupa")return `<div class="dk">${ikSurat}
 <h2>Lupa kata sandi</h2><p class="m">Masukkan NIM atau email kampus. Kami kirim kode ${OTP_PANJANG} digit ke email untuk membuat sandi baru.</p>
-<label>NIM atau email kampus<input id="lid" autocomplete="username" placeholder="nama@student.unu-jogja.ac.id"></label>
+<label>NIM atau email kampus<input id="lid" autocomplete="username" placeholder="NIM"></label>
 <p id="err" role="alert"></p><button class="b" data-a="lupa">Kirim kode</button><button class="b g" data-a="mode" data-v="masuk">Kembali ke masuk</button></div>`;
   if(mode==="kodeR")return `<div class="dk">${ikSurat}
 <h2>Buat sandi baru</h2><p class="m">Masukkan kode ${OTP_PANJANG} digit yang dikirim ke <b style="color:var(--tx)">${esc(S.verif)}</b>, lalu isi sandi baru. Cek juga folder spam.</p>
@@ -366,14 +433,9 @@ ${kotakOtp()}<p id="hit" class="m" style="margin:8px 0 0"></p><button id="ulang"
 <button class="b" data-a="verifikasi">Verifikasi</button><button class="b g" data-a="mode" data-v="masuk">Kembali</button></div>`;
   const m=mode==="masuk";
   const logo=PROFIL.logo?`<img src="${esc(PROFIL.logo)}" alt="Logo">`:esc(PROFIL.singkat);
-  return `<div class="auth-wrap">
+  return `<div class="auth-wrap${S.authDone?"":" first"}">
     <div class="auth-hero">
-      <div class="auth-brand">
-        <div class="brand-pill"><div class="brand-logo">${logo}</div><span>Keuangan Santri UNU</span></div>
-        <span class="year-pill">UNU Jogja</span>
-      </div>
-      ${PROFIL.logo?`<img class="auth-logo" src="${esc(PROFIL.logo)}" alt="Logo UNU Yogyakarta">`:""}
-      <h1>${esc(PROFIL.nama)}</h1>
+      <div class="lockup">${PROFIL.logo?`<img class="lk-logo" src="${esc(PROFIL.logo)}" alt="Logo UNU Yogyakarta">`:""}<div class="lk-t"><em class="kp">Keuangan Santri UNU</em><b>PONDOK PESANTREN MAHASISWA</b><span class="sub">Universitas Nahdlatul Ulama Yogyakarta</span></div></div>
       <p>${m?"Portal transparansi iuran & kas pondok santri.":"Daftarkan akun santri baru dengan email kampus & WhatsApp aktif."}</p>
       <div class="auth-switch">
         <button class="${m?"act":""}" data-a="mode" data-v="masuk">Masuk</button>
@@ -384,7 +446,7 @@ ${kotakOtp()}<p id="hit" class="m" style="margin:8px 0 0"></p><button id="ulang"
       ${m?"":`<label>Nama lengkap *<input id="nm" autocomplete="name" placeholder="Nama sesuai SIAKAD"></label>
       <label>NIM *<input id="ni" inputmode="numeric" placeholder="Nomor Induk Mahasiswa"></label>
       <label>Nomor WhatsApp Aktif *<input id="wa" type="tel" inputmode="tel" autocomplete="tel" required placeholder="Wajib diisi, contoh: 081234567890"></label>`}
-      <label>${m?"NIM atau email kampus":"Email kampus *"}<input id="id" autocomplete="username" placeholder="nama@student.unu-jogja.ac.id"></label>
+      <label>${m?"NIM atau email kampus":"Email kampus *"}<input id="id" autocomplete="username" placeholder="${m?"NIM":"nama@student.unu-jogja.ac.id"}"></label>
       <label>Sandi${m?"":" * (minimal 8 karakter)"}${pwBox("pw",m?"current-password":"new-password")}</label>
       ${m?`<button type="button" class="tl" data-a="mode" data-v="lupa">Lupa kata sandi?</button>`:""}
       ${m?"":`<p class="m" style="margin-top:8px">No. WhatsApp aktif wajib diisi untuk pengiriman kuitansi lunas dan pengingat tagihan bulanan.</p>`}
@@ -960,4 +1022,25 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pw"){
 /* ---------- Mulai ---------- */
 sb.auth.onAuthStateChange((_e,session)=>{S.u=session?.user||null;if(!S.u){S.pd=null;S.rantai=null}setTimeout(()=>{if(S.reset)return;if(S.u){mode="masuk";langganan();load()}else{if(S.ch){sb.removeChannel(S.ch);S.ch=null}render()}},0)});
 render();
-</script></body></html>
+
+/* ---------- Animasi masuk ---------- */
+(()=>{const vk=()=>!S.u||S.reset?"auth":S.tahan?"suk":(!S.me||!S.me.aktif)?"gate":S.kwt?"kwt":S.gantiMode?"mode":S.sec==="pribadi"?"p:"+S.pt:"o:"+S.sec+":"+S.tab;
+ const hitungNaik=el=>{const t=el.textContent.trim();if(!/^[-\u2212]?Rp\s?[\d.]+$/.test(t))return;const neg=/^[-\u2212]/.test(t),n=+t.replace(/\D/g,"");if(!n||n>1e12)return;const d=+(getComputedStyle(el.closest(".stg")||el).getPropertyValue("--d").replace("s",""))||0,t0=performance.now()+(d+.25)*1000;el.textContent=(neg?"-":"")+"Rp0";const f=now=>{const k=Math.min(1,Math.max(0,(now-t0)/800)),e=1-Math.pow(1-k,3);el.textContent=k>=1?t:(neg?"-":"")+"Rp"+Math.round(n*e).toLocaleString("id-ID");if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+ let prev;const _r=render;
+ render=function(){_r.apply(this,arguments);const a=$("#app"),n=$("#nav"),k=vk(),ganti=k!==prev,dariAuth=prev===undefined||prev==="auth"||prev==="suk"||prev==="gate";prev=k;
+  a.style.setProperty("--d",$("#splash")?"1.6s":"0s");
+  if(!ganti||k==="auth"||k==="suk"||k==="gate"||k==="kwt")return;
+  const it=[...(a.querySelector(":scope>.pc")?a.querySelectorAll(":scope>.pc>*"):a.children)];
+  it.forEach((e,i)=>{e.classList.add("stg");e.style.setProperty("--i",Math.min(i,10))});
+  a.querySelectorAll(".tot-a,.bal-amt,.big,.tot-b b").forEach(hitungNaik);
+  if(dariAuth&&!n.hidden){n.classList.remove("ent");void n.offsetWidth;n.classList.add("ent");setTimeout(()=>n.classList.remove("ent"),2600)}};
+ ["masuk","daftar","lupa","resetSandi","verifikasi"].forEach(k=>{const f=A[k];if(!f)return;A[k]=async function(){const b=document.querySelector('[data-a="'+k+'"]');if(b)b.classList.add("ld");try{return await f.apply(this,arguments)}finally{document.querySelectorAll('[data-a="'+k+'"].ld').forEach(x=>x.classList.remove("ld"))}}});
+})();
+</script><script>
+(function(){var s=document.getElementById("splash");if(!s)return;var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+try{var i=s.querySelector("img");if(typeof PROFIL!=="undefined"&&PROFIL.logo)i.src=PROFIL.logo;else i.remove()}catch(e){}
+setTimeout(function(){s.classList.add("out")},rm?0:1700);
+setTimeout(function(){s.remove()},rm?60:2600);
+setTimeout(function(){try{S.authDone=true}catch(e){}},3400)})();
+</script>
+</body></html>
