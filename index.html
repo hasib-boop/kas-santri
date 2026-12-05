@@ -299,7 +299,7 @@ async function load(){
   await muatP();paint();
 }
 const draf=()=>[...document.querySelectorAll("#fl,#kfl,#kfc")].some(i=>i.files&&i.files.length)||!!($("#ct")&&$("#ct").value);
-function paint(){if(sibuk()||draf()||S.kam){S.tunda=1;return}render()}
+function paint(){if(sibuk()||draf()||S.kam||S.rec||(S.sv&&S.sv.h)){S.tunda=1;return}render()}
 document.addEventListener("focusout",()=>{if(S.tunda){S.tunda=0;setTimeout(()=>sibuk()?S.tunda=1:render(),150)}});
 function langganan(){
   if(S.ch)return;let t;
@@ -976,7 +976,7 @@ function vPB(){const d=PD(),m=bln0(),tm=tM(d,m),mn=jum(tm,"masuk"),kl=jum(tm,"ke
   return `<div class="hd"><div class="hdl"><button class="hav" data-a="ptab" data-v="atur" aria-label="Ubah foto profil">${av}</button><div style="min-width:0"><span class="m">${tglF(hari())}</span><h1>${gr()}${d.pf.nama?", "+esc(d.pf.nama):""}</h1></div></div><button class="pill-link" data-a="bukaMode">⇄ Ganti mode</button></div>
   <div class="g2"><div class="tot"><div class="tot-h"><span>Total saldo</span><span class="bd-m">${namaB(m)}</span></div><div class="tot-a">${rp(total)}</div><div class="tot-b"><div><small>↗ Pemasukan</small><b>${rp(mn)}</b></div><div><small>↙ Pengeluaran</small><b>${rp(kl)}</b></div></div></div>
   <div class="dg">${d.dp.map(w=>`<div class="k dc"><span class="ic">${ikW(w.n)}</span><div><span class="m">${esc(w.n)}</span><b>${rp(saldoD(d,w))}</b></div></div>`).join("")}<button class="k dc" data-a="pform" data-v="pindah"><span class="ic">⇄</span><div><span class="m">Antar dompet</span><b>Pindah saldo</b></div></button></div></div>
-  <div class="g2" style="margin-top:14px"><div class="k"><div class="sec-head" style="margin-top:0"><h2>Anggaran bulan ini</h2><button class="pill-link" data-a="ptab" data-v="ang">Lihat semua</button></div>`+
+  ${kartuSuara()}<div class="g2" style="margin-top:14px"><div class="k"><div class="sec-head" style="margin-top:0"><h2>Anggaran bulan ini</h2><button class="pill-link" data-a="ptab" data-v="ang">Lihat semua</button></div>`+
   (ak.length?`<div class="rg">${ak.map(k=>{const l=d.ang[k.n],u=p[k.n]||0;return `<div class="rc">${cin(u>l?"#ff8978":k.c,u/l*100,k.i)}<b>${esc(k.n)}</b><span class="m">${Math.round(u/l*100)}% · sisa ${rp(Math.max(0,l-u))}</span></div>`}).join("")}</div><p class="m" style="margin-top:12px">${ins}</p>`:`<p class="m">Belum ada anggaran. Ketuk kartu di tab Anggaran untuk mengatur batas.</p>`)+
   `</div><div class="k"><div class="sec-head" style="margin-top:0"><h2>Transaksi terakhir</h2><button class="pill-link" data-a="ptab" data-v="trx">Semua</button></div>${d.tx.slice(0,5).map(x=>rowT(x)).join("")||`<p class="m">Belum ada transaksi. Tekan Catat untuk mulai.</p>`}</div></div>`}
 function listT(){const d=PD();let t=tM(d,S.pb);if(S.pf==="masuk")t=t.filter(x=>x.j==="masuk");else if(S.pf==="keluar")t=t.filter(x=>x.j==="keluar");if(S.pfk)t=t.filter(x=>x.k===S.pfk);const q=S.pq.trim().toLowerCase();if(q)t=t.filter(x=>((x.c||"")+x.k+x.d+(x.ke||"")).toLowerCase().includes(q));
@@ -1000,7 +1000,7 @@ function vPL(){const d=PD(),m=S.pb,tm=tM(d,m),mn=jum(tm,"masuk"),kl=jum(tm,"kelu
   <div class="rs"><small><b style="font-size:13px;display:inline">Rasio tabungan ${namaB(m)}</b></small><b>${rs}%</b>${ps}</div><button class="b g" data-a="pcsv" style="display:inline-block;width:auto;padding:12px 22px">Unduh CSV</button> <button class="b g" data-a="pcetak" style="display:inline-block;width:auto;padding:12px 22px">Cetak</button>`}
 function vPF(){const d=PD(),j=S.pj,op=d.dp.map(w=>`<option>${esc(w.n)}</option>`).join("");
   const chip=(v,l)=>`<button data-a="pjenis" data-v="${v}" class="${j===v?"on":""}">${l}</button>`;
-  return `<div class="hd"><div><span class="m">Pribadi</span><h1>Catat transaksi</h1></div></div><div class="k" style="max-width:560px"><div class="ch">${chip("keluar","Pengeluaran")}${chip("masuk","Pemasukan")}${chip("pindah","Antar dompet")}</div><label>Jumlah (Rp)<input id="pn" type="number" inputmode="numeric" min="1"></label>`+
+  return `<div class="hd"><div><span class="m">Pribadi</span><h1>Catat transaksi</h1></div></div><div style="max-width:560px">${kartuSuara()}</div><div class="k" style="max-width:560px"><div class="ch">${chip("keluar","Pengeluaran")}${chip("masuk","Pemasukan")}${chip("pindah","Antar dompet")}</div><label>Jumlah (Rp)<input id="pn" type="number" inputmode="numeric" min="1"></label>`+
   (j==="pindah"?`<label>Dari dompet<select id="pd">${op}</select></label><label>Ke dompet<select id="pke">${op}</select></label>`:`<label>Kategori<select id="pk">${(j==="masuk"?KM:d.kat.map(k=>k.n)).map(k=>`<option>${esc(k)}</option>`).join("")}</select></label><label>Dompet<select id="pd">${op}</select></label>`)+
   `<label>Tanggal<input id="pt" type="date" value="${hari()}"></label>${j==="pindah"?"":`<label>Catatan (opsional)<input id="pc" placeholder="Contoh: Ayam geprek"></label>`}<button class="b" data-a="psimpan">Simpan</button><button class="b g" data-a="ptab" data-v="home">Batal</button></div>`}
 function vPX(){const d=PD(),pakai=n=>d.tx.some(x=>x.d===n||x.ke===n),pk2=n=>d.tx.some(x=>x.k===n),b=S.me?.role==="bendahara";
@@ -1039,9 +1039,96 @@ Object.assign(A,{
  psimpanP(){const d=PD();d.pf.nama=$("#pnm").value.trim();d.pf._t=Date.now();PS(d);info("Profil tersimpan.");render()},
  pcsv(){const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"',m=S.pb,r=tM(PD(),m).map(x=>[x.t,x.j,q(x.k),q(x.d),q(x.ke||""),x.n,q(x.c||"")].join(","));unduh("\ufefftanggal,jenis,kategori,dompet,ke,jumlah,catatan\n"+r.join("\n"),"kas-pribadi-"+m+".csv","text/csv")},
  pcetak(){print()}});
+/*SUARA-START*/
+const SV_U={nol:0,satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9};
+function angkaKata(x){let tot=0,cur=0,last=0,half=0,seen=0,best=0;
+  const tutup=()=>{if(seen)best=Math.max(best,tot+cur+half);tot=cur=last=half=seen=0};
+  for(const w of x.split(/[^a-z]+/)){
+    if(w in SV_U){cur+=SV_U[w];last=SV_U[w];seen=1}
+    else if(w==="sepuluh"){cur+=10;last=0;seen=1}
+    else if(w==="sebelas"){cur+=11;last=0;seen=1}
+    else if(w==="belas"&&seen){cur+=10;last=0}
+    else if(w==="puluh"&&seen){cur=cur-last+(last||1)*10;last=0}
+    else if(w==="seratus"){cur+=100;last=0;seen=1}
+    else if(w==="ratus"&&seen){cur=cur-last+(last||1)*100;last=0}
+    else if(w==="seribu"){tot+=1000;seen=1}
+    else if(w==="sejuta"){tot+=1e6;seen=1}
+    else if(w==="setengah"){half=.5;seen=1}
+    else if((w==="ribu"||w==="juta")&&seen){tot+=((cur+half)||1)*(w==="ribu"?1e3:1e6);cur=0;last=0;half=0}
+    else tutup()}
+  tutup();return Math.round(best)}
+const tglIso=k=>{const q=new Date();q.setDate(q.getDate()-k);return q.getFullYear()+"-"+String(q.getMonth()+1).padStart(2,"0")+"-"+String(q.getDate()).padStart(2,"0")};
+const SV_KW=[["Sedekah & Zakat",["sedekah","zakat","infaq","infak","donasi","amal"]],["Tagihan & Pulsa",["pulsa","kuota","internet","listrik","wifi","tagihan","token","paket data"]],["Transportasi",["bensin","ojek","ojol","gojek","grab","parkir","angkot","bus","kereta","tol","ongkos","transport"]],["Kesehatan",["obat","dokter","klinik","apotek","vitamin","puskesmas","rumah sakit"]],["Pendidikan",["buku","fotokopi","print","ukt","spp","kursus","kuliah","atk","alat tulis","praktikum"]],["Belanja Bulanan",["belanja","sabun","sampo","sembako","beras","deterjen","minimarket","indomaret","alfamart"]],["Hiburan",["nonton","bioskop","game","netflix","spotify","hiburan","musik"]],["Makan & Minum",["makan","minum","kopi","jajan","sarapan","nasi","bakso","gorengan","warung","kantin","es","ayam","mie","snack","roti"]]];
+const SV_KM=[["Kiriman orang tua",["kiriman","orang tua","ortu","bapak","ibu"]],["Uang saku",["uang saku","saku"]],["Beasiswa",["beasiswa","kip"]]];
+function urai(teks){const d=PD(),x=teks.toLowerCase(),kata=new Set(x.split(/[^a-z0-9]+/));
+  const cocok=a=>a.some(w=>w.includes(" ")?x.includes(w):kata.has(w));
+  // dompet yang disebut, urut kemunculan
+  const pos=[];d.dp.forEach(w=>{let i=x.indexOf(w.n.toLowerCase());
+    if(i<0){const sy=/tunai|cash/i.test(w.n)?/tunai|cash|kontan/:/bank|bca|bri|bni|mandiri/i.test(w.n)?/bank|bca|bri|bni|mandiri|rekening|atm/:/wallet|gopay|ovo|dana|shopee|link/i.test(w.n)?/e-?wallet|gopay|ovo|dana|shopee|qris|dompet digital/:null;
+      const m=sy&&x.match(sy);if(m)i=m.index}
+    if(i>=0)pos.push([i,w.n])});
+  pos.sort((a,b)=>a[0]-b[0]);const dw=pos.map(p=>p[1]),semua=d.dp.map(w=>w.n);
+  // jenis
+  const verbKeluar=cocok(["beli","bayar","makan","minum","jajan","belanja","isi","sedekah","zakat","donasi","ongkos"]);
+  let j="keluar";
+  if(/pindah|pindahin|pindahkan/.test(x)||(dw.length>1&&/\bke\b/.test(x)&&!verbKeluar))j="pindah";
+  else if(!verbKeluar&&cocok(["terima","dapat","gaji","kiriman","dikirim","dikirimi","pemasukan","beasiswa","bonus","masuk","honor","cair","diberi","dikasih","uang saku"]))j="masuk";
+  // nominal
+  let n=0,m=x.match(/(\d+(?:[.,]\d+)?)\s*(juta|jt|ribu|rb|k)\b/);
+  if(m)n=Math.round(parseFloat(m[1].replace(",","."))*({juta:1e6,jt:1e6,ribu:1e3,rb:1e3,k:1e3})[m[2]]);
+  else if(m=x.match(/\d{1,3}(?:\.\d{3})+(?!\d)/))n=+m[0].replace(/\./g,"");
+  else if(m=x.match(/\d{4,}/))n=+m[0];
+  else{n=angkaKata(x);if(n<100)n=0}
+  // tanggal
+  const t=tglIso(/kemarin lusa/.test(x)?2:/kemarin/.test(x)?1:0);
+  // kategori
+  let k="";
+  if(j==="keluar"){const nm=d.kat.map(q=>q.n);k=(SV_KW.find(([c,a])=>nm.includes(c)&&cocok(a))||[])[0]||(nm.includes("Lainnya")?"Lainnya":nm[0])}
+  else if(j==="masuk")k=(SV_KM.find(([c,a])=>cocok(a))||[])[0]||"Lainnya";
+  else k="Pindah saldo";
+  const dari=dw[0]||semua[0];let ke="";
+  if(j==="pindah")ke=dw.find(q=>q!==dari)||semua.find(q=>q!==dari)||"";
+  const c=teks.trim().replace(/^./,q=>q.toUpperCase());
+  return{j,n,k,d:dari,ke,t,c}}
+/*SUARA-END*/
+const kartuSuara=()=>{const d=PD(),s=S.sv||{},h=s.h,ada=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+  const op=(a,v)=>a.map(q=>`<option ${q===v?"selected":""}>${esc(q)}</option>`).join(""),dn=d.dp.map(w=>w.n);
+  const hasil=h?`<div class="k hl" style="margin:12px 0 0"><b>Konfirmasi catatan</b><p class="m">Periksa dulu, ubah jika ada yang salah, lalu ketuk Simpan.</p>
+  <label>Jenis<select id="vj"><option value="keluar" ${h.j==="keluar"?"selected":""}>Pengeluaran</option><option value="masuk" ${h.j==="masuk"?"selected":""}>Pemasukan</option><option value="pindah" ${h.j==="pindah"?"selected":""}>Antar dompet</option></select></label>
+  <label>Jumlah (Rp)<input id="vn" type="number" inputmode="numeric" min="1" value="${h.n||""}"></label>
+  ${h.j==="pindah"?`<label>Dari dompet<select id="vd">${op(dn,h.d)}</select></label><label>Ke dompet<select id="vke">${op(dn,h.ke)}</select></label>`:`<label>Kategori<select id="vk">${op(h.j==="masuk"?KM:d.kat.map(q=>q.n),h.k)}</select></label><label>Dompet<select id="vd">${op(dn,h.d)}</select></label>`}
+  <label>Tanggal<input id="vt" type="date" value="${esc(h.t)}"></label>${h.j==="pindah"?"":`<label>Catatan<input id="vc" value="${esc(h.c)}"></label>`}
+  <button class="b" data-a="sSimpan">Simpan</button><button class="b g" data-a="sBatal">Batal</button></div>`:"";
+  return `<div class="k"><div class="sec-head" style="margin-top:0"><h2>🎙️ Catat dengan suara</h2></div><p class="m">Contoh: "tadi makan siang dua puluh lima ribu pakai tunai"</p>
+  <div style="display:flex;gap:8px;align-items:center;margin-top:8px"><input id="vtk" value="${esc(s.teks||"")}" placeholder="Ucapkan atau ketik di sini" style="margin:0"><button type="button" class="b" id="vmik" data-a="sMik" style="margin:0;width:auto;flex:none;padding:12px 16px" aria-label="Mulai bicara">🎙️</button></div>
+  <button class="b g" data-a="sProses" style="margin-top:8px">Proses</button>${ada?"":`<p class="m" style="margin-top:8px">Mikrofon belum didukung di browser ini. Ketik saja lalu ketuk Proses.</p>`}${hasil}</div>`};
+const sBaca=()=>{const h=S.sv&&S.sv.h;if(!h||!$("#vj"))return;h.j=$("#vj").value;h.n=+$("#vn").value||0;h.t=$("#vt").value||h.t;if($("#vc"))h.c=$("#vc").value;if($("#vk"))h.k=$("#vk").value;if($("#vd"))h.d=$("#vd").value;if($("#vke"))h.ke=$("#vke").value};
+const sGanti=()=>{const h=S.sv&&S.sv.h;if(!h)return;sBaca();const d=PD(),nm=d.kat.map(q=>q.n);h.k=h.j==="masuk"?"Lainnya":h.j==="keluar"?(nm.includes("Lainnya")?"Lainnya":nm[0]):"Pindah saldo";if(h.j==="pindah"&&(!h.ke||h.ke===h.d))h.ke=d.dp.map(w=>w.n).find(q=>q!==h.d)||"";render()};
+Object.assign(A,{
+ sMik(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return info("Browser ini belum mendukung suara. Ketik kalimatnya lalu ketuk Proses.");
+  if(S.rec){S.rec.stop();return}
+  const r=new SR(),ui=a=>{const m=$("#vmik");if(m){m.textContent=a?"⏹":"🎙️";m.style.background=a?"var(--bt)":""}};
+  r.lang="id-ID";r.interimResults=true;r.maxAlternatives=1;S.rec=r;S.sv={teks:""};const i0=$("#vtk");if(i0)i0.value="";
+  r.onstart=()=>ui(true);
+  r.onresult=e=>{let s="";for(const q of e.results)s+=q[0].transcript;S.sv.teks=s;const i=$("#vtk");if(i)i.value=s};
+  r.onerror=e=>info(e.error==="not-allowed"||e.error==="service-not-allowed"?"Izin mikrofon ditolak. Aktifkan di pengaturan browser.":e.error==="no-speech"?"Suara tidak terdengar, coba lagi.":"Suara gagal ("+e.error+"). Ketik saja.");
+  r.onend=()=>{S.rec=null;ui(false);if(S.sv&&S.sv.teks)A.sProses()};
+  try{r.start()}catch(e){S.rec=null;info("Mikrofon belum bisa dipakai.")}},
+ sProses(){const teks=(($("#vtk")&&$("#vtk").value)||(S.sv&&S.sv.teks)||"").trim();
+  if(!teks)return info("Ucapkan atau ketik dulu, contoh: makan siang dua puluh lima ribu pakai tunai.");
+  const h=urai(teks);S.sv={teks,h};if(!h.n)info("Nominal belum terdeteksi. Isi manual lalu Simpan.");render()},
+ sSimpan(){sBaca();const h=S.sv&&S.sv.h;if(!h)return;const d=PD();
+  if(!(h.n>0))return info("Isi jumlah.");
+  const o={id:Date.now(),j:h.j,n:h.n,d:h.d,t:h.t||hari()};
+  if(h.j==="pindah"){if(h.ke===h.d)return info("Dompet asal dan tujuan harus berbeda.");o.ke=h.ke;o.k="Pindah saldo";o.c=""}else{o.k=h.k;o.c=(h.c||"").trim()}
+  d.tx.unshift(o);S.pb=o.t.slice(0,7);S.sv=null;S.pt="home";PS(d);info("Tercatat.");render()},
+ sBatal(){S.sv=null;render()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="vtk")A.sProses()});
 document.addEventListener("input",e=>{if(e.target.id==="ps"){S.pq=e.target.value;const l=$("#pl");if(l)l.innerHTML=listT()}});
 document.addEventListener("change",e=>{const t=e.target,f=t.files&&t.files[0];
   if(t.id==="pfk"){S.pfk=t.value;render()}
+  else if(t.id==="vj"){sGanti()}
   else if((t.id==="kfl"||t.id==="kfc")&&f){const o=$(t.id==="kfl"?"#kfc":"#kfl");if(o)o.value="";const i=$("#kinfo");if(i)i.textContent="Foto dipilih: "+f.name}
   else if(t.id==="pfoto"&&f){const nm=$("#pnm"),ketik=nm?nm.value:null,u=URL.createObjectURL(f),im=new Image();
     im.onload=()=>{URL.revokeObjectURL(u);const m=Math.min(im.naturalWidth,im.naturalHeight),z=Math.min(320,m),c=document.createElement("canvas");c.width=c.height=z;c.getContext("2d").drawImage(im,(im.naturalWidth-m)/2,(im.naturalHeight-m)/2,m,m,0,0,z,z);const d=PD();d.pf.foto=c.toDataURL("image/jpeg",.8);d.pf._t=Date.now();if(ketik!==null)d.pf.nama=ketik.trim();PS(d);render();info("Foto profil diperbarui.")};
