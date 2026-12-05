@@ -275,7 +275,7 @@ function kompresFoto(file,maxW=1080,q=0.78){
       const c=document.createElement("canvas");
       c.width=Math.round(im.naturalWidth*scale);
       c.height=Math.round(im.naturalHeight*scale);
-      c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
       c.toBlob(b=>b?res(b):rej(new Error("Gagal memproses foto")),"image/jpeg",q);
     };
     im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("Format foto tidak didukung"))};
@@ -294,10 +294,12 @@ async function load(){
     sb.from("pengeluaran").select("*").order("tanggal",{ascending:false}).limit(60),
     sb.from("dana_pondok").select("*").maybeSingle(),
     sb.from("roster").select("*").order("nama")]);
+  if(me.error||ro.error){info("Gagal memuat data. Periksa koneksi internet.");if(!S.me)$("#app").innerHTML='<div class="k"><h2>Gagal memuat data</h2><p>Periksa koneksi internet, lalu coba lagi.</p><button class="b" data-a="muatUlang">Coba lagi</button><button class="b g" data-a="keluar">Keluar</button></div>';return}
   Object.assign(S,{me:me.data,st:st.data||{},iuran:iu.data||[],bukti:bu.data||[],keluar:ke.data||[],dana:da.data,roster:ro.data||[]});
   await muatP();paint();
 }
-function paint(){if(sibuk()){S.tunda=1;return}render()}
+const draf=()=>[...document.querySelectorAll("#fl,#kfl")].some(i=>i.files&&i.files.length)||!!($("#ct")&&$("#ct").value);
+function paint(){if(sibuk()||draf()){S.tunda=1;return}render()}
 document.addEventListener("focusout",()=>{if(S.tunda){S.tunda=0;setTimeout(()=>sibuk()?S.tunda=1:render(),150)}});
 function langganan(){
   if(S.ch)return;let t;
@@ -583,7 +585,7 @@ function vVerif(){
   bannerJadwalTgl20()+
   kwtCard+
   `<div class="sec-head"><h2>Antrean Verifikasi</h2><span class="pill-link">${m.length} menunggu</span></div>`+
-  (m.map(x=>`<div class="k"><div class="row"><div class="tx-left"><div class="tx-ic">↙</div><div><div class="tx-title">${esc(nama(x.email))}</div><span class="m">${x.bulan.map(bl).join(", ")} · ${x.metode}</span></div></div><b>${rp(x.jumlah)}</b></div>
+  (m.map(x=>`<div class="k"><div class="row"><div class="tx-left"><div class="tx-ic">↙</div><div><div class="tx-title">${esc(nama(x.email))}</div><span class="m">${x.bulan.map(bl).join(", ")} · ${esc(x.metode)}</span></div></div><b>${rp(x.jumlah)}</b></div>
   ${x.catatan?`<p class="m" style="margin-top:8px">Catatan: ${esc(x.catatan)}</p>`:""}
   <div style="margin-top:10px">${x.file_path?`<button class="b s g" data-a="lihat" data-v="${esc(x.file_path)}">Lihat Foto</button>`:""}<button class="b s" data-a="terima" data-v="${x.id}" ${S.busy?"disabled":""}>Terima & Terbitkan Nota</button><button class="b s g" data-a="tolak" data-v="${x.id}" ${S.busy?"disabled":""}>Tolak</button></div></div>`).join("")||`<div class="k"><p class="m">Tidak ada bukti menunggu verifikasi.</p></div>`);
 }
@@ -602,7 +604,7 @@ function vKas(){
   const e=S.keluar.find(x=>x.id===S.edit)||{},d=S.dana||{};
   return topHeader("Saldo kas pondok saat ini",rp(d.saldo),rp(d.masuk_bulan_ini),rp(d.keluar_bulan_ini))+
   `<div class="k"><h2>${S.edit?"Edit":"Catat"} Pengeluaran</h2>
-  <label>Tanggal<input id="kt" type="date" value="${e.tanggal||new Date().toISOString().slice(0,10)}"></label>
+  <label>Tanggal<input id="kt" type="date" value="${e.tanggal||hari()}"></label>
   <label>Kategori<select id="kk">${["Dapur","Listrik & air","Perawatan","Kegiatan"].map(k=>`<option ${e.kategori===k?"selected":""}>${k}</option>`).join("")}</select></label>
   <label>Uraian<input id="ku" value="${esc(e.uraian||"")}" placeholder="Contoh: Belanja sayur & beras dapur"></label>
   <label>Jumlah (Rp)<input id="kj" type="number" min="1" value="${e.jumlah||""}"></label>
@@ -623,7 +625,7 @@ function vSantri(){
   <label>Mulai ditagih<input id="sm" type="month" value="${(e.mulai||ym(new Date())).slice(0,7)}"></label>
   <label>Peran<select id="sr"><option value="santri" ${e.role!=="bendahara"?"selected":""}>Santri</option><option value="bendahara" ${e.role==="bendahara"?"selected":""}>Bendahara</option></select></label>
   <label><input id="sa" type="checkbox" ${e.aktif===false?"":"checked"}>Aktif</label><button class="b" data-a="simpanS">Simpan Data Santri</button>${S.edit?`<button class="b g" data-a="batal">Batal edit</button>`:""}</div>
-  <div class="k">${S.roster.map(r=>`<div class="row"><div class="tx-left"><div class="avatar" style="width:38px;height:38px;font-size:13px">${inisial(r.nama)}</div><div><b>${esc(r.nama)}</b> ${r.aktif?"":pill(r.menunggu?"w":"d",r.menunggu?"menunggu":"nonaktif")}<br><span class="m">${esc(r.email)} · WA ${esc(r.wa||"kosong")}</span></div></div><button class="b s g" data-a="editS" data-v="${esc(r.email)}">Edit</button></div>`).join("")}</div>`;
+  <div class="k">${S.roster.map(r=>`<div class="row"><div class="tx-left"><div class="avatar" style="width:38px;height:38px;font-size:13px">${esc(inisial(r.nama))}</div><div><b>${esc(r.nama)}</b> ${r.aktif?"":pill(r.menunggu?"w":"d",r.menunggu?"menunggu":"nonaktif")}<br><span class="m">${esc(r.email)} · WA ${esc(r.wa||"kosong")}</span></div></div><button class="b s g" data-a="editS" data-v="${esc(r.email)}">Edit</button></div>`).join("")}</div>`;
 }
 
 /* 1. INGATKAN TAGIHAN: 1-KLIK MASSAL WA & EMAIL + JADWAL TANGGAL 20 */
@@ -730,19 +732,19 @@ const A={
   mode(el){if(S.rv){S.rv=false;S.reset=false;sb.auth.signOut()}mode=el.dataset.v;render()},
   bukaMode(){S.gantiMode=true;render();scrollTo(0,0)},
   tutupMode(){S.gantiMode=false;render()},
+  muatUlang(){load()},
   bukaKwt(el){S.kwt=el.dataset.v;render();scrollTo(0,0)},
   tutupKwt(){S.kwt=null;render()},
   tutupVerifBaru(){S.verifBaru=null;render()},
   tab(el){S.sec="pondok";S.gantiMode=false;S.kwt=null;S.tab=el.dataset.v;S.edit=null;render();scrollTo(0,0)},
   mulaiAntreWa(){
     localStorage.setItem("ingat_tgl20",bln0());
-    S.waAntre={idx:0};
-    render();
     const rs=S.roster.filter(x=>x.role==="santri"&&x.aktif).map(r=>[r,tunggak(r)]).filter(x=>x[1].length).filter(([r])=>nomorWa(r.wa));
-    if(rs.length){
-      const [r,bs]=rs[0];
-      window.open(`https://wa.me/${nomorWa(r.wa)}?text=${encodeURIComponent(pesanTagih(r,bs))}`,"_blank","noopener");
-    }
+    if(!rs.length)return info("Tidak ada santri dengan nomor WA aktif.");
+    const [r,bs]=rs[0];
+    window.open(`https://wa.me/${nomorWa(r.wa)}?text=${encodeURIComponent(pesanTagih(r,bs))}`,"_blank","noopener");
+    if(rs.length>1)S.waAntre={idx:1};else{S.waAntre=null;info("Pengingat WhatsApp dibuka.")}
+    render();
   },
   lanjutAntreWa(){
     if(!S.waAntre)return;
@@ -823,10 +825,11 @@ const A={
   async setujui(el){const{error}=await sb.from("roster").update({aktif:true,menunggu:false}).eq("email",el.dataset.v);info(error?error.message:"Santri disetujui.");load()},
   async abaikan(el){const{error}=await sb.from("roster").update({menunggu:false}).eq("email",el.dataset.v);info(error?error.message:"Pendaftar diabaikan.");load()},
   async keluar(){S.me=null;S.pd=null;S.gantiMode=false;S.kwt=null;await sb.auth.signOut()},
-  pilih(el){const b=el.dataset.v;S.pilih.has(b)?S.pilih.delete(b):S.pilih.add(b);render()},
+  pilih(el){const b=el.dataset.v,f=$("#fl")?.files?.[0],mt=$("#mt")?.value,ct=$("#ct")?.value;S.pilih.has(b)?S.pilih.delete(b):S.pilih.add(b);render();
+    try{if(mt)$("#mt").value=mt;if(ct)$("#ct").value=ct;if(f){const dt=new DataTransfer();dt.items.add(f);$("#fl").files=dt.files}}catch(e){}},
   async kirim(){
     if(S.busy)return;
-    const f=$("#fl").files[0],bulan=[...S.pilih].sort();
+    const f=$("#fl").files[0],bulan=[...S.pilih].sort(),metode=$("#mt").value,catatan=$("#ct").value||null;
     if(!bulan.length)return info("Pilih bulan yang dibayar.");
     if(!f)return info("Pilih foto bukti dulu.");
     S.busy=true;render();
@@ -835,7 +838,7 @@ const A={
       const path=S.me.email.toLowerCase()+"/"+Date.now()+".jpg";
       const up=await sb.storage.from("bukti").upload(path,blob,{contentType:"image/jpeg"});
       if(up.error)throw new Error("Gagal unggah: "+up.error.message);
-      const{error}=await sb.rpc("kirim_bukti",{p_bulan:bulan,p_metode:$("#mt").value,p_catatan:$("#ct").value||null,p_file:path});
+      const{error}=await sb.rpc("kirim_bukti",{p_bulan:bulan,p_metode:metode,p_catatan:catatan,p_file:path});
       if(error)throw new Error(error.message);
       S.pilih.clear();S.tab="riwayat";info("Bukti terkirim. Menunggu verifikasi.");await load();
     }catch(e){info(e.message)}finally{S.busy=false;render()}
@@ -847,7 +850,8 @@ const A={
     if(error)return info("Gagal menyimpan: "+error.message);
     info("Data diri berhasil diperbarui.");load();
   },
-  async lihat(el){const{data}=await sb.storage.from("bukti").createSignedUrl(el.dataset.v,300);if(data)window.open(data.signedUrl,"_blank");else info("Foto tidak bisa dibuka.")},
+  async lihat(el){const w=window.open("","_blank");const{data}=await sb.storage.from("bukti").createSignedUrl(el.dataset.v,300);
+    if(data){if(w){w.opener=null;w.location.href=data.signedUrl}else window.open(data.signedUrl,"_blank")}else{if(w)w.close();info("Foto tidak bisa dibuka.")}},
   async terima(el){
     if(S.busy)return;
     const id=el.dataset.v;
@@ -867,7 +871,7 @@ const A={
     if(S.busy)return;
     const lama=S.edit?S.keluar.find(x=>x.id===S.edit):null;
     const f=$("#kfl")?.files?.[0];
-    const uraian=$("#ku").value.trim(),jumlah=+$("#kj").value,tanggal=$("#kt").value;
+    const uraian=$("#ku").value.trim(),jumlah=+$("#kj").value,tanggal=$("#kt").value,kategori=$("#kk").value,tampil=$("#kv").checked;
     if(!uraian||!(jumlah>0)||!tanggal)return info("Lengkapi tanggal, uraian, dan jumlah.");
     S.busy=true;render();
     try{
@@ -879,7 +883,7 @@ const A={
         if(up.error)throw new Error("Gagal unggah foto nota: "+up.error.message);
         file_path=path;
       }
-      const o={tanggal,kategori:$("#kk").value,uraian,jumlah,tampil:$("#kv").checked,dibuat_oleh:S.u.email,file_path};
+      const o={tanggal,kategori,uraian,jumlah,tampil,dibuat_oleh:S.u.email,file_path};
       const{error}=await(S.edit?sb.from("pengeluaran").update(o).eq("id",S.edit):sb.from("pengeluaran").insert(o));
       if(error)throw new Error(error.message);
       S.edit=null;info("Pengeluaran & bukti nota tersimpan.");await load();
@@ -1007,7 +1011,7 @@ Object.assign(A,{
  phapusK(el){const d=PD();d.kat=d.kat.filter(k=>k.n!==el.dataset.v);delete d.ang[el.dataset.v];PS(d);render()},
  pfotoH(){const d=PD();delete d.pf.foto;d.pf._t=Date.now();PS(d);render();info("Foto dihapus.")},
  psimpanP(){const d=PD();d.pf.nama=$("#pnm").value.trim();d.pf._t=Date.now();PS(d);info("Profil tersimpan.");render()},
- pcsv(){const m=S.pb,r=tM(PD(),m).map(x=>[x.t,x.j,x.k,x.d,x.ke||"",x.n,'"'+(x.c||"").replace(/"/g,'""')+'"'].join(","));unduh("tanggal,jenis,kategori,dompet,ke,jumlah,catatan\n"+r.join("\n"),"kas-pribadi-"+m+".csv","text/csv")},
+ pcsv(){const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"',m=S.pb,r=tM(PD(),m).map(x=>[x.t,x.j,q(x.k),q(x.d),q(x.ke||""),x.n,q(x.c||"")].join(","));unduh("\ufefftanggal,jenis,kategori,dompet,ke,jumlah,catatan\n"+r.join("\n"),"kas-pribadi-"+m+".csv","text/csv")},
  pcetak(){print()}});
 document.addEventListener("input",e=>{if(e.target.id==="ps"){S.pq=e.target.value;const l=$("#pl");if(l)l.innerHTML=listT()}});
 document.addEventListener("change",e=>{const t=e.target,f=t.files&&t.files[0];
