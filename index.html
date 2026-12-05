@@ -619,7 +619,7 @@ const NAV_ICONS={
 function render(){
   const a=$("#app"),n=$("#nav");a.className="";document.body.classList.remove("pwide");
   if(S.tahan){n.hidden=true;if(!S.tahanTampil){a.innerHTML=vSukses();S.tahanTampil=true}return}
-  if(!S.u){n.hidden=true;a.innerHTML=vAuth();if(mode==="kode"||mode==="kodeR")setTimeout(()=>{const k=$("#kd");if(k){k.focus();otpGambar()}tickHitung()},60);return}
+  if(!S.u||S.reset){n.hidden=true;a.innerHTML=vAuth();if(mode==="kode"||mode==="kodeR")setTimeout(()=>{const k=$("#kd");if(k){k.focus();otpGambar()}tickHitung()},60);return}
   if(!S.me||!S.me.aktif){n.hidden=true;const t=!S.me?["Akun belum terdaftar","Email ini belum ada di daftar santri. Hubungi Bendahara."]:S.me.menunggu?["Menunggu persetujuan","Pendaftaranmu sudah diterima. Bendahara akan memeriksa dan mengaktifkan akunmu. Halaman ini berubah sendiri setelah disetujui."]:["Akun dinonaktifkan","Hubungi Bendahara untuk mengaktifkan kembali."];a.innerHTML=`<div class="k"><h2>${t[0]}</h2><p>${t[1]}</p><button class="b g" data-a="keluar">Keluar</button></div>`;return}
   if(S.sec==="pribadi")return renderP(a,n);
   const b=S.me.role==="bendahara";
@@ -641,7 +641,7 @@ function mulaiHitung(){S.sampai=Date.now()+60000;clearInterval(tHit);tHit=setInt
 function tickHitung(){const el=$("#hit"),b=$("#ulang");if(!el){clearInterval(tHit);return}const s=Math.max(0,Math.ceil((S.sampai-Date.now())/1000));el.textContent=s>0?"Kirim ulang kode dalam "+String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"):"";if(b)b.hidden=s>0}
 function vSukses(){return `<div class="suk"><div class="gw"><div class="ring"></div><svg width="84" height="84" viewBox="0 0 64 64" aria-hidden="true"><g class="gb"><path class="sh" d="M20 28v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#b6f034" stroke-width="5" stroke-linecap="round"/><rect x="12" y="28" width="40" height="29" rx="8" fill="#b6f034"/><circle cx="32" cy="41" r="4.2" fill="#0d1307"/><rect x="30.4" y="43" width="3.2" height="7" rx="1.6" fill="#0d1307"/></g></svg></div><h2>Terverifikasi</h2><p>Email kampusmu sudah dikonfirmasi. Menyiapkan akunmu...</p></div>`}
 const A={
-  mode(el){mode=el.dataset.v;render()},
+  mode(el){if(S.rv){S.rv=false;S.reset=false;sb.auth.signOut()}mode=el.dataset.v;render()},
   tab(el){S.sec="pondok";S.tab=el.dataset.v;S.edit=null;render()},
   fokusBayar(){const e=$("#sec-bayar");if(e)e.scrollIntoView({behavior:"smooth"})},
   async masuk(){
@@ -682,18 +682,23 @@ const A={
     if(error)return pesan(/rate|limit|seconds/i.test(error.message)?"Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.":"Kode belum bisa dikirim: "+error.message);
     S.verif=email;mode="kodeR";render();mulaiHitung();info("Jika email terdaftar, kode dikirim ke "+email+".")
   },
-  async kirimUlangR(){const{error}=await sb.auth.resetPasswordForEmail(S.verif);if(error)return info("Gagal kirim ulang: "+error.message);mulaiHitung();info("Kode baru dikirim.")},
+  async kirimUlangR(){S.rv=false;const{error}=await sb.auth.resetPasswordForEmail(S.verif);if(error)return info("Gagal kirim ulang: "+error.message);mulaiHitung();info("Kode baru dikirim.")},
   async resetSandi(){
     const el=$("#kd"),token=el?el.value.trim():"",p1=$("#pw1").value,p2=$("#pw2").value;
     if(token.length<OTP_PANJANG)return pesan("Lengkapi "+OTP_PANJANG+" digit kode.");
     if(p1.length<8)return pesan("Sandi baru minimal 8 karakter.");
     if(p1!==p2)return pesan("Ulangi sandi dengan sama persis.");
     if(S.cek)return;S.cek=true;S.reset=true;
-    const v=await sb.auth.verifyOtp({email:S.verif,token,type:"recovery"});
-    if(v.error){S.cek=false;S.reset=false;pesan("Kode salah atau sudah kedaluwarsa.");const o=$("#otp");if(o){o.classList.add("salah");setTimeout(()=>o.classList.remove("salah"),500)}el.value="";otpGambar();return}
+    if(!S.rv){
+      const v=await sb.auth.verifyOtp({email:S.verif,token,type:"recovery"});
+      if(v.error){S.cek=false;S.reset=false;pesan("Kode salah atau sudah kedaluwarsa.");const o=$("#otp");if(o){o.classList.add("salah");setTimeout(()=>o.classList.remove("salah"),500)}el.value="";otpGambar();return}
+      S.rv=true}
     const u=await sb.auth.updateUser({password:p1});
-    S.cek=false;S.reset=false;
-    if(u.error){await sb.auth.signOut();mode="masuk";render();return info("Sandi belum bisa diganti: "+u.error.message)}
+    S.cek=false;
+    if(u.error){
+      if(/different|same/i.test(u.error.message))return pesan("Sandi baru harus berbeda dari sandi lama. Isi sandi lain lalu simpan lagi.");
+      S.reset=false;S.rv=false;await sb.auth.signOut();mode="masuk";render();return info("Sandi belum bisa diganti: "+u.error.message)}
+    S.reset=false;S.rv=false;
     mode="masuk";S.u=(await sb.auth.getSession()).data.session?.user||S.u;info("Sandi berhasil diganti.");if(S.u){langganan();load()}
   },
   async kirimUlang(){const{error}=await sb.auth.resend({type:"signup",email:S.verif});if(error)return info("Gagal kirim ulang: "+error.message);mulaiHitung();info("Kode baru dikirim.")},
