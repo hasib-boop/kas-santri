@@ -207,6 +207,7 @@ td,th{padding:10px 4px;text-align:center;border-top:1px solid var(--ln)}
 td:first-child,th:first-child{text-align:left}
 
 /* Bottom Floating Lime Dock ala Referensi */
+nav[hidden]{display:none!important}
 nav{
   position:fixed;left:50%;transform:translateX(-50%);
   bottom:calc(12px + env(safe-area-inset-bottom,0px));
@@ -296,6 +297,8 @@ nav button.mid.on{background:#0b1006;color:#fff}
 /* OTP & Verification */
 .dk{background:var(--pn);border:1px solid var(--ln);border-radius:28px;padding:24px 20px;margin:14px 0}
 .dk h2{font-size:24px;margin:14px 0 4px}
+.pwf{position:relative;margin-top:6px}.pwf input{margin-top:0;padding-right:50px}.eye{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;color:var(--mu);display:grid;place-items:center;cursor:pointer;border-radius:12px}.eye:hover,.eye[aria-pressed=true]{color:var(--lime)}.eye:focus-visible{outline:2px solid var(--lime)}.eye svg{width:20px;height:20px}
+.sheet .tl{background:none;border:0;color:var(--lime);font-weight:700;padding:10px 0 0;cursor:pointer;font-size:13px}
 .dk .tl{background:none;border:0;color:var(--lime);font-weight:700;padding:8px 0;cursor:pointer}
 .ik{width:56px;height:56px;border-radius:18px;background:var(--lime);display:flex;align-items:center;justify-content:center}
 .otp{position:relative;display:flex;gap:6px;margin:18px 0 4px}
@@ -447,7 +450,22 @@ function topHeader(title,amount,badge,sub,actions){
 }
 
 /* ---------- Tampilan Auth / Welcome (Model Baru) ---------- */
+const EYE=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`,
+EYE_OFF=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.4 10.4 0 0 1 12 19c-6.4 0-10-7-10-7a17.6 17.6 0 0 1 4.1-4.9M9.9 5.2A9.7 9.7 0 0 1 12 5c6.4 0 10 7 10 7a17.7 17.7 0 0 1-2.2 3.2M1 1l22 22M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>`;
+const pwBox=(id,auto,ph)=>`<div class="pwf"><input id="${id}" type="password" autocomplete="${auto}" placeholder="${ph||"••••••••"}"><button type="button" class="eye" data-a="mata" data-v="${id}" aria-label="Tampilkan sandi" aria-pressed="false">${EYE}</button></div>`;
+const kotakOtp=()=>`<div class="otp" id="otp">${Array.from({length:OTP_PANJANG},(_,i)=>`<span class="ob" data-i="${i}"></span>`).join("")}<input id="kd" class="oi" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="${OTP_PANJANG}" aria-label="Kode verifikasi"></div>`;
+const ikSurat=`<div class="ik"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0d1307" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></div>`;
 function vAuth(){
+  if(mode==="lupa")return `<div class="dk">${ikSurat}
+<h2>Lupa kata sandi</h2><p class="m">Masukkan NIM atau email kampus. Kami kirim kode ${OTP_PANJANG} digit ke email untuk membuat sandi baru.</p>
+<label>NIM atau email kampus<input id="lid" autocomplete="username" placeholder="nama@student.unu-jogja.ac.id"></label>
+<p id="err" role="alert"></p><button class="b" data-a="lupa">Kirim kode</button><button class="b g" data-a="mode" data-v="masuk">Kembali ke masuk</button></div>`;
+  if(mode==="kodeR")return `<div class="dk">${ikSurat}
+<h2>Buat sandi baru</h2><p class="m">Masukkan kode ${OTP_PANJANG} digit yang dikirim ke <b style="color:var(--tx)">${esc(S.verif)}</b>, lalu isi sandi baru. Cek juga folder spam.</p>
+${kotakOtp()}<p id="hit" class="m" style="margin:8px 0 0"></p><button id="ulang" class="tl" data-a="kirimUlangR" hidden>Kirim ulang kode</button>
+<label>Sandi baru (minimal 8 karakter)${pwBox("pw1","new-password")}</label>
+<label>Ulangi sandi baru${pwBox("pw2","new-password")}</label>
+<p id="err" role="alert"></p><button class="b" data-a="resetSandi">Simpan sandi baru</button><button class="b g" data-a="mode" data-v="masuk">Batal</button></div>`;
   if(mode==="kode")return `<div class="dk"><div class="ik"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0d1307" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></div>
 <h2>Konfirmasi Email</h2><p class="m">Masukkan kode ${OTP_PANJANG} digit yang dikirim ke <b style="color:var(--tx)">${esc(S.verif)}</b>. Cek juga folder spam.</p>
 <div class="otp" id="otp">${Array.from({length:OTP_PANJANG},(_,i)=>`<span class="ob" data-i="${i}"></span>`).join("")}<input id="kd" class="oi" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="${OTP_PANJANG}" aria-label="Kode verifikasi"></div>
@@ -474,7 +492,8 @@ function vAuth(){
       <label>NIM<input id="ni" inputmode="numeric" placeholder="Nomor Induk Mahasiswa"></label>
       <label>WhatsApp (opsional)<input id="wa" inputmode="tel" autocomplete="tel" placeholder="08..."></label>`}
       <label>${m?"NIM atau email kampus":"Email kampus"}<input id="id" autocomplete="username" placeholder="nama@student.unu-jogja.ac.id"></label>
-      <label>Sandi${m?"":" (minimal 8 karakter)"}<input id="pw" type="password" autocomplete="${m?"current-password":"new-password"}" placeholder="••••••••"></label>
+      <label>Sandi${m?"":" (minimal 8 karakter)"}${pwBox("pw",m?"current-password":"new-password")}</label>
+      ${m?`<button type="button" class="tl" data-a="mode" data-v="lupa">Lupa kata sandi?</button>`:""}
       ${m?"":`<p class="m" style="margin-top:8px">Buat sandi khusus aplikasi ini (jangan gunakan sandi SIAKAD). Kode OTP dikirim ke email kampus.</p>`}
       <p id="err" role="alert"></p>
       <button class="b" data-a="${m?"masuk":"daftar"}">${m?"Masuk":"Daftar Sekarang"}</button>
@@ -600,7 +619,7 @@ const NAV_ICONS={
 function render(){
   const a=$("#app"),n=$("#nav");a.className="";document.body.classList.remove("pwide");
   if(S.tahan){n.hidden=true;if(!S.tahanTampil){a.innerHTML=vSukses();S.tahanTampil=true}return}
-  if(!S.u){n.hidden=true;a.innerHTML=vAuth();if(mode==="kode")setTimeout(()=>{const k=$("#kd");if(k){k.focus();otpGambar()}tickHitung()},60);return}
+  if(!S.u){n.hidden=true;a.innerHTML=vAuth();if(mode==="kode"||mode==="kodeR")setTimeout(()=>{const k=$("#kd");if(k){k.focus();otpGambar()}tickHitung()},60);return}
   if(!S.me||!S.me.aktif){n.hidden=true;const t=!S.me?["Akun belum terdaftar","Email ini belum ada di daftar santri. Hubungi Bendahara."]:S.me.menunggu?["Menunggu persetujuan","Pendaftaranmu sudah diterima. Bendahara akan memeriksa dan mengaktifkan akunmu. Halaman ini berubah sendiri setelah disetujui."]:["Akun dinonaktifkan","Hubungi Bendahara untuk mengaktifkan kembali."];a.innerHTML=`<div class="k"><h2>${t[0]}</h2><p>${t[1]}</p><button class="b g" data-a="keluar">Keluar</button></div>`;return}
   if(S.sec==="pribadi")return renderP(a,n);
   const b=S.me.role==="bendahara";
@@ -614,7 +633,7 @@ function render(){
 
 /* ---------- Aksi ---------- */
 function otpGambar(){const k=$("#kd");if(!k)return;const v=k.value.replace(/\D/g,""),f=document.activeElement===k;document.querySelectorAll(".ob").forEach((b,i)=>{b.textContent=v[i]||"";b.classList.toggle("isi",!!v[i]);b.classList.toggle("aktif",f&&i===Math.min(v.length,OTP_PANJANG-1))})}
-document.addEventListener("input",e=>{if(e.target.id==="kd"){e.target.value=e.target.value.replace(/\D/g,"").slice(0,OTP_PANJANG);otpGambar();pesan("");if(e.target.value.length===OTP_PANJANG)A.verifikasi()}});
+document.addEventListener("input",e=>{if(e.target.id==="kd"){e.target.value=e.target.value.replace(/\D/g,"").slice(0,OTP_PANJANG);otpGambar();pesan("");if(e.target.value.length===OTP_PANJANG){if(mode==="kode")A.verifikasi();else{const n=$("#pw1");if(n)n.focus()}}}});
 document.addEventListener("focusin",e=>{if(e.target.id==="kd")otpGambar()});
 document.addEventListener("focusout",e=>{if(e.target.id==="kd")otpGambar()});
 let tHit;
@@ -653,6 +672,29 @@ const A={
     if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
     S.tahanTampil=false;render();
     setTimeout(()=>{S.tahan=false;S.tahanTampil=false;render()},2800);
+  },
+  mata(el){const i=$("#"+el.dataset.v);if(!i)return;const t=i.type==="password";i.type=t?"text":"password";el.setAttribute("aria-pressed",t);el.setAttribute("aria-label",t?"Sembunyikan sandi":"Tampilkan sandi");el.innerHTML=t?EYE_OFF:EYE},
+  async lupa(){
+    const id=$("#lid").value.trim().toLowerCase();let email=id;
+    if(!id)return pesan("Isi NIM atau email kampus.");
+    if(!id.includes("@")){const{data}=await sb.rpc("email_dari_nim",{p_nim:id});if(!data)return pesan("NIM tidak ditemukan.");email=data}
+    const{error}=await sb.auth.resetPasswordForEmail(email);
+    if(error)return pesan(/rate|limit|seconds/i.test(error.message)?"Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.":"Kode belum bisa dikirim: "+error.message);
+    S.verif=email;mode="kodeR";render();mulaiHitung();info("Jika email terdaftar, kode dikirim ke "+email+".")
+  },
+  async kirimUlangR(){const{error}=await sb.auth.resetPasswordForEmail(S.verif);if(error)return info("Gagal kirim ulang: "+error.message);mulaiHitung();info("Kode baru dikirim.")},
+  async resetSandi(){
+    const el=$("#kd"),token=el?el.value.trim():"",p1=$("#pw1").value,p2=$("#pw2").value;
+    if(token.length<OTP_PANJANG)return pesan("Lengkapi "+OTP_PANJANG+" digit kode.");
+    if(p1.length<8)return pesan("Sandi baru minimal 8 karakter.");
+    if(p1!==p2)return pesan("Ulangi sandi dengan sama persis.");
+    if(S.cek)return;S.cek=true;S.reset=true;
+    const v=await sb.auth.verifyOtp({email:S.verif,token,type:"recovery"});
+    if(v.error){S.cek=false;S.reset=false;pesan("Kode salah atau sudah kedaluwarsa.");const o=$("#otp");if(o){o.classList.add("salah");setTimeout(()=>o.classList.remove("salah"),500)}el.value="";otpGambar();return}
+    const u=await sb.auth.updateUser({password:p1});
+    S.cek=false;S.reset=false;
+    if(u.error){await sb.auth.signOut();mode="masuk";render();return info("Sandi belum bisa diganti: "+u.error.message)}
+    mode="masuk";S.u=(await sb.auth.getSession()).data.session?.user||S.u;info("Sandi berhasil diganti.");if(S.u){langganan();load()}
   },
   async kirimUlang(){const{error}=await sb.auth.resend({type:"signup",email:S.verif});if(error)return info("Gagal kirim ulang: "+error.message);mulaiHitung();info("Kode baru dikirim.")},
   async setujui(el){const{error}=await sb.from("roster").update({aktif:true,menunggu:false}).eq("email",el.dataset.v);info(error?error.message:"Santri disetujui.");load()},
@@ -815,6 +857,6 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(e
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pw"){const b=document.querySelector('[data-a="masuk"],[data-a="daftar"]');if(b)b.click()}});
 
 /* ---------- Mulai ---------- */
-sb.auth.onAuthStateChange((_e,session)=>{S.u=session?.user||null;if(!S.u){S.pd=null;S.rantai=null}setTimeout(()=>{if(S.u){mode="masuk";langganan();load()}else{if(S.ch){sb.removeChannel(S.ch);S.ch=null}render()}},0)});
+sb.auth.onAuthStateChange((_e,session)=>{S.u=session?.user||null;if(!S.u){S.pd=null;S.rantai=null}setTimeout(()=>{if(S.reset)return;if(S.u){mode="masuk";langganan();load()}else{if(S.ch){sb.removeChannel(S.ch);S.ch=null}render()}},0)});
 render();
 </script></body></html>
