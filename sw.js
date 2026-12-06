@@ -1,8 +1,8 @@
 /* Service worker Keuangan Santri UNU.
    Hanya menyimpan "kerangka" aplikasi (HTML, ikon, pustaka) agar cepat dibuka.
    Data (Supabase) TIDAK pernah disimpan di sini, selalu langsung dari server. */
-const VERSI = "kas-v1";
-const KERANGKA = ["/", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
+const VERSI = "kas-v2";
+const KERANGKA = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
