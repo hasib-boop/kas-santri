@@ -419,6 +419,13 @@ html{overscroll-behavior-y:contain}
 nav{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+.sd-h{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:0;cursor:pointer}
+.sd-h>div{flex:1;min-width:0}.sd-h h2{margin:0}.sd-h p{margin-top:4px}
+.sd-stat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 8px}
+.sd-stat div{background:var(--pb);box-shadow:var(--inset);border-radius:14px;padding:10px 2px;text-align:center}
+.sd-stat b{display:block;font-size:20px}.sd-stat span{font-size:11px;color:var(--mu)}
+nav button{padding:4px 5px}
 </style></head>
 <body><button id="tmb" class="tmb" data-a="tema" aria-label="Ganti mode terang atau gelap"><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span></button><main id="app"></main><footer class="ft">Dibuat oleh <b>Muh. Hasib</b></footer><nav id="nav" hidden></nav><div id="toast" role="status"></div>
 <button id="aifab" class="aifab" data-a="aiBuka" aria-label="Asisten suara" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></button><div id="asisten" role="dialog" aria-modal="true" aria-label="Asisten catat" style="display:none"></div>
@@ -489,6 +496,8 @@ function langganan(){
 
 /* ---------- Komponen Header Fintech ---------- */
 const avatarIsi=()=>{const d=S.pd||lokal();return d.pf.foto?`<img src="${esc(d.pf.foto)}" alt="Foto">`:esc(inisial(d.pf.nama||S.me?.nama||PROFIL.singkat))};
+const modePondok=()=>S.me?.role==="bendahara"?"Bendahara":"Santri";
+const modeTujuan=()=>S.sec==="pribadi"?modePondok():"Pribadi";
 function topHeader(title,amount,masukTxt,keluarTxt){
   const logo=avatarIsi();
   const uname=S.me?.nama||PROFIL.nama;
@@ -500,11 +509,7 @@ function topHeader(title,amount,masukTxt,keluarTxt){
         <div class="user-meta"><b>${esc(uname)}</b><span>${esc(subUser)}</span><span><em class="mtag">Mode ${S.me?.role==="bendahara"?"Bendahara":"Santri"}</em></span></div>
       </div>
       <div class="top-icons">
-        <button class="ic-btn" data-a="tema" title="Ganti mode terang atau gelap" aria-label="Ganti mode terang atau gelap"><span class="i-sun tmi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="i-moon tmi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span></button>
-        <button class="mode-pill" data-a="bukaMode" title="Ganti mode tampilan">⇄ ${S.me?.role==="bendahara"?"Bendahara":"Santri"}</button>
-        <button class="ic-btn" data-a="keluar" title="Keluar" aria-label="Keluar">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-        </button>
+        <button class="mode-pill" data-a="bukaMode" title="Pindah ke mode ${modeTujuan()}">⇄ ${modeTujuan()}</button>
       </div>
     </div>
     <div class="bal-card">
@@ -708,7 +713,7 @@ function vTransparansi(){
 
 /* PROFIL & PENGATURAN SANTRI */
 function vProfil(){
-  return `<div class="hd"><div><span class="m">Mode Santri</span><h1>Profil</h1></div></div>${vProfilWA()}${vAkun()}`;
+  return `<div class="hd"><div><span class="m">Mode ${modePondok()}</span><h1>Profil</h1></div></div>${vProfilWA()}${vAkun()}`;
 }
 
 /* BENDAHARA: VERIFIKASI + KIRIM NOTA / KUITANSI OTOMATIS */
@@ -771,16 +776,28 @@ function vKas(){
   <div class="k">${S.keluar.map(x=>`<div class="row" style="align-items:flex-start"><div class="tx-left"><div class="tx-ic out">↗</div><div style="min-width:0"><div class="tx-title">${esc(x.uraian)}</div><span class="m">${x.tanggal} · ${esc(x.kategori)} · ${rp(x.jumlah)}</span><div style="margin-top:6px">${x.file_path?`<button class="b s g" data-a="lihat" data-v="${esc(x.file_path)}">Lihat Nota</button>`:""}<button class="b s g" data-a="editK" data-v="${x.id}">Edit</button><button class="b s g" data-a="hapusK" data-v="${x.id}">Hapus</button></div></div></div></div>`).join("")}</div>`;
 }
 
+function sdRows(){
+  const q=(S.sdq||"").trim().toLowerCase();
+  const L=S.roster.slice().sort((a,b)=>String(a.nama||"").localeCompare(String(b.nama||""),"id"));
+  const f=q?L.filter(r=>[r.nama,r.nim,r.email,r.wa].join(" ").toLowerCase().includes(q)):L;
+  const html=f.length?f.map(r=>`<div class="row"><div class="tx-left"><div class="avatar" style="width:38px;height:38px;font-size:13px">${esc(inisial(r.nama))}</div><div><b>${esc(r.nama)}</b> ${r.role==="bendahara"?pill("ok","bendahara"):""}${r.aktif?"":pill(r.menunggu?"w":"d",r.menunggu?"menunggu":"nonaktif")}<br><span class="m">NIM ${esc(r.nim||"-")} · ${esc(r.email)} · WA ${esc(r.wa||"kosong")}</span></div></div><button class="b s g" data-a="editS" data-v="${esc(r.email)}">Edit</button></div>`).join(""):`<p class="m" style="padding:12px 4px">Tidak ada santri yang cocok dengan "${esc(S.sdq||"")}".</p>`;
+  return{n:f.length,total:L.length,html}}
+function vDataSantri(){
+  const R=S.roster,tot=R.length,akt=R.filter(r=>r.aktif).length,mnt=R.filter(r=>r.menunggu).length,non=tot-akt-mnt,o=!!S.sdOpen,r=o?sdRows():null;
+  return `<div class="k"><button class="sd-h" data-a="sdBuka" aria-expanded="${o}"><div><h2>Data Santri</h2><p class="m">Santri yang terdaftar di pondok. Ketuk untuk melihat nama dan mencari.</p></div><span class="wrc">${o?"⌃":"⌄"}</span></button>
+  <div class="sd-stat"><div><b>${tot}</b><span>Terdaftar</span></div><div><b>${akt}</b><span>Aktif</span></div><div><b>${mnt}</b><span>Menunggu</span></div><div><b>${non}</b><span>Nonaktif</span></div></div>
+  ${o?`<input id="sdq" type="search" placeholder="Cari nama, NIM, email, atau WA" value="${esc(S.sdq||"")}" autocomplete="off"><p class="m" id="sd-c" style="margin:8px 2px">Menampilkan ${r.n} dari ${r.total} santri</p><div id="sd-list">${r.html}</div>`:""}</div>`}
+document.addEventListener("input",e=>{if(e.target.id!=="sdq")return;S.sdq=e.target.value;const r=sdRows(),l=$("#sd-list"),c=$("#sd-c");if(l)l.innerHTML=r.html;if(c)c.textContent="Menampilkan "+r.n+" dari "+r.total+" santri"});
 function vSantri(){
   const e=S.roster.find(r=>r.email===S.edit)||{};
   const pn=S.roster.filter(r=>r.menunggu),pend=pn.length?`<div class="k"><h2>Pendaftar Baru (${pn.length})</h2>${pn.map(r=>`<div class="row"><div><b>${esc(r.nama)}</b><br><span class="m">${esc(r.email)} · NIM ${esc(r.nim||"-")} · WA ${esc(r.wa||"-")}</span></div><div><button class="b s" data-a="setujui" data-v="${esc(r.email)}">Setujui</button><button class="b s g" data-a="abaikan" data-v="${esc(r.email)}">Abaikan</button></div></div>`).join("")}</div>`:"";
-  return `<h1>Daftar Santri</h1>${pend}<div class="k"><h2>${S.edit?"Edit santri":"Tambah santri"}</h2>
+  return `<h1>Daftar Santri</h1>${pend}${vDataSantri()}<div class="k" id="sform"><h2>${S.edit?"Edit santri":"Tambah santri"}</h2>
   <label>Email kampus<input id="se" value="${esc(e.email||"")}" ${S.edit?"readonly":""}></label><label>Nama<input id="sn" value="${esc(e.nama||"")}"></label>
   <label>NIM<input id="si" inputmode="numeric" value="${esc(e.nim||"")}"></label><label>Nomor WhatsApp Aktif *<input id="sw" type="tel" inputmode="tel" value="${esc(e.wa||"")}" placeholder="Contoh: 081234567890"></label>
   <label>Mulai ditagih<input id="sm" type="month" value="${(e.mulai||ym(new Date())).slice(0,7)}"></label>
   <label>Peran<select id="sr"><option value="santri" ${e.role!=="bendahara"?"selected":""}>Santri</option><option value="bendahara" ${e.role==="bendahara"?"selected":""}>Bendahara</option></select></label>
   <label><input id="sa" type="checkbox" ${e.aktif===false?"":"checked"}>Aktif</label><button class="b" data-a="simpanS">Simpan Data Santri</button>${S.edit?`<button class="b g" data-a="batal">Batal edit</button>`:""}</div>
-  <div class="k">${S.roster.map(r=>`<div class="row"><div class="tx-left"><div class="avatar" style="width:38px;height:38px;font-size:13px">${esc(inisial(r.nama))}</div><div><b>${esc(r.nama)}</b> ${r.aktif?"":pill(r.menunggu?"w":"d",r.menunggu?"menunggu":"nonaktif")}<br><span class="m">${esc(r.email)} · WA ${esc(r.wa||"kosong")}</span></div></div><button class="b s g" data-a="editS" data-v="${esc(r.email)}">Edit</button></div>`).join("")}</div>`;
+`;
 }
 
 /* 1. INGATKAN TAGIHAN: 1-KLIK MASSAL WA & EMAIL + JADWAL TANGGAL 20 */
@@ -842,9 +859,9 @@ function vIngat(){
   <button class="b s" data-a="kirimSatu" data-v="${esc(r.email)}" ${S.busy?"disabled":""}>Kirim sekarang</button>${w?`<a class="b s g" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(pesanTagih(r,bs))}">Buka WA</a>`:`<p class="m">Nomor WA belum diisi di tab Santri.</p>`}<button class="b s g" data-a="salin" data-v="${esc(r.email)}">Salin pesan</button></div>`}).join("")||`<div class="k"><p>Semua santri sudah membayar. Alhamdulillah.</p></div>`)+vAtur();
 }
 
-function vAtur(){const s=S.st,f=PD().pf.foto;return `<div class="sec-head" style="margin-top:26px"><h2>Pengaturan Bendahara</h2></div>${vProfilWA()}<div class="k"><h2 style="margin-top:0">Pengaturan Pondok</h2><label>Nama pondok<input id="an" value="${esc(s.nama_pondok||"")}"></label><label>Nama Bendahara<input id="ab" value="${esc(s.nama_bendahara||"")}"></label>
+function vAtur(){const s=S.st,f=PD().pf.foto;return `<div class="sec-head" style="margin-top:26px"><h2>Pengaturan Bendahara</h2></div><div class="k"><h2 style="margin-top:0">Pengaturan Pondok</h2><label>Nama pondok<input id="an" value="${esc(s.nama_pondok||"")}"></label><label>Nama Bendahara<input id="ab" value="${esc(s.nama_bendahara||"")}"></label>
 <label>Iuran per bulan (Rp)<input id="ai" type="number" value="${s.iuran||0}"></label><label>Saldo awal (Rp)<input id="as" type="number" value="${s.saldo_awal||0}"></label>
-<label>Tanggal pengingat otomatis setiap bulan<input id="aj" type="number" min="1" max="28" value="${s.jatuh_tempo_hari||20}"></label><label>Isi pesan tagihan<textarea id="at" rows="5">${esc(s.tpl_tagih||"")}</textarea></label><p class="m">Kata ganti: {nama} {bulan} {nominal} {jatuh_tempo} {tautan}</p><label><input id="ao" type="checkbox" ${s.daftar_otomatis?"checked":""}>Santri baru langsung aktif tanpa persetujuan Bendahara</label><button class="b" data-a="simpanAtur">Simpan Pengaturan</button></div>${vTtd()}${vAkun()}`}
+<label>Tanggal pengingat otomatis setiap bulan<input id="aj" type="number" min="1" max="28" value="${s.jatuh_tempo_hari||20}"></label><label>Isi pesan tagihan<textarea id="at" rows="5">${esc(s.tpl_tagih||"")}</textarea></label><p class="m">Kata ganti: {nama} {bulan} {nominal} {jatuh_tempo} {tautan}</p><label><input id="ao" type="checkbox" ${s.daftar_otomatis?"checked":""}>Santri baru langsung aktif tanpa persetujuan Bendahara</label><button class="b" data-a="simpanAtur">Simpan Pengaturan</button></div>${vTtd()}`}
 
 const NAV_ICONS={
   tagihan:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>`,
@@ -869,9 +886,9 @@ function render(){
   if(S.gantiMode){n.hidden=true;a.innerHTML=vPilihMode();return}
   if(S.sec==="pribadi")return renderP(a,n);
   const b=S.me.role==="bendahara";
-  const T=b?[["verif","Verif"],["status","Status"],["kas","Kas"],["santri","Santri"],["ingat","Ingat & Atur"]]:[["tagihan","Beranda"],["riwayat","Riwayat"],["transparansi","Kas Pondok"],["profil","Atur"]];
+  const T=b?[["verif","Verif"],["status","Status"],["kas","Kas"],["santri","Santri"],["ingat","Ingat & Atur"],["profil","Profil"]]:[["tagihan","Beranda"],["riwayat","Riwayat"],["transparansi","Kas Pondok"],["profil","Atur"]];
   if(!T.some(t=>t[0]===S.tab))S.tab=T[0][0];
-  const midIdx=b?Math.floor(T.length/2):-1;
+  const midIdx=b?2:-1;
   n.hidden=false;n.classList.remove("p7");
   n.innerHTML=T.map(([k,l],i)=>`<button data-a="tab" data-v="${k}" class="${S.tab===k?"on":""}${i===midIdx?" mid":""}">${NAV_ICONS[k]||""}<span>${l}</span></button>`).join("");
   a.innerHTML=({tagihan:vTagihan,riwayat:vRiwayat,transparansi:vTransparansi,profil:vProfil,verif:vVerif,status:vStatus,kas:vKas,santri:vSantri,ingat:vIngat,atur:vAtur})[S.tab]();
@@ -910,7 +927,7 @@ async function bukaKamera(){
 }
 const A={
   mode(el){if(S.rv){S.rv=false;S.reset=false;sb.auth.signOut()}mode=el.dataset.v;render()},
-  bukaMode(){S.gantiMode=true;render();scrollTo(0,0)},
+  bukaMode(){const ke=S.sec==="pribadi"?"pondok":"pribadi";S.sec=ke;S.gantiMode=false;S.kwt=null;try{localStorage.setItem("kas_sec",ke)}catch(e){}render();scrollTo(0,0);info("Mode "+(ke==="pribadi"?"Pribadi":modePondok())+" aktif");if(ke==="pribadi")muatP().then(()=>{if(!sibuk())render()})},
   tutupMode(){S.gantiMode=false;render()},
   muatUlang(){load()},
   kameraK(){bukaKamera()},galeriK(){$("#kfl").click()},
@@ -1046,7 +1063,8 @@ const A={
     }catch(e){info(e.message)}finally{S.busy=false;render()}
   },
   async tolak(el){if(S.busy||!confirm("Tolak bukti ini?"))return;S.busy=true;render();try{const{error}=await sb.rpc("tolak_bukti",{p_id:el.dataset.v});info(error?error.message:"Bukti ditolak.");await load()}finally{S.busy=false;render()}},
-  editK(el){S.edit=el.dataset.v;render();scrollTo(0,0)},editS(el){S.edit=el.dataset.v;render();scrollTo(0,0)},batal(){S.edit=null;render()},
+  editK(el){S.edit=el.dataset.v;render();scrollTo(0,0)},editS(el){S.edit=el.dataset.v;render();const f=$("#sform");if(f)f.scrollIntoView({behavior:"smooth",block:"start"});else scrollTo(0,0)},
+ sdBuka(){S.sdOpen=!S.sdOpen;render()},batal(){S.edit=null;render()},
   async salin(el){const r=S.roster.find(x=>x.email===el.dataset.v);try{await navigator.clipboard.writeText(pesanTagih(r,tunggak(r)));info("Pesan disalin.")}catch(e){info("Gagal menyalin.")}},
   async simpanK(){
     if(S.busy)return;
@@ -1128,7 +1146,7 @@ const rowT=(x,h)=>{const d=PD(),pi=x.j==="pindah",kt=ktg(d,x.k),c=x.j==="masuk"?
 function vPB(){const d=PD(),m=bln0(),tm=tM(d,m),mn=jum(tm,"masuk"),kl=jum(tm,"keluar"),p=pakaiBln(d,m),total=d.dp.reduce((s,w)=>s+saldoD(d,w),0),lalu=jum(tM(d,geserB(m,-1)),"keluar"),ak=d.kat.filter(k=>d.ang[k.n]).slice(0,4);
   const ins=lalu?`Pengeluaran ${kl<=lalu?"turun":"naik"} ${Math.round(Math.abs(kl-lalu)/lalu*100)}% dibanding ${namaB(geserB(m,-1))}.`:"";
   const av=avatarIsi();
-  return `<div class="hd"><div class="hdl"><button class="hav" data-a="fotoMenu" aria-label="Ubah foto profil">${av}</button><div style="min-width:0"><span class="m">${tglF(hari())}</span><span class="mtag2" style="display:block;width:max-content">Mode Pribadi</span><h1>${gr()}${d.pf.nama?", "+esc(d.pf.nama):""}</h1></div></div><div style="display:flex;gap:8px;align-items:center"><button class="ic-btn" data-a="tema" title="Ganti mode terang atau gelap" aria-label="Ganti mode terang atau gelap"><span class="i-sun tmi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="i-moon tmi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span></button><button class="pill-link" data-a="bukaMode">⇄ Pribadi</button></div></div>
+  return `<div class="hd"><div class="hdl"><button class="hav" data-a="fotoMenu" aria-label="Ubah foto profil">${av}</button><div style="min-width:0"><span class="m">${tglF(hari())}</span><span class="mtag2" style="display:block;width:max-content">Mode Pribadi</span><h1>${gr()}${d.pf.nama?", "+esc(d.pf.nama):""}</h1></div></div><div style="display:flex;gap:8px;align-items:center"><button class="pill-link" data-a="bukaMode" title="Pindah ke mode ${modeTujuan()}">⇄ ${modeTujuan()}</button></div></div>
   <div class="g2"><div class="tot"><div class="tot-h"><span>Total saldo</span><span class="bd-m">${namaB(m)}</span></div><div class="tot-a">${rp(total)}</div><div class="tot-b"><div><small>↗ Pemasukan</small><b>${rp(mn)}</b></div><div><small>↙ Pengeluaran</small><b>${rp(kl)}</b></div></div></div>
   <div class="dg">${d.dp.map(w=>`<div class="k dc"><span class="ic">${ikW(w.n)}</span><div><span class="m">${esc(w.n)}</span><b>${rp(saldoD(d,w))}</b></div></div>`).join("")}<button class="k dc" data-a="pform" data-v="pindah"><span class="ic">⇄</span><div><span class="m">Antar dompet</span><b>Pindah saldo</b></div></button></div></div>
   ${kartuSuara()}<div class="g2" style="margin-top:14px"><div class="k"><div class="sec-head" style="margin-top:0"><h2>Anggaran bulan ini</h2><button class="pill-link" data-a="ptab" data-v="ang">Lihat semua</button></div>`+
@@ -1174,7 +1192,7 @@ function renderP(a,n){const P=[["home","Beranda","tagihan"],["trx","Transaksi","
   a.innerHTML=sidebar()+`<div class="pc">${({home:vPB,trx:vPT,ang:vPA,tg:vPG,lap:vPL,form:vPF,atur:vPX})[S.pt]()}</div>`}
 const TEMA=()=>{try{return localStorage.getItem("kas_tema")||"gelap"}catch(e){return"gelap"}};
 const vTema=()=>`<div class="k"><h2 style="margin-top:0">Tampilan</h2><p class="m">Satu tombol untuk berpindah antara mode terang dan gelap.</p><button class="b g" data-a="tema"><span class="only-d">☀️ Ganti ke mode terang</span><span class="only-l">🌙 Ganti ke mode gelap</span></button></div>`;
-const vAkun=()=>{const b=S.me?.role==="bendahara",cur=S.sec==="pribadi"?"Pribadi":b?"Bendahara":"Santri";return vPasang()+vTema()+`<div class="k"><h2 style="margin-top:0">Mode aplikasi</h2><p class="m">Sekarang di mode <b>${cur}</b>. Data Pribadi dan ${b?"Bendahara":"Santri"} disimpan terpisah, ganti kapan saja.</p><button class="b g" data-a="bukaMode">⇄ Ganti Mode Aplikasi</button></div><button class="b g" data-a="keluar">Keluar dari Akun</button>`};
+const vAkun=()=>{const b=S.me?.role==="bendahara",cur=S.sec==="pribadi"?"Pribadi":b?"Bendahara":"Santri";return vPasang()+vTema()+`<div class="k"><h2 style="margin-top:0">Mode aplikasi</h2><p class="m">Sekarang di mode <b>${cur}</b>. Data Pribadi dan ${b?"Bendahara":"Santri"} disimpan terpisah. Satu ketukan langsung pindah mode.</p><button class="b g" data-a="bukaMode">⇄ Pindah ke Mode ${modeTujuan()}</button></div><button class="b g" data-a="keluar">Keluar dari Akun</button>`};
 
 /* ===== Profil gaya WhatsApp ===== */
 const WI=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
