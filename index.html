@@ -827,7 +827,7 @@ function vIngat(){
     </div>
     <p class="m" style="margin-top:6px">Total <b>${rs.length} santri</b> menunggak (${waList.length} punya WA aktif, ${emailList.length} email). Jadwal otomatis rutin setiap <b>tanggal ${jtHari}</b> setiap bulan.</p>
     ${rs.length?`<div style="margin-top:10px">
-      <div style="display:flex;gap:18px;margin-top:2px"><label style="margin:0;display:flex;align-items:center"><input type="checkbox" data-a="knToggle" data-v="em" ${knv().em?"checked":""}>Email</label><label style="margin:0;display:flex;align-items:center"><input type="checkbox" data-a="knToggle" data-v="wa" ${knv().wa?"checked":""}>WhatsApp</label></div>
+      <p class="m" style="margin:2px 0 8px">Dikirim langsung lewat email. WhatsApp: pakai "Kirim manual".</p>
       <button class="b" data-a="kirimSemua" ${S.busy?"disabled":""}>Kirim Pengingat Sekarang (${itemsTagih().length} santri)</button>
       <details class="man"><summary>Kirim manual (cadangan)</summary>
       ${waList.length?`<button class="b g" style="margin-top:8px" data-a="mulaiAntreWa">Antrean WhatsApp (${waList.length})</button>`:""}
@@ -835,6 +835,7 @@ function vIngat(){
     </div>`:`<p class="m" style="margin-top:6px">Tidak ada tunggakan untuk dikirim saat ini.</p>`}
   </div>
   ${hasilKirim()}
+  ${skripUrl()?(SKRIP_URL?"":`<p class="m" style="margin:-4px 4px 12px"><a href="#" data-a="skripUbah" onclick="return false">Ubah alamat skrip</a></p>`):`<div class="k wn-box"><b>Alamat skrip</b><p class="m" style="margin:4px 0 8px">Tempel alamat Web app Apps Script (berakhiran /exec) supaya tombol kirim bisa bekerja.</p><input id="skrip-u" type="url" placeholder="https://script.google.com/macros/s/…/exec"><button class="b s" data-a="skripSimpan">Simpan alamat</button></div>`}
   ${antreBox}
   <div class="sec-head"><h2>Rincian Per Santri</h2><span class="pill-link">${rs.length} santri</span></div>`+
   (rs.map(([r,bs])=>{const w=nomorWa(r.wa);return `<div class="k"><b>${esc(r.nama)}</b><p class="m">Belum bayar: ${bs.map(bl).join(", ")} · ${rp(bs.length*(S.st.iuran||0))}</p>
@@ -1227,29 +1228,39 @@ Object.assign(A,{
 });
 
 /* ===== Kirim pengingat langsung (lewat fungsi server) ===== */
-const knv=()=>S.kn||(S.kn={em:S.st.kanal_email!==false,wa:S.st.kanal_wa!==false});
+const SKRIP_URL="";
+const skripUrl=()=>SKRIP_URL||(()=>{try{return localStorage.getItem("skrip_url")||""}catch(e){return""}})();
+const knv=()=>({em:true,wa:false});
 function itemTagih(r,bs){const k=knv(),n=new Date();return{email:k.em?r.email:"",wa:k.wa?nomorWa(r.wa):"",nama:r.nama,subjek:"Pengingat Tagihan Iuran Pondok - "+BLNF[n.getMonth()]+" "+n.getFullYear(),teks:pesanTagih(r,bs)}}
 function itemsTagih(){return S.roster.filter(x=>x.role==="santri"&&x.aktif).map(r=>[r,tunggak(r)]).filter(x=>x[1].length).map(([r,bs])=>itemTagih(r,bs)).filter(i=>i.email||i.wa)}
-async function kirimPesan(items){
-  if(S.busy)return;if(!items.length)return info("Tidak ada tujuan. Cek pilihan Email/WhatsApp dan nomor santri.");
+async function kirimPesan(emailSaja){
+  if(S.busy)return;
+  const url=skripUrl();
+  if(!url){S.kirim={gagal:true,m:"Alamat skrip pengiriman belum diisi. Tempel alamatnya di kotak 'Alamat skrip' di bawah."};render();return}
   S.busy=true;S.kirim={proses:true};render();
   try{
-    const{data,error}=await sb.functions.invoke("kirim-pengingat",{body:{pesan:items}});
-    if(error){let m=error.message||"Gagal menghubungi server.";try{const st=error.context&&error.context.status;if(st===404)m="Fungsi pengiriman belum dipasang di Supabase.";else{const j=await error.context.json();if(j&&j.error)m=j.error}}catch(_){}throw new Error(m)}
-    S.kirim={hasil:(data&&data.hasil)||[],t:Date.now()};
+    const ses=(await sb.auth.getSession()).data.session;if(!ses)throw new Error("Sesi habis. Silakan masuk lagi.");
+    let j;
+    try{const r=await fetch(url,{method:"POST",body:JSON.stringify({token:ses.access_token,email:emailSaja||null})});j=await r.json()}
+    catch(e){throw new Error("Tidak bisa menghubungi skrip. Cek alamatnya dan pastikan akses web app diatur 'Anyone'.")}
+    if(j.error)throw new Error(j.error);
+    S.kirim={hasil:j.hasil||[],t:Date.now()};
     try{localStorage.setItem("ingat_tgl20",bln0())}catch(e){}
-    const h=S.kirim.hasil,ok=h.filter(x=>/^ok/.test(x.email||"")||/^ok/.test(x.wa||"")).length;info(ok+" dari "+h.length+" santri berhasil dikirimi.")
+    const h=S.kirim.hasil,ok=h.filter(x=>x.email==="ok").length;
+    info(h.length?ok+" dari "+h.length+" email terkirim.":"Tidak ada santri yang perlu dikirimi.")
   }catch(e){S.kirim={gagal:true,m:e.message||"Gagal mengirim."};info("Pengiriman belum berhasil.")}
   S.busy=false;render()}
 function hasilKirim(){const k=S.kirim;if(!k)return"";
   if(k.proses)return`<div class="k hl"><b>Mengirim pengingat…</b><p class="m" style="margin-top:4px">Mohon tunggu, jangan tutup halaman ini.</p></div>`;
   if(k.gagal)return`<div class="k wn-box"><b>Pengiriman otomatis belum berhasil</b><p class="m" style="margin-top:4px">${esc(k.m)}</p><p class="m" style="margin-top:4px">Pakai "Kirim manual" sebagai cadangan sambil pengaturan server diperiksa.</p></div>`;
-  const h=k.hasil,c=f=>h.filter(x=>/^ok/.test(x[f]||"")).length,t=f=>h.filter(x=>x[f]&&x[f]!=="-").length,gal=h.filter(x=>/^gagal/.test(x.email||"")||/^gagal/.test(x.wa||""));
-  return`<div class="k hl"><b>Hasil pengiriman</b><p class="m" style="margin-top:4px">Email terkirim ${c("email")} dari ${t("email")} · WhatsApp terkirim ${c("wa")} dari ${t("wa")}</p>${gal.length?`<div style="margin-top:8px">${gal.map(x=>`<p class="m"><b>${esc(x.nama||"")}</b>: ${esc([/^gagal/.test(x.email||"")?"Email "+x.email.replace(/^gagal:?\s*/,""):"",/^gagal/.test(x.wa||"")?"WA "+x.wa.replace(/^gagal:?\s*/,""):""].filter(Boolean).join(" · "))}</p>`).join("")}</div>`:""}</div>`}
+  const h=k.hasil;if(!h.length)return`<div class="k hl"><b>Tidak ada yang dikirim</b><p class="m" style="margin-top:4px">Semua santri sudah diingatkan atau tidak sedang menunggak.</p></div>`;
+  const ok=h.filter(x=>x.email==="ok").length,gal=h.filter(x=>/^gagal/.test(x.email||""));
+  return`<div class="k hl"><b>Hasil pengiriman</b><p class="m" style="margin-top:4px">Email terkirim ${ok} dari ${h.length} santri.</p>${gal.length?`<div style="margin-top:8px">${gal.map(x=>`<p class="m"><b>${esc(x.nama||"")}</b>: ${esc(x.email.replace(/^gagal:?\s*/,""))}</p>`).join("")}</div>`:""}</div>`}
 Object.assign(A,{
- kirimSemua(){kirimPesan(itemsTagih())},
- kirimSatu(el){const r=S.roster.find(x=>x.email===el.dataset.v);if(!r)return;const bs=tunggak(r);if(!bs.length)return info("Santri ini tidak punya tunggakan.");kirimPesan([itemTagih(r,bs)])},
- knToggle(el){knv()[el.dataset.v]=el.checked}
+ kirimSemua(){kirimPesan(null)},
+ kirimSatu(el){const r=S.roster.find(x=>x.email===el.dataset.v);if(!r)return;if(!tunggak(r).length)return info("Santri ini tidak punya tunggakan.");kirimPesan(r.email)},
+ skripSimpan(){const v=($("#skrip-u")?.value||"").trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(v))return info("Alamat tidak cocok. Harus diawali https://script.google.com/macros/s/ dan berakhiran /exec.");try{localStorage.setItem("skrip_url",v)}catch(e){}S.kirim=null;info("Alamat skrip tersimpan.");render()},
+ skripUbah(){try{localStorage.removeItem("skrip_url")}catch(e){}render()}
 });
 const vFoto=(foto,nama)=>`<div class="fp"><button class="fp-b" data-a="fotoMenu" aria-label="Ubah foto profil"><span class="fp-i">${foto?`<img src="${esc(foto)}" alt="Foto">`:esc(inisial(nama||""))}</span><span class="fp-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span></button><span class="m">Ketuk untuk ubah foto</span></div>`;
 function sheetBuka(h){sheetTutup();const o=document.createElement("div");o.id="sheet";o.innerHTML='<div class="shbg" data-a="sheetTutup"></div><div class="shs">'+h+'</div>';document.body.appendChild(o)}
