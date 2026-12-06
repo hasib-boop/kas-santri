@@ -753,7 +753,7 @@ function vStatus(){
   const lun=rs.filter(r=>c(r,bs[2])==="✓").length;
   return topHeader("Saldo kas pondok saat ini",rp(d.saldo),rp(d.masuk_bulan_ini),rp(d.keluar_bulan_ini))+
   `<div class="sec-head"><h2>Status Iuran (${bl(bs[2])})</h2><span class="pill-link">${lun}/${rs.length} Lunas</span></div>
-  <div class="k"><table><tr><th>Santri</th>${bs.map(b=>`<th>${bl(b)}</th>`).join("")}</tr>${rs.map(r=>`<tr><td>${esc(r.nama)}</td>${bs.map(b=>`<td>${c(r,b)}</td>`).join("")}</tr>`).join("")}</table><p class="m" style="margin-top:10px">✓ lunas · … menunggu · ✕ belum · – belum ditagih</p></div>`;
+  <div class="k"><table><tr><th>Santri</th>${bs.map(b=>`<th>${bl(b)}</th>`).join("")}</tr>${rs.map(r=>`<tr><td>${esc(r.nama)}</td>${bs.map(b=>`<td>${c(r,b)}</td>`).join("")}</tr>`).join("")}</table><p class="m" style="margin-top:10px">✓ lunas · … menunggu · ✕ belum · – belum ditagih</p></div>`+bagPengingat();
 }
 
 /* BENDAHARA: KAS + UNGGAH FOTO / KAMERA BUKTI NOTA PENGELUARAN */
@@ -811,7 +811,7 @@ function pesanTagihMassal(){
   const n=new Date();
   return `Assalamualaikum Wr. Wb.\n\nPengingat Tagihan Iuran Bulanan ${S.st.nama_pondok||PROFIL.nama}.\nBagi santri yang belum melunasi iuran hingga bulan ${BLNF[n.getMonth()]} ${n.getFullYear()} (${rp(S.st.iuran||0)}/bulan), mohon segera melakukan pembayaran dan mengunggah bukti transfer melalui portal:\n${location.origin}\n\nTerima kasih.\nBendahara ${S.st.nama_pondok||PROFIL.nama}`;
 }
-function vIngat(){
+function bagPengingat(){
   const jtHari=S.st.jatuh_tempo_hari||20;
   const rs=S.roster.filter(x=>x.role==="santri"&&x.aktif).map(r=>[r,tunggak(r)]).filter(x=>x[1].length);
   const waList=rs.filter(([r])=>nomorWa(r.wa));
@@ -836,7 +836,7 @@ function vIngat(){
     </div>`;
   }
 
-  return `<h1>Ingatkan & Pengaturan</h1>
+  return `<div class="sec-head"><h2>Kirim Pengingat</h2></div>
   <div class="k ${tglSkrg>=jtHari&&!sudahTgl20&&rs.length?"wn-box":""}">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
       <b>Kirim Pengingat Massal (1 Klik)</b>
@@ -856,14 +856,15 @@ function vIngat(){
   ${antreBox}
   <div class="sec-head"><h2>Rincian Per Santri</h2><span class="pill-link">${rs.length} santri</span></div>`+
   (rs.map(([r,bs])=>{const w=nomorWa(r.wa);return `<div class="k"><b>${esc(r.nama)}</b><p class="m">Belum bayar: ${bs.map(bl).join(", ")} · ${rp(bs.length*(S.st.iuran||0))}</p>
-  <button class="b s" data-a="kirimSatu" data-v="${esc(r.email)}" ${S.busy?"disabled":""}>Kirim sekarang</button>${w?`<a class="b s g" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(pesanTagih(r,bs))}">Buka WA</a>`:`<p class="m">Nomor WA belum diisi di tab Santri.</p>`}<button class="b s g" data-a="salin" data-v="${esc(r.email)}">Salin pesan</button></div>`}).join("")||`<div class="k"><p>Semua santri sudah membayar. Alhamdulillah.</p></div>`)+vAtur();
+  <button class="b s" data-a="kirimSatu" data-v="${esc(r.email)}" ${S.busy?"disabled":""}>Kirim sekarang</button>${w?`<a class="b s g" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(pesanTagih(r,bs))}">Buka WA</a>`:`<p class="m">Nomor WA belum diisi di tab Santri.</p>`}<button class="b s g" data-a="salin" data-v="${esc(r.email)}">Salin pesan</button></div>`}).join("")||`<div class="k"><p>Semua santri sudah membayar. Alhamdulillah.</p></div>`);
 }
 
-function vAtur(){const s=S.st,f=PD().pf.foto;return `<div class="sec-head" style="margin-top:26px"><h2>Pengaturan Bendahara</h2></div><div class="k"><h2 style="margin-top:0">Pengaturan Pondok</h2><label>Nama pondok<input id="an" value="${esc(s.nama_pondok||"")}"></label><label>Nama Bendahara<input id="ab" value="${esc(s.nama_bendahara||"")}"></label>
+function vAtur(){const s=S.st,f=PD().pf.foto;return `<h1>Pengaturan Bendahara</h1><div class="k"><h2 style="margin-top:0">Pengaturan Pondok</h2><label>Nama pondok<input id="an" value="${esc(s.nama_pondok||"")}"></label><label>Nama Bendahara<input id="ab" value="${esc(s.nama_bendahara||"")}"></label>
 <label>Iuran per bulan (Rp)<input id="ai" type="number" value="${s.iuran||0}"></label><label>Saldo awal (Rp)<input id="as" type="number" value="${s.saldo_awal||0}"></label>
 <label>Tanggal pengingat otomatis setiap bulan<input id="aj" type="number" min="1" max="28" value="${s.jatuh_tempo_hari||20}"></label><label>Isi pesan tagihan<textarea id="at" rows="5">${esc(s.tpl_tagih||"")}</textarea></label><p class="m">Kata ganti: {nama} {bulan} {nominal} {jatuh_tempo} {tautan}</p><label><input id="ao" type="checkbox" ${s.daftar_otomatis?"checked":""}>Santri baru langsung aktif tanpa persetujuan Bendahara</label><button class="b" data-a="simpanAtur">Simpan Pengaturan</button></div>${vTtd()}`}
 
 const NAV_ICONS={
+  tabungan:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>`,
   tagihan:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>`,
   riwayat:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>`,
   transparansi:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
@@ -886,12 +887,12 @@ function render(){
   if(S.gantiMode){n.hidden=true;a.innerHTML=vPilihMode();return}
   if(S.sec==="pribadi")return renderP(a,n);
   const b=S.me.role==="bendahara";
-  const T=b?[["verif","Verif"],["status","Status"],["kas","Kas"],["santri","Santri"],["ingat","Ingat & Atur"],["profil","Profil"]]:[["tagihan","Beranda"],["riwayat","Riwayat"],["transparansi","Kas Pondok"],["profil","Atur"]];
+  const T=b?[["verif","Verif"],["status","Status"],["kas","Kas"],["santri","Santri"],["atur","Pengaturan"],["profil","Profil"]]:[["tagihan","Beranda"],["riwayat","Riwayat"],["transparansi","Kas Pondok"],["profil","Atur"]];
   if(!T.some(t=>t[0]===S.tab))S.tab=T[0][0];
   const midIdx=b?2:-1;
   n.hidden=false;n.classList.remove("p7");
   n.innerHTML=T.map(([k,l],i)=>`<button data-a="tab" data-v="${k}" class="${S.tab===k?"on":""}${i===midIdx?" mid":""}">${NAV_ICONS[k]||""}<span>${l}</span></button>`).join("");
-  a.innerHTML=({tagihan:vTagihan,riwayat:vRiwayat,transparansi:vTransparansi,profil:vProfil,verif:vVerif,status:vStatus,kas:vKas,santri:vSantri,ingat:vIngat,atur:vAtur})[S.tab]();
+  a.innerHTML=({tagihan:vTagihan,riwayat:vRiwayat,transparansi:vTransparansi,profil:vProfil,verif:vVerif,status:vStatus,kas:vKas,santri:vSantri,atur:vAtur})[S.tab]();
 }
 
 /* ---------- Aksi ---------- */
@@ -1111,7 +1112,7 @@ const KM=["Kiriman orang tua","Uang saku","Beasiswa","Lainnya"],DP=["Tunai","Ban
 const KAT0=[["Makan & Minum","#e0a43a","🍽️"],["Transportasi","#5b9bd5","🚌"],["Belanja Bulanan","#e07a5f","🛒"],["Tagihan & Pulsa","#8b6fd6","⚡"],["Kesehatan","#d6568a","❤️"],["Hiburan","#3fae8a","📺"],["Sedekah & Zakat","#c9a227","🤲"],["Pendidikan","#5b9bd5","🎓"],["Lainnya","#9a8f80","•••"]].map(([n,c,i])=>({n,c,i}));
 NAV_ICONS.tgt=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>`;
 const pk=()=>"kasp:"+(S.u?.email||"tamu"),kosong=()=>({tx:[],ang:{},tg:[],dp:DP.map(n=>({n,aw:0})),kat:KAT0.map(k=>({...k})),pf:{}});
-const fix=d=>{d.tx=d.tx||[];d.ang=d.ang||{};d.tg=d.tg||[];d.dp=d.dp&&d.dp.length?d.dp:kosong().dp;d.kat=d.kat&&d.kat.length?d.kat:kosong().kat;d.pf=d.pf||{};return d};
+const fix=d=>{d.tx=d.tx||[];d.ang=d.ang||{};d.tg=(d.tg||[]).map(g=>({...g,h:g.h||[],i:g.i||"🐖"}));d.dp=d.dp&&d.dp.length?d.dp:kosong().dp;d.kat=d.kat&&d.kat.length?d.kat:kosong().kat;d.pf=d.pf||{};return d};
 const lokal=()=>{try{return fix(JSON.parse(localStorage.getItem(pk()))||kosong())}catch(e){return kosong()}};
 const PD=()=>S.pd||(S.pd=lokal());
 const setSync=o=>{S.sync=o};
@@ -1128,7 +1129,7 @@ async function muatP(){const em=S.u.email.toLowerCase(),{data,error}=await sb.fr
   if((l.pf._t||0)>(sv.pf._t||0)&&h!==l)h={...h,pf:l.pf};else if((sv.pf._t||0)>(l.pf._t||0)&&h!==sv)h={...h,pf:sv.pf};
   S.pd=h;try{localStorage.setItem(pk(),JSON.stringify(h))}catch(e){}
   if(h!==sv)await kirim(h);else setSync({s:"ok",t:Date.now()})}
-const ktg=(d,n)=>d.kat.find(k=>k.n===n)||{n,c:"#9a8f80",i:"•"};
+const ktg=(d,n)=>d.kat.find(k=>k.n===n)||(n==="Tabungan"?{n,c:"#f5b942",i:"🐖"}:{n,c:"#9a8f80",i:"•"});
 const namaB=m=>BLNF[+m.slice(5,7)-1]+" "+m.slice(0,4),geserB=(m,k)=>{const t=new Date(+m.slice(0,4),+m.slice(5,7)-1+k,1);return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")};
 const tglF=s=>+s.slice(8)+" "+BLNF[+s.slice(5,7)-1]+" "+s.slice(0,4),tgl=s=>+s.slice(8)+" "+BLN[+s.slice(5,7)-1];
 const jum=(a,j)=>a.filter(x=>x.j===j).reduce((s,x)=>s+x.n,0),tM=(d,m)=>d.tx.filter(x=>x.t.slice(0,7)===m);
@@ -1163,9 +1164,7 @@ function vPT0(){const d=PD(),tm=tM(d,S.pb),mn=jum(tm,"masuk"),kl=jum(tm,"keluar"
 function vPA(){const d=PD(),m=S.pb,p=pakaiBln(d,m),tot=Object.values(p).reduce((a,b)=>a+b,0),lim=d.kat.reduce((s,k)=>s+(d.ang[k.n]||0),0),pc=lim?tot/lim*100:0;
   return `<div class="hd"><div><span class="m">Batas belanja per kategori</span><h1>Anggaran</h1></div>${bnav()}</div><div class="k tc">${cin("#b6f034",pc,"<b>"+Math.round(pc)+"%</b>",96)}<div><span class="m">Total anggaran ${namaB(m)}</span><div class="big2">${rp(tot)} <small class="m">dari ${rp(lim)}</small></div><span class="m">${lim?"Sisa "+rp(Math.max(0,lim-tot))+". ":""}Ketuk kartu kategori untuk mengubah batasnya.</span></div></div>
   <div class="g3">${d.kat.map(k=>{const l=d.ang[k.n]||0,u=p[k.n]||0,s=stat(l,u);return `<button class="k kc" data-a="pedA" data-v="${esc(k.n)}">${cin(s[0]==="d"?"#ff8978":k.c,l?u/l*100:0,k.i,52)}<div><b>${esc(k.n)}</b><br><span class="m">${l?rp(u)+" dari "+rp(l):rp(u)}</span><br>${pill2(s)}</div></button>`}).join("")}</div>`}
-function vPG(){const d=PD();
-  return `<div class="hd"><div><span class="m">Catatan harian</span><h1>Transaksi</h1></div></div>${segT()}<h2>Target tabungan</h2><div class="g3">${d.tg.map(g=>{const pc=g.t?g.s/g.t*100:0;return `<div class="k"><div class="row" style="border:0;padding:0"><b>🐖 ${esc(g.n)}</b>${pill2(pc>=100?["ok","Tercapai"]:["w","Berjalan"])}</div><div class="bar"><i style="width:${Math.min(100,pc)}%"></i></div><span class="m">${rp(g.s)} dari ${rp(g.t)}</span><div><button class="b s" data-a="psetor" data-v="${g.id}">Setor</button><button class="b s g" data-a="phapusG" data-v="${g.id}">Hapus</button></div></div>`}).join("")||`<div class="k"><p class="m">Belum ada target.</p></div>`}</div>
-  <div class="k"><h2>Target baru</h2><label>Nama target<input id="gn" placeholder="Contoh: Laptop"></label><label>Nominal target (Rp)<input id="gt" type="number" min="1"></label><button class="b" data-a="psimpanG">Tambah target</button></div>`}
+/* vPG: lihat modul Tabungan di bawah */
 function vPL(){const d=PD(),m=S.pb,tm=tM(d,m),mn=jum(tm,"masuk"),kl=jum(tm,"keluar"),p=pakaiBln(d,m),en=Object.entries(p).sort((a,b)=>b[1]-a[1]);
   const bs=[5,4,3,2,1,0].map(i=>geserB(m,-i)),dat=bs.map(b=>{const t=tM(d,b);return[jum(t,"masuk"),jum(t,"keluar")]}),mx=Math.max(1,...dat.flat());
   let acc=0;const seg=en.map(([k,v])=>{const a=acc/kl*100;acc+=v;return ktg(d,k).c+" "+a+"% "+acc/kl*100+"%"}).join(",");
@@ -1184,9 +1183,9 @@ function vPX(){const d=PD();
   <div class="k"><div class="sec-head" style="margin:0 0 4px"><h2>Dompet</h2><button class="pill-link" data-a="wBuka" data-v="baru">+ Tambah</button></div><p class="m" style="margin-bottom:8px">Ketuk dompet untuk mengubah nama, saldo awal, atau menghapus.</p>${d.dp.map((w,i)=>`<button class="row rb" data-a="wBuka" data-v="${i}"><div class="tx-left"><span class="tx-ic">${ikW(w.n)}</span><div><b>${esc(w.n)}</b><br><span class="m">Saldo kini ${rp(saldoD(d,w))}</span></div></div><span class="m">Atur ›</span></button>`).join("")}</div>
   <div class="k"><div class="sec-head" style="margin:0 0 4px"><h2>Kategori</h2><button class="pill-link" data-a="kBuka" data-v="baru">+ Tambah</button></div><p class="m" style="margin-bottom:8px">Ketuk kategori untuk mengubah nama, ikon, warna, atau menghapus.</p>${d.kat.map((k,i)=>`<button class="row rb" data-a="kBuka" data-v="${i}"><div class="tx-left"><span class="tx-ic" style="background:${k.c}2e;color:${k.c}">${esc(k.i||"•")}</span><b>${esc(k.n)}</b></div><span class="m">${d.ang[k.n]?"Batas "+rp(d.ang[k.n]):"Atur ›"}</span></button>`).join("")}</div>
   </div><div>${vAkun()}</div></div>`}
-const SBI=[["home","Beranda","tagihan"],["trx","Transaksi","kas"],["ang","Anggaran","dana"],["lap","Laporan","status"],["atur","Atur","atur"]];
+const SBI=[["home","Beranda","tagihan"],["trx","Transaksi","kas"],["ang","Anggaran","dana"],["tg","Tabungan","tabungan"],["lap","Laporan","status"],["atur","Atur","atur"]];
 const sidebar=()=>`<aside class="sb"><div class="sbm"><span class="brand-logo">${PROFIL.logo?`<img src="${esc(PROFIL.logo)}" alt="">`:esc(PROFIL.singkat)}</span><div><b>Keuangan Santri UNU</b><small>Mode Pribadi</small></div></div><button class="sbc" data-a="pform" data-v="keluar">+ Catat transaksi</button><div class="sbn">${SBI.map(([k,l,i])=>`<button data-a="ptab" data-v="${k}" class="${S.pt===k?"on":""}">${NAV_ICONS[i]}<span>${l}</span></button>`).join("")}</div><button class="sbg" data-a="bukaMode">⇄ Ganti mode</button></aside>`;
-function renderP(a,n){const P=[["home","Beranda","tagihan"],["trx","Transaksi","kas"],["ang","Anggaran","dana"],["+"],["lap","Laporan","status"],["atur","Atur","atur"]];
+function renderP(a,n){const P=[["home","Beranda","tagihan"],["trx","Transaksi","kas"],["ang","Anggaran","dana"],["+"],["tg","Tabungan","tabungan"],["lap","Laporan","status"],["atur","Atur","atur"]];
   a.className="pw";document.body.classList.add("pwide");n.hidden=false;n.classList.add("p7");
   n.innerHTML=P.map(([k,l,i])=>k==="+"?`<button class="mid" data-a="pform" data-v="keluar" aria-label="Catat transaksi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg><span>Catat</span></button>`:`<button data-a="ptab" data-v="${k}" class="${S.pt===k?"on":""}">${NAV_ICONS[i]}<span>${l}</span></button>`).join("");
   a.innerHTML=sidebar()+`<div class="pc">${({home:vPB,trx:vPT,ang:vPA,tg:vPG,lap:vPL,form:vPF,atur:vPX})[S.pt]()}</div>`}
@@ -1287,7 +1286,7 @@ const shH=t=>`<div class="shh"><b>${t}</b><button class="aix" data-a="sheetTutup
 Object.assign(A,{
  sheetTutup(){sheetTutup()},
  tema(){const l=document.documentElement.getAttribute("data-theme")==="light";try{localStorage.setItem("kas_tema",l?"gelap":"terang")}catch(e){}aplTema()},
- ptx(el){S.ptx=el.dataset.v;render()},
+ ptx(el){if(el.dataset.v==="tg"){S.ptx=undefined;S.pt="tg"}else S.ptx=el.dataset.v;render();scrollTo(0,0)},
  fotoMenu(){const f=PD().pf.foto;sheetBuka(shH("Foto profil")+`<div class="fo"><label class="fot"><input id="pfotoC" type="file" accept="image/*" capture="user" hidden><span class="foi">📷</span>Kamera</label><label class="fot"><input id="pfoto" type="file" accept="image/*" hidden><span class="foi">🖼️</span>Galeri</label>${f?`<button class="fot" data-a="pfotoH"><span class="foi">🗑️</span>Hapus</button>`:""}</div>`)},
  wBuka(el){const d=PD(),v=el.dataset.v,w=v==="baru"?null:d.dp[+v],pakai=w&&d.tx.some(x=>x.d===w.n||x.ke===w.n);
   sheetBuka(shH(w?"Atur dompet":"Dompet baru")+`<label>Nama dompet<input id="sw-n" value="${esc(w?w.n:"")}" placeholder="Contoh: GoPay"></label><label>Saldo awal (Rp)<input id="sw-s" type="number" inputmode="numeric" value="${w?w.aw||0:0}"></label>${w?`<p class="m" style="margin-top:8px">Saldo kini ${rp(saldoD(d,w))} (saldo awal + transaksi).</p>`:""}<button class="b" data-a="wSimpan" data-v="${v}">${w?"Simpan":"Tambah dompet"}</button>${w?(d.dp.length<2?`<p class="m" style="margin-top:10px">Minimal harus ada satu dompet.</p>`:pakai?`<p class="m" style="margin-top:10px">Dompet sudah dipakai transaksi, jadi tidak bisa dihapus.</p>`:`<button class="b g" data-a="wHapus" data-v="${v}">Hapus dompet</button>`):""}`)},
@@ -1304,11 +1303,53 @@ Object.assign(A,{
   PS(d);sheetTutup();info("Kategori tersimpan.");render()},
  kHapus(el){const d=PD(),k=d.kat[+el.dataset.v];if(!k)return;d.kat.splice(+el.dataset.v,1);delete d.ang[k.n];PS(d);sheetTutup();info("Kategori dihapus.");render()}
 });
+/*TABUNGAN-START*/
+const IKT=["🐖","💻","📱","🏍️","🕋","🎓","🏠","🎁","✈️","💍"];
+function vPG(){const d=PD(),m=bln0(),tm=tM(d,m),inc=tm.filter(x=>x.j==="masuk"&&x.k!=="Tabungan").reduce((s,x)=>s+x.n,0);
+  const tot=d.tg.reduce((s,g)=>s+g.s,0),tgt=d.tg.reduce((s,g)=>s+g.t,0),pcT=tgt?Math.min(100,tot/tgt*100):0;
+  const sb=d.tg.reduce((s,g)=>s+g.h.filter(x=>x.j==="setor"&&x.t.slice(0,7)===m).reduce((a,x)=>a+x.n,0),0);
+  const kartu=g=>{const pc=g.t?Math.min(100,g.s/g.t*100):0,sisa=Math.max(0,g.t-g.s),ok=g.s>=g.t;let sr="";
+    if(!ok&&g.tt){const hr=Math.round((new Date(g.tt+"T00:00:00")-new Date(hari()+"T00:00:00"))/864e5);
+      sr=hr<0?"Tenggat lewat "+(-hr)+" hari":tglF(g.tt)+" · "+hr+" hari lagi · sisihkan ±"+rp(Math.ceil(sisa/Math.max(1,Math.ceil(hr/30))))+"/bulan"}
+    const nm={setor:"Setor",tarik:"Tarik",awal:"Saldo awal"};
+    const riw=g.h.slice().reverse().slice(0,8).map(x=>`<div class="row"><span>${esc(x.c||nm[x.j]||"")}<br><span class="m">${tgl(x.t)}${x.d?" · "+esc(x.d):""}</span></span><b>${x.j==="tarik"?"−":"+"}${rp(x.n)}</b></div>`).join("")||`<p class="m">Belum ada riwayat.</p>`;
+    return `<div class="k"><div class="row" style="border:0;padding:0"><b>${esc(g.i||"🐖")} ${esc(g.n)}</b>${pill2(ok?["ok","Tercapai"]:["w",Math.round(pc)+"%"])}</div><div class="bar"><i style="width:${pc}%"></i></div><span class="m">${rp(g.s)} dari ${rp(g.t)}${ok?"":" · kurang "+rp(sisa)}</span>${sr?`<span class="m" style="display:block;margin-top:4px">${sr}</span>`:""}
+    <div style="margin-top:8px"><button class="b s" data-a="tbSetor" data-v="${g.id}">Setor</button><button class="b s g" data-a="tbTarik" data-v="${g.id}">Tarik</button><button class="b s g" data-a="tbEdit" data-v="${g.id}">Ubah</button></div>
+    <details class="man"><summary>Riwayat (${g.h.length})</summary>${riw}</details></div>`};
+  return `<div class="hd"><div><span class="m">Menabung untuk tujuanmu</span><h1>Tabungan</h1></div><button class="b s" data-a="tbEdit" data-v="baru">+ Target baru</button></div>
+  <div class="k hl"><span class="m">Total tabungan</span><div style="font-size:28px;font-weight:800;margin:2px 0">${rp(tot)}</div><div class="bar"><i style="width:${pcT}%"></i></div><span class="m">${d.tg.length?"dari target "+rp(tgt)+" · "+d.tg.length+" target":"Belum ada target"}</span><div class="row" style="margin-top:8px"><span>Setor bulan ini</span><b>${rp(sb)}${inc?" · "+Math.round(sb/inc*100)+"% pemasukan":""}</b></div></div>
+  <div class="g3">${d.tg.map(kartu).join("")||`<div class="k"><p class="m">Belum ada target tabungan. Ketuk "+ Target baru" untuk mulai, misalnya laptop, haji, atau dana darurat.</p></div>`}</div>`}
+function tbForm(id,j){const d=PD(),g=d.tg.find(x=>x.id==id);if(!g)return;
+  sheetBuka(shH((j==="setor"?"Setor ke ":"Tarik dari ")+esc(g.n))+`<label>Jumlah (Rp)<input id="tb-n" type="number" inputmode="numeric" min="1" ${j==="tarik"?`max="${g.s}"`:""}></label><label>${j==="setor"?"Diambil dari dompet":"Masuk ke dompet"}<select id="tb-w">${d.dp.map(w=>`<option>${esc(w.n)}</option>`).join("")}</select></label><label>Tanggal<input id="tb-d" type="date" value="${hari()}"></label><label>Catatan (opsional)<input id="tb-c" maxlength="60"></label><button class="b" data-a="tbSimpan" data-v="${j}:${g.id}">Simpan</button>`)}
+Object.assign(A,{
+ tbEdit(el){const d=PD(),v=el.dataset.v,g=v==="baru"?null:d.tg.find(x=>x.id==v);
+  sheetBuka(shH(g?"Ubah target":"Target baru")+`<label>Nama target<input id="tb-n" value="${esc(g?g.n:"")}" placeholder="Contoh: Laptop"></label><label>Nominal target (Rp)<input id="tb-t" type="number" inputmode="numeric" min="1" value="${g?g.t:""}"></label><label>Tenggat (opsional)<input id="tb-d" type="date" value="${g&&g.tt?g.tt:""}"></label><label>Ikon<select id="tb-i">${IKT.map(i=>`<option${(g?g.i:"🐖")===i?" selected":""}>${i}</option>`).join("")}</select></label>${g?"":`<label>Uang yang sudah terkumpul (opsional)<input id="tb-a" type="number" inputmode="numeric" min="0" placeholder="0"></label><p class="m">Isi bila sudah ada uang yang disisihkan sebelumnya. Tidak memotong saldo dompet.</p>`}<button class="b" data-a="tbSimpanT" data-v="${v}">${g?"Simpan":"Tambah target"}</button>${g?`<button class="b g" data-a="tbHapus" data-v="${g.id}">Hapus target</button>`:""}`)},
+ tbSimpanT(el){const d=PD(),v=el.dataset.v,n=$("#tb-n").value.trim(),t=+$("#tb-t").value,tt=$("#tb-d").value,i=$("#tb-i").value;
+  if(!n||!(t>0))return info("Isi nama dan nominal target.");
+  if(v==="baru"){const a=+($("#tb-a")&&$("#tb-a").value)||0,g={id:Date.now(),n,t,s:a,i,tt,h:[]};if(a>0)g.h.push({id:Date.now()+1,j:"awal",t:hari(),n:a,c:"Saldo awal tabungan"});d.tg.push(g)}
+  else{const g=d.tg.find(x=>x.id==v);if(!g)return;g.n=n;g.t=t;g.tt=tt;g.i=i}
+  PS(d);sheetTutup();info("Target tersimpan.");render()},
+ tbSetor(el){tbForm(el.dataset.v,"setor")},
+ tbTarik(el){tbForm(el.dataset.v,"tarik")},
+ tbSimpan(el){const[j,id]=el.dataset.v.split(":"),d=PD(),g=d.tg.find(x=>x.id==id);if(!g)return;
+  const n=+$("#tb-n").value,dn=$("#tb-w").value,t=$("#tb-d").value||hari(),c=$("#tb-c").value.trim();
+  if(!(n>0))return info("Isi jumlah.");
+  if(j==="setor"){const w=d.dp.find(x=>x.n===dn);if(w&&saldoD(d,w)<n)return info("Saldo dompet "+dn+" tidak cukup.");
+    g.s+=n;d.tx.unshift({id:Date.now(),j:"keluar",n,k:"Tabungan",d:dn,t,c:"Setor: "+g.n+(c?" · "+c:""),tg:g.id})}
+  else{if(n>g.s)return info("Saldo target hanya "+rp(g.s)+".");
+    g.s-=n;d.tx.unshift({id:Date.now(),j:"masuk",n,k:"Tabungan",d:dn,t,c:"Tarik: "+g.n+(c?" · "+c:""),tg:g.id})}
+  g.h.push({id:Date.now()+2,j,t,n,d:dn,c});
+  PS(d);sheetTutup();info(j==="setor"?"Setoran tersimpan.":"Penarikan tersimpan.");render()},
+ tbHapus(el){const d=PD(),g=d.tg.find(x=>x.id==el.dataset.v);if(!g)return;
+  if(!confirm('Hapus target "'+g.n+'"?'+(g.s>0?" Saldo "+rp(g.s)+" tidak otomatis kembali ke dompet; tarik dulu jika perlu.":"")))return;
+  d.tg=d.tg.filter(x=>x.id!=g.id);PS(d);sheetTutup();info("Target dihapus.");render()}
+});
+/*TABUNGAN-END*/
 document.addEventListener("keydown",e=>{if(e.key==="Escape")sheetTutup()});
 const unduh=(isi,nama,tipe)=>{const u=URL.createObjectURL(new Blob([isi],{type:tipe})),l=document.createElement("a");l.href=u;l.download=nama;l.click()};
 Object.assign(A,{
  sec(el){S.sec=el.dataset.v;S.gantiMode=false;S.kwt=null;localStorage.setItem("kas_sec",S.sec);render();scrollTo(0,0);muatP().then(()=>{if(!sibuk())render()})},
- ptab(el){let v=el.dataset.v;if(v==="tg"){v="trx";S.ptx="tg"}S.pt=v;render();scrollTo(0,0)},pform(el){if(el.dataset.v)S.pj=el.dataset.v;S.pt="form";render();scrollTo(0,0)},pjenis(el){S.pj=el.dataset.v;render()},
+ ptab(el){let v=el.dataset.v;if(S.ptx==="tg")S.ptx=undefined;S.pt=v;render();scrollTo(0,0)},pform(el){if(el.dataset.v)S.pj=el.dataset.v;S.pt="form";render();scrollTo(0,0)},pjenis(el){S.pj=el.dataset.v;render()},
  pbl(el){const m=geserB(S.pb,+el.dataset.v);if(m>bln0())return;S.pb=m;render()},pfl(el){S.pf=el.dataset.v;render()},
  psimpan(){const n=+$("#pn").value;if(!(n>0))return info("Isi jumlah.");const d=PD(),o={id:Date.now(),j:S.pj,n,d:$("#pd").value,t:$("#pt").value||hari()};
   if(S.pj==="pindah"){o.ke=$("#pke").value;if(o.ke===o.d)return info("Dompet asal dan tujuan harus berbeda.");o.k="Pindah saldo";o.c=""}else{o.k=$("#pk").value;o.c=$("#pc").value.trim()}
