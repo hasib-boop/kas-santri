@@ -1,13 +1,23 @@
 /* Service worker Keuangan Santri UNU.
    Hanya menyimpan "kerangka" aplikasi (HTML, ikon, pustaka) agar cepat dibuka.
    Data (Supabase) TIDAK pernah disimpan di sini, selalu langsung dari server. */
-const VERSI = "kas-v7";
+const VERSI = "kas-v8";
 const LIB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js";
-const KERANGKA = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/supabase.min.js", LIB];
+const LOKAL = "/supabase.min.js?v=2.58.0"; // harus sama persis dengan alamat yang diminta index.html
+const KERANGKA = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", LOKAL, LIB];
+
+// Berkas .js hanya disimpan kalau isinya benar-benar JavaScript. Mencegah halaman HTML
+// (mis. jawaban 200 untuk berkas yang tidak ada) tersimpan sebagai pustaka dan merusak aplikasi.
+const adalahJs = (u) => /\.js(\?|$)/.test(u);
+const sah = (u, r) => !!r && r.ok && (!adalahJs(u) || /javascript|ecmascript/i.test(r.headers.get("content-type") || ""));
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
-    caches.open(VERSI).then((c) => Promise.all(KERANGKA.map((u) => c.add(u).catch(() => {})))).then(() => self.skipWaiting())
+    caches.open(VERSI)
+      .then((c) => Promise.all(KERANGKA.map((u) =>
+        fetch(u, { cache: "reload" }).then((r) => { if (sah(u, r)) return c.put(u, r.clone()); }).catch(() => {})
+      )))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -25,8 +35,8 @@ self.addEventListener("fetch", (e) => {
   // Data & login: selalu langsung ke server, jangan disimpan.
   if (u.hostname.endsWith("supabase.co") || u.hostname.endsWith("supabase.in")) return;
 
-  // Halaman utama: buka cepat. Ambil versi terbaru kalau server menjawab dalam 2,5 detik,
-  // kalau lambat atau offline pakai simpanan lalu perbarui di belakang layar.
+  // Halaman utama: pakai versi terbaru kalau server menjawab dalam 2,5 detik dan hasilnya normal.
+  // Kalau lambat, offline, atau server mengembalikan error, pakai simpanan lalu perbarui di belakang layar.
   if (req.mode === "navigate") {
     e.respondWith((async () => {
       const c = await caches.open(VERSI);
@@ -34,7 +44,8 @@ self.addEventListener("fetch", (e) => {
       const net = fetch(req).then((r) => { if (r && r.ok) c.put("/", r.clone()); return r; });
       if (!ada) return net.catch(() => new Response("Tidak ada koneksi internet.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } }));
       e.waitUntil(net.catch(() => {}));
-      return Promise.race([net, new Promise((_, no) => setTimeout(no, 2500))]).catch(() => ada);
+      const normal = net.then((r) => { if (!r.ok) throw new Error("respons tidak normal"); return r; });
+      return Promise.race([normal, new Promise((_, no) => setTimeout(no, 2500))]).catch(() => ada);
     })());
     return;
   }
@@ -45,8 +56,7 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(
     caches.open(VERSI).then((c) =>
       c.match(req).then((ada) => {
-        if (!ada && req.url === LIB) c.add(LIB).catch(() => {});
-        const ambil = fetch(req).then((r) => { if (r && r.ok) c.put(req, r.clone()); return r; }).catch(() => ada || Response.error());
+        const ambil = fetch(req).then((r) => { if (sah(req.url, r)) c.put(req, r.clone()); return r; }).catch(() => ada || Response.error());
         return ada || ambil;
       })
     )
