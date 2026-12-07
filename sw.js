@@ -1,8 +1,9 @@
 /* Service worker Keuangan Santri UNU.
    Hanya menyimpan "kerangka" aplikasi (HTML, ikon, pustaka) agar cepat dibuka.
    Data (Supabase) TIDAK pernah disimpan di sini, selalu langsung dari server. */
-const VERSI = "kas-v3";
-const KERANGKA = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
+const VERSI = "kas-v5";
+const LIB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js";
+const KERANGKA = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", LIB];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
@@ -24,27 +25,27 @@ self.addEventListener("fetch", (e) => {
   // Data & login: selalu langsung ke server, jangan disimpan.
   if (u.hostname.endsWith("supabase.co") || u.hostname.endsWith("supabase.in")) return;
 
-  // Halaman utama: ambil versi terbaru dulu, kalau offline pakai simpanan.
+  // Halaman utama: buka cepat. Ambil versi terbaru kalau server menjawab dalam 2,5 detik,
+  // kalau lambat atau offline pakai simpanan lalu perbarui di belakang layar.
   if (req.mode === "navigate") {
-    e.respondWith(
-      fetch(req)
-        .then((r) => {
-          const salin = r.clone();
-          caches.open(VERSI).then((c) => c.put("/", salin));
-          return r;
-        })
-        .catch(() => caches.match("/").then((r) => r || new Response("Tidak ada koneksi internet.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } })))
-    );
+    e.respondWith((async () => {
+      const c = await caches.open(VERSI);
+      const ada = await c.match("/");
+      const net = fetch(req).then((r) => { if (r && r.ok) c.put("/", r.clone()); return r; });
+      if (!ada) return net.catch(() => new Response("Tidak ada koneksi internet.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } }));
+      e.waitUntil(net.catch(() => {}));
+      return Promise.race([net, new Promise((_, no) => setTimeout(no, 2500))]).catch(() => ada);
+    })());
     return;
   }
 
   // Ikon, manifest, dan pustaka supabase-js: pakai simpanan, perbarui di belakang layar.
-  const bolehSimpan = u.origin === location.origin || u.hostname === "cdn.jsdelivr.net";
+  const bolehSimpan = u.origin === location.origin || u.hostname === "cdn.jsdelivr.net" || u.hostname === "unpkg.com";
   if (!bolehSimpan) return;
   e.respondWith(
     caches.open(VERSI).then((c) =>
       c.match(req).then((ada) => {
-        const ambil = fetch(req).then((r) => { if (r && r.ok) c.put(req, r.clone()); return r; }).catch(() => ada);
+        const ambil = fetch(req).then((r) => { if (r && r.ok) c.put(req, r.clone()); return r; }).catch(() => ada || Response.error());
         return ada || ambil;
       })
     )

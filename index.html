@@ -3,6 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>(function(){var E=[];window.__errs=E;
+addEventListener("error",function(e){E.push((e.message||"error")+(e.filename?" ("+String(e.filename).split("/").pop()+":"+e.lineno+")":""))},true);
+addEventListener("unhandledrejection",function(e){E.push("promise: "+((e.reason&&e.reason.message)||e.reason))});
+window.__gagalMulai=function(){if(window.__mulai)return;var a=document.getElementById("app");if(!a)return;
+var why=!window.supabase?"Pustaka Supabase tidak termuat (internet lambat atau diblokir).":(E[0]||"Penyebab tidak diketahui.");
+a.innerHTML='<div style="margin:14vh auto 0;max-width:380px;padding:22px;border-radius:24px;background:#102303;color:#f4f9e8;font:15px/1.5 system-ui,sans-serif;text-align:center"><h2 style="margin:0 0 8px;font-size:19px">Aplikasi belum bisa dimulai</h2><p style="margin:0 0 6px;opacity:.85">Periksa koneksi internet, lalu coba lagi.</p><p style="margin:0 0 16px;font-size:12px;opacity:.6;word-break:break-word">Detail: '+String(why).replace(/[<>&]/g," ")+'</p><button id="gm1" style="width:100%;padding:14px;border:0;border-radius:14px;background:#cdee45;color:#0b1700;font:700 15px system-ui;margin-bottom:10px">Muat ulang</button><button id="gm2" style="width:100%;padding:12px;border:0;border-radius:14px;background:transparent;color:#cdee45;font:600 13px system-ui">Segarkan aplikasi (data tidak dihapus)</button></div>';
+document.getElementById("gm1").onclick=function(){location.reload()};
+document.getElementById("gm2").onclick=function(){(async function(){try{var r=await navigator.serviceWorker.getRegistrations();for(var i=0;i<r.length;i++)await r[i].unregister()}catch(e){}try{var k=await caches.keys();for(var j=0;j<k.length;j++)await caches.delete(k[j])}catch(e){}location.reload()})()}};
+setTimeout(window.__gagalMulai,7000);setTimeout(window.__gagalMulai,20000)})()</script>
+<link rel="preconnect" href="https://iirssutilikqhpxchqmx.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -242,7 +253,7 @@ nav[hidden]{display:none!important}
 @keyframes spFb{to{visibility:hidden;pointer-events:none}}
 
 /* Splash */
-#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;color:#fff;padding:24px;background:radial-gradient(ellipse at 50% 35%,#0f7a3a 0%,#08481f 55%,#04260f 100%);transition:transform .85s cubic-bezier(.76,0,.24,1),border-radius .85s cubic-bezier(.76,0,.24,1);animation:spFb 0s 5s forwards}
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;color:#fff;padding:24px;background:radial-gradient(ellipse at 50% 35%,#0f7a3a 0%,#08481f 55%,#04260f 100%);transition:transform .55s cubic-bezier(.76,0,.24,1),border-radius .55s cubic-bezier(.76,0,.24,1);animation:spFb 0s 5s forwards}
 #splash.out{transform:translateY(-104%);border-radius:0 0 50% 50%/0 0 22vh 22vh}
 .sp-logo{position:relative;width:124px;height:124px;margin:0 auto 20px;display:grid;place-items:center}
 .sp-logo::before,.sp-logo::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(182,240,52,.55);animation:ringPulse 1.7s .5s ease-out infinite}
@@ -447,14 +458,22 @@ nav button{padding:4px 5px}
 :root:not([data-theme=light]) .b:not(.g){background:linear-gradient(165deg,#d4f650,#b3dc24);color:#0c1405;box-shadow:0 8px 18px rgba(180,230,40,.2)}
 :root:not([data-theme=light]) .b:not(.g):active{box-shadow:inset 0 3px 8px rgba(0,0,0,.25)}
 :root:not([data-theme=light]) :is(.tot,.top-lime,.rs) .b:not(.g){background:#0f1a08;color:#c4ee38;box-shadow:none}
+.spn{width:36px;height:36px;margin:0 auto 14px;border-radius:50%;border:3px solid var(--ln);border-top-color:var(--ac);animation:spin .8s linear infinite}
+.hd>.hdl{flex:1 1 0}.hdl+div{flex:none}
+#app>.tot{margin-bottom:14px}
 </style></head>
-<body><button id="tmb" class="tmb" data-a="tema" aria-label="Ganti mode terang atau gelap"><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span></button><main id="app"></main><footer class="ft">Dibuat oleh <b>Muh. Hasib</b></footer><nav id="nav" hidden></nav><div id="toast" role="status"></div>
+<body><button id="tmb" class="tmb" data-a="tema" aria-label="Ganti mode terang atau gelap"><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span></button><main id="app"><div class="k" style="margin-top:18vh;text-align:center"><div class="spn"></div><b>Memuat aplikasi...</b></div></main><footer class="ft">Dibuat oleh <b>Muh. Hasib</b></footer><nav id="nav" hidden></nav><div id="toast" role="status"></div>
 <button id="aifab" class="aifab" data-a="aiBuka" aria-label="Asisten suara" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></button><div id="asisten" role="dialog" aria-modal="true" aria-label="Asisten catat" style="display:none"></div>
 <div id="splash" aria-hidden="true" hidden><div><div class="sp-logo"><img alt=""></div><div class="sp-t">Keuangan Santri UNU</div><div class="sp-s">Pondok Pesantren Mahasiswa<br>Universitas Nahdlatul Ulama Yogyakarta</div><div class="sp-bar"><i></i></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
+<script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"><\/script>')</script>
 <script>
 const SB_URL="https://iirssutilikqhpxchqmx.supabase.co", SB_KEY="sb_publishable_WeIu3S-7KsTXabdw6DlnTw_45r1tm8a";
-const sb=supabase.createClient(SB_URL,SB_KEY);
+const NET_T={auth:10000,api:15000,up:60000};
+const sbFetch=(u,o)=>{o=o||{};const x=String(u),c=new AbortController(),ms=/\/auth\/v1\//.test(x)?NET_T.auth:/\/storage\/v1\//.test(x)?NET_T.up:NET_T.api,t=setTimeout(()=>c.abort(),ms);if(o.signal){if(o.signal.aborted)c.abort();else o.signal.addEventListener("abort",()=>c.abort())}return fetch(u,Object.assign({},o,{signal:c.signal})).finally(()=>clearTimeout(t))};
+const KONEKSI="Koneksi lambat atau terputus. Periksa internet lalu coba lagi.";
+const isNet=e=>!!e&&(e.status===0||e.name==="AuthRetryableFetchError"||/failed to fetch|abort|networkerror|load failed|timeout|timed out/i.test(String(e.message||"")));
+const sb=supabase.createClient(SB_URL,SB_KEY,{global:{fetch:sbFetch}});
 const PROFIL={nama:"Pondok Pesantren Mahasiswa UNU Yogyakarta",singkat:"UNU",logo:"data:image/png;base64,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"};
 const OTP_PANJANG=6;
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -491,25 +510,37 @@ function kompresFoto(file,maxW=1080,q=0.78){
 
 /* ---------- Data & realtime ---------- */
 async function load(){
-  const em=S.u.email.toLowerCase();
-  const [me,st,iu,bu,ke,da,ro]=await Promise.all([
-    sb.from("roster").select("*").eq("email",em).maybeSingle(),
-    sb.from("settings").select("*").eq("id",1).maybeSingle(),
-    sb.from("iuran").select("*"),
-    sb.from("bukti").select("*").order("dibuat_at",{ascending:false}),
-    sb.from("pengeluaran").select("*").order("tanggal",{ascending:false}).limit(60),
-    sb.from("dana_pondok").select("*").maybeSingle(),
-    sb.from("roster").select("*").order("nama")]);
-  if(me.error||ro.error){info("Gagal memuat data. Periksa koneksi internet.");if(!S.me)$("#app").innerHTML='<div class="k"><h2>Gagal memuat data</h2><p>Periksa koneksi internet, lalu coba lagi.</p><button class="b" data-a="muatUlang">Coba lagi</button><button class="b g" data-a="keluar">Keluar</button></div>';return}
-  Object.assign(S,{me:me.data,st:st.data||{},iuran:iu.data||[],bukti:bu.data||[],keluar:ke.data||[],dana:da.data,roster:ro.data||[]});
-  await muatP();paint();
+  const em=S.u.email.toLowerCase(),uid=S.u.id;
+  if(!S.dimuat){S.gagal=false;S.lama=false;clearTimeout(S.tLama);S.tLama=setTimeout(()=>{if(!S.dimuat&&!S.gagal){S.lama=true;render()}},12000)}
+  try{
+    const pm=muatP().catch(()=>{});
+    const [me,st,iu,bu,ke,da,ro]=await Promise.all([
+      sb.from("roster").select("*").eq("email",em).maybeSingle(),
+      sb.from("settings").select("*").eq("id",1).maybeSingle(),
+      sb.from("iuran").select("*"),
+      sb.from("bukti").select("*").order("dibuat_at",{ascending:false}),
+      sb.from("pengeluaran").select("*").order("tanggal",{ascending:false}).limit(60),
+      sb.from("dana_pondok").select("*").maybeSingle(),
+      sb.from("roster").select("*").order("nama")]);
+    if(!S.u||S.u.id!==uid)return;
+    if(me.error||ro.error){const e=me.error||ro.error;S.errTxt=isNet(e)?"Koneksi lambat atau terputus.":String(e.message||"")+(e.code?" ("+e.code+")":"");info("Gagal memuat data. "+(isNet(e)?"Periksa koneksi internet.":"Coba lagi."));if(!S.dimuat){S.gagal=true;render()}return}
+    Object.assign(S,{me:me.data,st:st.data||{},iuran:iu.data||[],bukti:bu.data||[],keluar:ke.data||[],dana:da.data,roster:ro.data||[]});
+    S.dimuat=true;S.gagal=false;S.lama=false;clearTimeout(S.tLama);
+    try{localStorage.setItem("kas_c_"+uid,JSON.stringify({me:S.me,st:S.st,iuran:S.iuran,bukti:S.bukti,keluar:S.keluar,dana:S.dana,roster:S.roster,_t:Date.now()}))}catch(e){}
+    await Promise.race([pm,new Promise(r=>setTimeout(r,3000))]);
+    paint();
+  }catch(e){if(!S.dimuat){S.errTxt=isNet(e)?"Koneksi lambat atau terputus.":String(e&&e.message||e);S.gagal=true;render()}}
 }
+/* Tampilan saat data dimuat + isi awal dari simpanan perangkat (buka langsung, perbarui di belakang layar) */
+const vMemuat=()=>`<div class="k" style="margin-top:18vh;text-align:center"><div class="spn"></div><b>Memuat data...</b><p class="m" style="margin-top:6px">${S.lama?"Koneksi terasa lambat. Masih mencoba...":"Mohon tunggu sebentar."}</p>${S.lama?'<button class="b" data-a="muatUlang">Coba lagi</button><button class="b g" data-a="keluar">Keluar</button>':""}</div>`;
+const vGagal=()=>`<div class="k" style="margin-top:12vh"><h2>Gagal memuat data</h2><p>Periksa koneksi internet, lalu coba lagi.</p>${S.errTxt?`<p class="m" style="margin-top:6px">Detail: ${esc(S.errTxt)}</p>`:""}<button class="b" data-a="muatUlang">Coba lagi</button><button class="b g" data-a="keluar">Keluar</button></div>`;
+function hidrasi(){if(!S.dimuat&&S.u){try{const c=JSON.parse(localStorage.getItem("kas_c_"+S.u.id)||"null");if(c&&c.me&&String(c.me.email||"").toLowerCase()===S.u.email.toLowerCase()){Object.assign(S,{me:c.me,st:c.st||{},iuran:c.iuran||[],bukti:c.bukti||[],keluar:c.keluar||[],dana:c.dana||null,roster:c.roster||[]});S.dimuat=true}}catch(e){}}render()}
 const draf=()=>[...document.querySelectorAll("#fl,#kfl,#kfc")].some(i=>i.files&&i.files.length)||!!($("#ct")&&$("#ct").value);
 function paint(){if(sibuk()||draf()||S.kam){S.tunda=1;return}render()}
 document.addEventListener("focusout",()=>{if(S.tunda){S.tunda=0;setTimeout(()=>sibuk()?S.tunda=1:render(),150)}});
 function langganan(){
   if(S.ch)return;let t;
-  const r=()=>{clearTimeout(t);t=setTimeout(load,350)};
+  const r=()=>{clearTimeout(t);t=setTimeout(()=>{if(document.hidden)S.stale=1;else load()},600)};
   S.ch=sb.channel("kas");
   ["roster","settings","bukti","iuran","pengeluaran"].forEach(tb=>S.ch.on("postgres_changes",{event:"*",schema:"public",table:tb},r));
   S.ch.subscribe();
@@ -520,28 +551,10 @@ const avatarIsi=()=>{const d=S.pd||lokal();return d.pf.foto?`<img src="${esc(d.p
 const modePondok=()=>S.me?.role==="bendahara"?"Bendahara":"Santri";
 const modeTujuan=()=>S.sec==="pribadi"?modePondok():"Pribadi";
 function topHeader(title,amount,masukTxt,keluarTxt){
-  const logo=avatarIsi();
-  const uname=S.me?.nama||PROFIL.nama;
-  const subUser=S.me?.nim?"NIM "+S.me.nim:PROFIL.singkat+" Yogyakarta";
-  return `<div class="top-lime">
-    <div class="topbar">
-      <div class="user-chip">
-        <button class="avatar" data-a="fotoMenu" aria-label="Ubah foto profil" style="border:0;padding:0;cursor:pointer">${logo}</button>
-        <div class="user-meta"><b>${esc(uname)}</b><span>${esc(subUser)}</span><span><em class="mtag">Mode ${S.me?.role==="bendahara"?"Bendahara":"Santri"}</em></span></div>
-      </div>
-      <div class="top-icons">
-        <button class="mode-pill" data-a="bukaMode" title="Pindah ke mode ${modeTujuan()}">⇄ ${modeTujuan()}</button>
-      </div>
-    </div>
-    <div class="bal-card">
-      <div class="bal-head"><span>${title}</span><span>${BLNF[new Date().getMonth()]} ${new Date().getFullYear()}</span></div>
-      <div class="bal-amt">${amount}</div>
-      <div class="bal-flow">
-        <span><span class="up">▲</span> Masuk ${masukTxt}</span>
-        <span><span class="dn-arr">▼</span> Keluar ${keluarTxt}</span>
-      </div>
-    </div>
-  </div>`;
+  const av=avatarIsi(),uname=S.me?.nama||PROFIL.nama,nick=String((S.pd||lokal()).pf.nama||"").trim();
+  const tag="Mode "+(S.me?.role==="bendahara"?"Bendahara":"Santri"),nim=S.me?.nim?'<span class="m">NIM '+esc(S.me.nim)+'</span>':"";
+  return `<div class="hd"><div class="hdl"><button class="hav" data-a="fotoMenu" aria-label="Ubah foto profil">${av}</button><div style="min-width:0"><span class="m">${tglF(hari())}</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="mtag2">${tag}</span>${nim}</div><h1>${gr()}, ${esc(nick||uname)}</h1></div></div><div style="display:flex;gap:8px;align-items:center"><button class="pill-link" data-a="bukaMode" title="Pindah ke mode ${modeTujuan()}">⇄ ${modeTujuan()}</button></div></div>
+  <div class="tot"><div class="tot-h"><span>${title}</span><span class="bd-m">${BLNF[new Date().getMonth()]} ${new Date().getFullYear()}</span></div><div class="tot-a">${amount}</div><div class="tot-b"><div><small>↗ Masuk</small><b>${masukTxt}</b></div><div><small>↙ Keluar</small><b>${keluarTxt}</b></div></div></div>`;
 }
 
 /* ---------- Banner Jadwal Otomatis Tanggal 20 untuk Bendahara ---------- */
@@ -903,6 +916,7 @@ function render(){
   const a=$("#app"),n=$("#nav");a.className="";document.body.classList.remove("pwide");
   if(S.tahan){n.hidden=true;if(!S.tahanTampil){a.innerHTML=vSukses();S.tahanTampil=true}return}
   if(!S.u||S.reset){n.hidden=true;a.innerHTML=vAuth();if(mode==="kode"||mode==="kodeR")setTimeout(()=>{const k=$("#kd");if(k){k.focus();otpGambar()}tickHitung()},60);return}
+  if(S.u&&!S.dimuat){n.hidden=true;a.innerHTML=S.gagal?vGagal():vMemuat();return}
   if(!S.me||!S.me.aktif){n.hidden=true;const t=!S.me?["Akun belum terdaftar","Email ini belum ada di daftar santri. Hubungi Bendahara."]:S.me.menunggu?["Menunggu persetujuan","Pendaftaranmu sudah diterima. Bendahara akan memeriksa dan mengaktifkan akunmu. Halaman ini berubah sendiri setelah disetujui."]:["Akun dinonaktifkan","Hubungi Bendahara untuk mengaktifkan kembali."];a.innerHTML=`<div class="k"><h2>${t[0]}</h2><p>${t[1]}</p><button class="b g" data-a="keluar">Keluar</button></div>`;return}
   if(S.kwt){n.hidden=true;const x=S.bukti.find(b=>b.id==S.kwt);a.innerHTML=x?vKuitansiModal(x):`<div class="k"><p>Kuitansi tidak ditemukan.</p><button class="b g" data-a="tutupKwt">Kembali</button></div>`;return}
   if(S.gantiMode){n.hidden=true;a.innerHTML=vPilihMode();return}
@@ -951,7 +965,7 @@ const A={
   mode(el){if(S.rv){S.rv=false;S.reset=false;sb.auth.signOut()}mode=el.dataset.v;render()},
   bukaMode(){const ke=S.sec==="pribadi"?"pondok":"pribadi";S.sec=ke;S.gantiMode=false;S.kwt=null;try{localStorage.setItem("kas_sec",ke)}catch(e){}render();scrollTo(0,0);info("Mode "+(ke==="pribadi"?"Pribadi":modePondok())+" aktif");if(ke==="pribadi")muatP().then(()=>{if(!sibuk())render()})},
   tutupMode(){S.gantiMode=false;render()},
-  muatUlang(){load()},
+  muatUlang(){S.gagal=false;S.lama=false;render();load()},
   kameraK(){bukaKamera()},galeriK(){$("#kfl").click()},
   bukaKwt(el){S.kwt=el.dataset.v;render();scrollTo(0,0)},
   tutupKwt(){S.kwt=null;render()},
@@ -985,9 +999,9 @@ const A={
   async masuk(){
     const id=$("#id").value.trim().toLowerCase(),pw=$("#pw").value;let email=id;
     if(!id||!pw)return pesan("Isi NIM/email dan sandi.");
-    if(!id.includes("@")){const{data}=await sb.rpc("email_dari_nim",{p_nim:id});if(!data)return pesan("NIM tidak ditemukan.");email=data}
+    if(!id.includes("@")){const{data,error:e1}=await sb.rpc("email_dari_nim",{p_nim:id});if(e1)return pesan(isNet(e1)?KONEKSI:"Pencarian NIM gagal"+(e1.code?" ("+e1.code+")":"")+". Coba masuk dengan email atau hubungi bendahara.");if(!data)return pesan("NIM tidak ditemukan.");email=data}
     const{error}=await sb.auth.signInWithPassword({email,password:pw});
-    if(error){if(/confirm/i.test(error.message)){S.verif=email;mode="kode";render();mulaiHitung();sb.auth.resend({type:"signup",email});info("Email belum diverifikasi. Kode baru dikirim.")}else pesan("NIM/email atau sandi salah.")}else mulaiSplash()
+    if(error){if(/confirm/i.test(error.message)){S.verif=email;mode="kode";render();mulaiHitung();sb.auth.resend({type:"signup",email});info("Email belum diverifikasi. Kode baru dikirim.")}else pesan(isNet(error)?KONEKSI:"NIM/email atau sandi salah.")}else mulaiSplash()
   },
   async daftar(){
     const email=$("#id").value.trim().toLowerCase(),pw=$("#pw").value,nama=$("#nm").value.trim(),nim=$("#ni").value.trim(),waRaw=$("#wa").value.trim();
@@ -1017,7 +1031,7 @@ const A={
   async lupa(){
     const id=$("#lid").value.trim().toLowerCase();let email=id;
     if(!id)return pesan("Isi NIM atau email kampus.");
-    if(!id.includes("@")){const{data}=await sb.rpc("email_dari_nim",{p_nim:id});if(!data)return pesan("NIM tidak ditemukan.");email=data}
+    if(!id.includes("@")){const{data,error:e1}=await sb.rpc("email_dari_nim",{p_nim:id});if(e1)return pesan(isNet(e1)?KONEKSI:"Pencarian NIM gagal"+(e1.code?" ("+e1.code+")":"")+". Coba masuk dengan email atau hubungi bendahara.");if(!data)return pesan("NIM tidak ditemukan.");email=data}
     const{error}=await sb.auth.resetPasswordForEmail(email);
     if(error)return pesan(/rate|limit|seconds/i.test(error.message)?"Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.":"Kode belum bisa dikirim: "+error.message);
     S.verif=email;mode="kodeR";render();mulaiHitung();info("Jika email terdaftar, kode dikirim ke "+email+".")
@@ -1044,7 +1058,7 @@ const A={
   async kirimUlang(){const{error}=await sb.auth.resend({type:"signup",email:S.verif});if(error)return info("Gagal kirim ulang: "+error.message);mulaiHitung();info("Kode baru dikirim.")},
   async setujui(el){const{error}=await sb.from("roster").update({aktif:true,menunggu:false}).eq("email",el.dataset.v);info(error?error.message:"Santri disetujui.");load()},
   async abaikan(el){const{error}=await sb.from("roster").update({menunggu:false}).eq("email",el.dataset.v);info(error?error.message:"Pendaftar diabaikan.");load()},
-  async keluar(){S.me=null;S.pd=null;S.gantiMode=false;S.kwt=null;await sb.auth.signOut()},
+  async keluar(){S.me=null;S.dimuat=false;S.gagal=false;S.pd=null;S.gantiMode=false;S.kwt=null;const r=await sb.auth.signOut();if(r&&r.error)await sb.auth.signOut({scope:"local"})},
   pilih(el){const b=el.dataset.v,f=$("#fl")?.files?.[0],mt=$("#mt")?.value,ct=$("#ct")?.value;S.pilih.has(b)?S.pilih.delete(b):S.pilih.add(b);render();
     try{if(mt)$("#mt").value=mt;if(ct)$("#ct").value=ct;if(f){const dt=new DataTransfer();dt.items.add(f);$("#fl").files=dt.files}}catch(e){}},
   async kirim(){
@@ -1397,8 +1411,8 @@ document.addEventListener("change",e=>{const t=e.target,f=t.files&&t.files[0];
   else if((t.id==="pfoto"||t.id==="pfotoC")&&f){const nm=$("#pnm"),ketik=nm?nm.value:null,u=URL.createObjectURL(f),im=new Image();
     im.onload=()=>{URL.revokeObjectURL(u);const m=Math.min(im.naturalWidth,im.naturalHeight),z=Math.min(320,m),c=document.createElement("canvas");c.width=c.height=z;c.getContext("2d").drawImage(im,(im.naturalWidth-m)/2,(im.naturalHeight-m)/2,m,m,0,0,z,z);const d=PD();d.pf.foto=c.toDataURL("image/jpeg",.8);d.pf._t=Date.now();if(ketik!==null)d.pf.nama=ketik.trim();PS(d);render();info("Foto profil diperbarui.")};
     im.onerror=()=>{URL.revokeObjectURL(u);info("Foto tidak bisa dibaca. Pakai format JPG atau PNG.")};im.src=u;t.value="";sheetTutup()}});
-addEventListener("online",()=>{if(S.u&&S.me&&!S.belum)muatP()});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.u&&S.me&&!S.belum)muatP().then(()=>{if(!sibuk())render()})});
+addEventListener("online",()=>{if(S.u&&(S.gagal||!S.dimuat)){S.gagal=false;render();load()}else if(S.u&&S.me&&!S.belum)muatP()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden||!S.u||!S.me)return;if(S.stale){S.stale=0;load()}else if(!S.belum)muatP().then(()=>{if(!sibuk())render()})});
 document.addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(el&&A[el.dataset.a])A[el.dataset.a](el)});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pw"){const b=document.querySelector('[data-a="masuk"],[data-a="daftar"]');if(b)b.click()}});
 
@@ -1414,8 +1428,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pw"){
 })();
 
 /* ---------- Mulai ---------- */
-sb.auth.onAuthStateChange((_e,session)=>{S.u=session?.user||null;if(!S.u){S.pd=null;S.rantai=null}setTimeout(()=>{if(S.reset)return;if(S.u){mode="masuk";langganan();load()}else{if(S.ch){sb.removeChannel(S.ch);S.ch=null}render()}},0)});
-render();
+sb.auth.onAuthStateChange((_e,session)=>{const prev=S.u;S.u=session?.user||null;if(!S.u){S.pd=null;S.rantai=null;S.dimuat=false;S.gagal=false;S.lama=false;S.me=null;try{Object.keys(localStorage).filter(k=>k.indexOf("kas_c_")===0).forEach(k=>localStorage.removeItem(k))}catch(e){}}setTimeout(()=>{if(S.reset)return;if(S.u){if(S.dimuat&&prev&&prev.id===S.u.id&&_e!=="INITIAL_SESSION")return;mode="masuk";hidrasi();langganan();load()}else{if(S.ch){sb.removeChannel(S.ch);S.ch=null}render()}},0)});
+render();window.__mulai=1;
 
 
 /* ====== ASISTEN SUARA (Tahap 1: aturan di perangkat, tanpa server) ====== */
@@ -1563,22 +1577,22 @@ document.addEventListener("keydown",e=>{if(!AI.buka)return;if(e.key==="Escape")A
 
 /* ---------- Animasi masuk ---------- */
 (()=>{const vk=()=>!S.u||S.reset?"auth":S.tahan?"suk":(!S.me||!S.me.aktif)?"gate":S.kwt?"kwt":S.gantiMode?"mode":S.sec==="pribadi"?"p:"+S.pt:"o:"+S.sec+":"+S.tab;
- const hitungNaik=el=>{const t=el.textContent.trim();if(!/^[-\u2212]?Rp\s?[\d.]+$/.test(t))return;const neg=/^[-\u2212]/.test(t),n=+t.replace(/\D/g,"");if(!n||n>1e12)return;const d=+(getComputedStyle(el.closest(".stg")||el).getPropertyValue("--d").replace("s",""))||0,t0=performance.now()+(d+.25)*1000;el.textContent=(neg?"-":"")+"Rp0";const f=now=>{const k=Math.min(1,Math.max(0,(now-t0)/800)),e=1-Math.pow(1-k,3);el.textContent=k>=1?t:(neg?"-":"")+"Rp"+Math.round(n*e).toLocaleString("id-ID");if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+ const hitungNaik=el=>{const t=el.textContent.trim();if(!/^[-\u2212]?Rp\s?[\d.]+$/.test(t))return;const neg=/^[-\u2212]/.test(t),n=+t.replace(/\D/g,"");if(!n||n>1e12)return;const d=+(getComputedStyle(el.closest(".stg")||el).getPropertyValue("--d").replace("s",""))||0,t0=performance.now()+(d+.25)*1000;el.textContent=(neg?"-":"")+"Rp0";const f=now=>{const k=Math.min(1,Math.max(0,(now-t0)/500)),e=1-Math.pow(1-k,3);el.textContent=k>=1?t:(neg?"-":"")+"Rp"+Math.round(n*e).toLocaleString("id-ID");if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
  let prev;const _r=render;
  render=function(){_r.apply(this,arguments);const a=$("#app"),n=$("#nav"),k=vk(),ganti=k!==prev,dariAuth=prev===undefined||prev==="auth"||prev==="suk"||prev==="gate";prev=k;aiFab(k);
-  {const sp=$("#splash");a.style.setProperty("--d",sp&&!sp.hidden?"1.6s":"0s")}
+  {const sp=$("#splash");a.style.setProperty("--d",sp&&!sp.hidden?"0.8s":"0s")}
   if(!ganti||k==="auth"||k==="suk"||k==="gate"||k==="kwt")return;
   const it=[...(a.querySelector(":scope>.pc")?a.querySelectorAll(":scope>.pc>*"):a.children)];
   it.forEach((e,i)=>{e.classList.add("stg");e.style.setProperty("--i",Math.min(i,10))});
   a.querySelectorAll(".tot-a,.bal-amt,.big,.tot-b b").forEach(hitungNaik);
   if(dariAuth&&!n.hidden){n.classList.remove("ent");void n.offsetWidth;n.classList.add("ent");setTimeout(()=>n.classList.remove("ent"),2600)}};
- ["masuk","daftar","lupa","resetSandi","verifikasi"].forEach(k=>{const f=A[k];if(!f)return;A[k]=async function(){const b=document.querySelector('[data-a="'+k+'"]');if(b)b.classList.add("ld");try{return await f.apply(this,arguments)}finally{document.querySelectorAll('[data-a="'+k+'"].ld').forEach(x=>x.classList.remove("ld"))}}});
+ ["masuk","daftar","lupa","resetSandi","verifikasi"].forEach(k=>{const f=A[k];if(!f)return;A[k]=async function(){const b=document.querySelector('[data-a="'+k+'"]');if(b)b.classList.add("ld");try{return await f.apply(this,arguments)}catch(e){pesan(KONEKSI)}finally{document.querySelectorAll('[data-a="'+k+'"].ld').forEach(x=>x.classList.remove("ld"))}}});
 })();
 </script><script>
 (function(){var s=document.getElementById("splash");if(!s)return;
 try{var i=s.querySelector("img");if(typeof PROFIL!=="undefined"&&PROFIL.logo)i.src=PROFIL.logo;else i.remove()}catch(e){}
-var t1,t2;window.mulaiSplash=function(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;clearTimeout(t1);clearTimeout(t2);s.classList.remove("out");s.hidden=false;try{document.getElementById("app").style.setProperty("--d","1.6s")}catch(e){}
-t1=setTimeout(function(){s.classList.add("out")},1700);t2=setTimeout(function(){s.hidden=true;s.classList.remove("out")},2600)};
+var t1,t2;window.mulaiSplash=function(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;clearTimeout(t1);clearTimeout(t2);s.classList.remove("out");s.hidden=false;try{document.getElementById("app").style.setProperty("--d","0.8s")}catch(e){}
+t1=setTimeout(function(){s.classList.add("out")},800);t2=setTimeout(function(){s.hidden=true;s.classList.remove("out")},1400)};
 setTimeout(function(){try{S.authDone=true}catch(e){}},1200)})();
 </script>
 <script>
