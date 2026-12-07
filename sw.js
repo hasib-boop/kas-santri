@@ -1,7 +1,7 @@
 /* Service worker Keuangan Santri UNU.
    Hanya menyimpan "kerangka" aplikasi (HTML, ikon, pustaka) agar cepat dibuka.
    Data (Supabase) TIDAK pernah disimpan di sini, selalu langsung dari server. */
-const VERSI = "kas-v6";
+const VERSI = "kas-v7";
 const LIB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js";
 const KERANGKA = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/supabase.min.js", LIB];
 
@@ -45,6 +45,7 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(
     caches.open(VERSI).then((c) =>
       c.match(req).then((ada) => {
+        if (!ada && req.url === LIB) c.add(LIB).catch(() => {});
         const ambil = fetch(req).then((r) => { if (r && r.ok) c.put(req, r.clone()); return r; }).catch(() => ada || Response.error());
         return ada || ambil;
       })
