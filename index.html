@@ -529,17 +529,18 @@ async function load(){
   if(!S.dimuat){S.gagal=false;S.lama=false;clearTimeout(S.tLama);S.tLama=setTimeout(()=>{if(!S.dimuat&&!S.gagal){S.lama=true;render()}},12000)}
   try{
     const pm=muatP().catch(()=>{});
-    const [me,st,iu,bu,ke,da,ro]=await Promise.all([
+    const [me,st,iu,bu,ke,da,ro,tf]=await Promise.all([
       sb.from("roster").select("*").eq("email",em).maybeSingle(),
       sb.from("settings").select("*").eq("id",1).maybeSingle(),
       sb.from("iuran").select("*"),
       sb.from("bukti").select("*").order("dibuat_at",{ascending:false}),
       sb.from("pengeluaran").select("*").order("tanggal",{ascending:false}).limit(60),
       sb.from("dana_pondok").select("*").maybeSingle(),
-      sb.from("roster").select("*").order("nama")]);
+      sb.from("roster").select("*").order("nama"),
+      sb.from("tarif_angkatan").select("*")]);
     if(!S.u||S.u.id!==uid)return;
     if(me.error||ro.error){const e=me.error||ro.error;S.errTxt=isNet(e)?"Koneksi lambat atau terputus.":String(e.message||"")+(e.code?" ("+e.code+")":"");info("Gagal memuat data. "+(isNet(e)?"Periksa koneksi internet.":"Coba lagi."));if(!S.dimuat){S.gagal=true;render()}return}
-    Object.assign(S,{me:me.data,st:st.data||{},iuran:iu.data||[],bukti:bu.data||[],keluar:ke.data||[],dana:da.data,roster:ro.data||[]});
+    Object.assign(S,{me:me.data,st:st.data||{},iuran:iu.data||[],bukti:bu.data||[],keluar:ke.data||[],dana:da.data,roster:ro.data||[],tarif:tf.data||[]});
     S.dimuat=true;S.gagal=false;S.lama=false;clearTimeout(S.tLama);
     try{localStorage.setItem("kas_c_"+uid,JSON.stringify({me:S.me,st:S.st,iuran:S.iuran,bukti:S.bukti,keluar:S.keluar,dana:S.dana,roster:S.roster,_t:Date.now()}))}catch(e){}
     await Promise.race([pm,new Promise(r=>setTimeout(r,3000))]);
@@ -679,6 +680,7 @@ ${kotakOtp()}<p id="hit" class="m" style="margin:8px 0 0"></p><button id="ulang"
     <div class="sheet">
       ${m?"":`<label>Nama lengkap *<input id="nm" autocomplete="name" placeholder="Nama sesuai SIAKAD"></label>
       <label>NIM *<input id="ni" inputmode="numeric" placeholder="Nomor Induk Mahasiswa"></label>
+      <label>Angkatan *<input id="ak" type="number" inputmode="numeric" min="2000" max="2100" placeholder="Contoh: 2024"></label>
       <label>Nomor WhatsApp Aktif *<input id="wa" type="tel" inputmode="tel" autocomplete="tel" required placeholder="Wajib diisi, contoh: 081234567890"></label>`}
       <label>${m?"NIM atau email kampus":"Email kampus *"}<input id="id" autocomplete="username" placeholder="${m?"NIM":"nama@student.unu-jogja.ac.id"}"></label>
       <label>Sandi${m?"":" * (minimal 8 karakter)"}${pwBox("pw",m?"current-password":"new-password")}</label>
@@ -695,7 +697,7 @@ function status(email,b){return S.iuran.find(x=>x.email===email&&x.bulan===b)?.s
 
 /* 1. BERANDA SANTRI */
 function vTagihan(){
-  const me=S.me,bs=bulan6(),aktif=bs.filter(b=>b>=me.mulai),belum=aktif.filter(b=>!status(me.email,b)),iur=S.st.iuran||0;
+  const me=S.me,bs=bulan6(),aktif=bs.filter(b=>b>=me.mulai),belum=aktif.filter(b=>!status(me.email,b)),iur=iurR(me);
   const total=[...S.pilih].length*iur,d=S.dana||{};
   return topHeader("Saldo kas pondok saat ini",rp(d.saldo),rp(d.masuk_bulan_ini),rp(d.keluar_bulan_ini))+
   `<div class="bill-banner">
@@ -825,8 +827,8 @@ function vKas(){
 function sdRows(){
   const q=(S.sdq||"").trim().toLowerCase();
   const L=S.roster.slice().sort((a,b)=>String(a.nama||"").localeCompare(String(b.nama||""),"id"));
-  const f=q?L.filter(r=>[r.nama,r.nim,r.email,r.wa].join(" ").toLowerCase().includes(q)):L;
-  const html=f.length?f.map(r=>`<div class="row"><div class="tx-left"><div class="avatar" style="width:38px;height:38px;font-size:13px">${esc(inisial(r.nama))}</div><div><b>${esc(r.nama)}</b> ${r.role==="bendahara"?pill("ok","bendahara"):""}${r.aktif?"":pill(r.menunggu?"w":"d",r.menunggu?"menunggu":"nonaktif")}<br><span class="m">NIM ${esc(r.nim||"-")} · ${esc(r.email)} · WA ${esc(r.wa||"kosong")}</span></div></div><button class="b s g" data-a="editS" data-v="${esc(r.email)}">Edit</button></div>`).join(""):`<p class="m" style="padding:12px 4px">Tidak ada santri yang cocok dengan "${esc(S.sdq||"")}".</p>`;
+  const f=q?L.filter(r=>[r.nama,r.nim,r.email,r.wa,r.angkatan].join(" ").toLowerCase().includes(q)):L;
+  const html=f.length?f.map(r=>`<div class="row"><div class="tx-left"><div class="avatar" style="width:38px;height:38px;font-size:13px">${esc(inisial(r.nama))}</div><div><b>${esc(r.nama)}</b> ${r.role==="bendahara"?pill("ok","bendahara"):""}${r.aktif?"":pill(r.menunggu?"w":"d",r.menunggu?"menunggu":"nonaktif")}<br><span class="m">NIM ${esc(r.nim||"-")} · Angkatan ${esc(r.angkatan||"-")} · ${esc(r.email)} · WA ${esc(r.wa||"kosong")}</span></div></div><button class="b s g" data-a="editS" data-v="${esc(r.email)}">Edit</button></div>`).join(""):`<p class="m" style="padding:12px 4px">Tidak ada santri yang cocok dengan "${esc(S.sdq||"")}".</p>`;
   return{n:f.length,total:L.length,html}}
 function vDataSantri(){
   const R=S.roster,tot=R.length,akt=R.filter(r=>r.aktif).length,mnt=R.filter(r=>r.menunggu).length,non=tot-akt-mnt,o=!!S.sdOpen,r=o?sdRows():null;
@@ -834,12 +836,14 @@ function vDataSantri(){
   <div class="sd-stat"><div><b>${tot}</b><span>Terdaftar</span></div><div><b>${akt}</b><span>Aktif</span></div><div><b>${mnt}</b><span>Menunggu</span></div><div><b>${non}</b><span>Nonaktif</span></div></div>
   ${o?`<input id="sdq" type="search" placeholder="Cari nama, NIM, email, atau WA" value="${esc(S.sdq||"")}" autocomplete="off"><p class="m" id="sd-c" style="margin:8px 2px">Menampilkan ${r.n} dari ${r.total} santri</p><div id="sd-list">${r.html}</div>`:""}</div>`}
 document.addEventListener("input",e=>{if(e.target.id!=="sdq")return;S.sdq=e.target.value;const r=sdRows(),l=$("#sd-list"),c=$("#sd-c");if(l)l.innerHTML=r.html;if(c)c.textContent="Menampilkan "+r.n+" dari "+r.total+" santri"});
+function iurR(r){const t=(S.tarif||[]).find(x=>+x.angkatan===+(r&&r.angkatan));return t?+t.nominal:(S.st.iuran||0)}
+function vTarif(){const a=[...new Set([...S.roster.map(r=>r.angkatan),...(S.tarif||[]).map(t=>t.angkatan)].filter(Boolean).map(Number))].sort((x,y)=>y-x);return `<div class="k"><h2>Iuran per Angkatan</h2><p class="m">Nominal iuran bulanan otomatis mengikuti angkatan santri. Angkatan tanpa tarif memakai iuran umum di atas.</p>${a.length?a.map(k=>{const t=(S.tarif||[]).find(x=>+x.angkatan===k);return `<label>Angkatan ${k} (Rp/bulan)<input class="tf" type="number" min="0" data-ak="${k}" value="${t?t.nominal:""}" placeholder="${S.st.iuran||0}"></label>`}).join(""):`<p class="m">Belum ada data angkatan santri.</p>`}${a.length?`<button class="b" data-a="simpanTarif">Simpan Tarif Angkatan</button>`:""}</div>`}
 function vSantri(){
   const e=S.roster.find(r=>r.email===S.edit)||{};
-  const pn=S.roster.filter(r=>r.menunggu),pend=pn.length?`<div class="k"><h2>Pendaftar Baru (${pn.length})</h2>${pn.map(r=>`<div class="row"><div><b>${esc(r.nama)}</b><br><span class="m">${esc(r.email)} · NIM ${esc(r.nim||"-")} · WA ${esc(r.wa||"-")}</span></div><div><button class="b s" data-a="setujui" data-v="${esc(r.email)}">Setujui</button><button class="b s g" data-a="abaikan" data-v="${esc(r.email)}">Abaikan</button></div></div>`).join("")}</div>`:"";
+  const pn=S.roster.filter(r=>r.menunggu),pend=pn.length?`<div class="k"><h2>Pendaftar Baru (${pn.length})</h2>${pn.map(r=>`<div class="row"><div><b>${esc(r.nama)}</b><br><span class="m">${esc(r.email)} · NIM ${esc(r.nim||"-")} · Angkatan ${esc(r.angkatan||"-")} · WA ${esc(r.wa||"-")}</span></div><div><button class="b s" data-a="setujui" data-v="${esc(r.email)}">Setujui</button><button class="b s g" data-a="abaikan" data-v="${esc(r.email)}">Abaikan</button></div></div>`).join("")}</div>`:"";
   return `<h1>Daftar Santri</h1>${pend}${vDataSantri()}<div class="k" id="sform"><h2>${S.edit?"Edit santri":"Tambah santri"}</h2>
   <label>Email kampus<input id="se" value="${esc(e.email||"")}" ${S.edit?"readonly":""}></label><label>Nama<input id="sn" value="${esc(e.nama||"")}"></label>
-  <label>NIM<input id="si" inputmode="numeric" value="${esc(e.nim||"")}"></label><label>Nomor WhatsApp Aktif *<input id="sw" type="tel" inputmode="tel" value="${esc(e.wa||"")}" placeholder="Contoh: 081234567890"></label>
+  <label>NIM<input id="si" inputmode="numeric" value="${esc(e.nim||"")}"></label><label>Angkatan *<input id="sk" type="number" inputmode="numeric" min="2000" max="2100" value="${esc(e.angkatan||"")}" placeholder="Contoh: 2024"></label><label>Nomor WhatsApp Aktif *<input id="sw" type="tel" inputmode="tel" value="${esc(e.wa||"")}" placeholder="Contoh: 081234567890"></label>
   <label>Mulai ditagih<input id="sm" type="month" value="${(e.mulai||ym(new Date())).slice(0,7)}"></label>
   <label>Peran<select id="sr"><option value="santri" ${e.role!=="bendahara"?"selected":""}>Santri</option><option value="bendahara" ${e.role==="bendahara"?"selected":""}>Bendahara</option></select></label>
   <label><input id="sa" type="checkbox" ${e.aktif===false?"":"checked"}>Aktif</label><button class="b" data-a="simpanS">Simpan Data Santri</button>${S.edit?`<button class="b g" data-a="batal">Batal edit</button>`:""}</div>
@@ -851,11 +855,11 @@ function tunggak(r){const now=ym(new Date()),lewat=new Date().getDate()>=(S.st.j
 function pesanTagih(r,bs){
   const t=S.st.tpl_tagih||"Assalamualaikum {nama}. Iuran {bulan} sebesar {nominal} belum tercatat. Mohon bayar paling lambat {jatuh_tempo}, lalu unggah bukti di {tautan}.";
   const n=new Date(),jt=new Date(n.getFullYear(),n.getMonth(),S.st.jatuh_tempo_hari||20);
-  const m={nama:r.nama,bulan:bs.map(blf).join(" & "),nominal:rp(bs.length*(S.st.iuran||0)),jatuh_tempo:n>jt?"pekan ini":jt.getDate()+" "+BLN[jt.getMonth()]+" "+jt.getFullYear(),tautan:location.origin};
+  const m={nama:r.nama,bulan:bs.map(blf).join(" & "),nominal:rp(bs.length*iurR(r)),jatuh_tempo:n>jt?"pekan ini":jt.getDate()+" "+BLN[jt.getMonth()]+" "+jt.getFullYear(),tautan:location.origin};
   return t.replace(/\{(\w+)\}/g,(x,k)=>m[k]??x)}
 function pesanTagihMassal(){
   const n=new Date();
-  return `Assalamualaikum Wr. Wb.\n\nPengingat Tagihan Iuran Bulanan ${S.st.nama_pondok||PROFIL.nama}.\nBagi santri yang belum melunasi iuran hingga bulan ${BLNF[n.getMonth()]} ${n.getFullYear()} (${rp(S.st.iuran||0)}/bulan), mohon segera melakukan pembayaran dan mengunggah bukti transfer melalui portal:\n${location.origin}\n\nTerima kasih.\nBendahara ${S.st.nama_pondok||PROFIL.nama}`;
+  return `Assalamualaikum Wr. Wb.\n\nPengingat Tagihan Iuran Bulanan ${S.st.nama_pondok||PROFIL.nama}.\nBagi santri yang belum melunasi iuran hingga bulan ${BLNF[n.getMonth()]} ${n.getFullYear()} (sesuai tarif angkatan masing-masing), mohon segera melakukan pembayaran dan mengunggah bukti transfer melalui portal:\n${location.origin}\n\nTerima kasih.\nBendahara ${S.st.nama_pondok||PROFIL.nama}`;
 }
 function bagPengingat(){
   const jtHari=S.st.jatuh_tempo_hari||20;
@@ -877,7 +881,7 @@ function bagPengingat(){
         <b>Antrean Kirim WhatsApp (${idx+1} / ${waList.length})</b>
         <button class="pill-link" data-a="tutupAntreWa">Selesai</button>
       </div>
-      <p class="m" style="margin-top:6px">Tujuan berikutnya: <b>${esc(curR.nama)}</b> (${esc(curR.wa)}) · Tunggakan ${rp(curBs.length*(S.st.iuran||0))}</p>
+      <p class="m" style="margin-top:6px">Tujuan berikutnya: <b>${esc(curR.nama)}</b> (${esc(curR.wa)}) · Tunggakan ${rp(curBs.length*iurR(curR))}</p>
       <a class="b" target="_blank" rel="noopener" data-a="lanjutAntreWa" href="https://wa.me/${w}?text=${encodeURIComponent(pesanTagih(curR,curBs))}">Kirim ke ${esc(curR.nama)} & Lanjut (${sisa} tersisa)</a>
     </div>`;
   }
@@ -901,13 +905,13 @@ function bagPengingat(){
   ${skripUrl()?(SKRIP_URL?"":`<p class="m" style="margin:-4px 4px 12px"><a href="#" data-a="skripUbah" onclick="return false">Ubah alamat skrip</a></p>`):`<div class="k wn-box"><b>Alamat skrip</b><p class="m" style="margin:4px 0 8px">Tempel alamat Web app Apps Script (berakhiran /exec) supaya tombol kirim bisa bekerja.</p><input id="skrip-u" type="url" placeholder="https://script.google.com/macros/s/…/exec"><button class="b s" data-a="skripSimpan">Simpan alamat</button></div>`}
   ${antreBox}
   <div class="sec-head"><h2>Rincian Per Santri</h2><span class="pill-link">${rs.length} santri</span></div>`+
-  (rs.map(([r,bs])=>{const w=nomorWa(r.wa);return `<div class="k"><b>${esc(r.nama)}</b><p class="m">Belum bayar: ${bs.map(bl).join(", ")} · ${rp(bs.length*(S.st.iuran||0))}</p>
+  (rs.map(([r,bs])=>{const w=nomorWa(r.wa);return `<div class="k"><b>${esc(r.nama)}</b><p class="m">Belum bayar: ${bs.map(bl).join(", ")} · ${rp(bs.length*iurR(r))}</p>
   <button class="b s" data-a="kirimSatu" data-v="${esc(r.email)}" ${S.busy?"disabled":""}>Kirim sekarang</button>${w?`<a class="b s g" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(pesanTagih(r,bs))}">Buka WA</a>`:`<p class="m">Nomor WA belum diisi di tab Santri.</p>`}<button class="b s g" data-a="salin" data-v="${esc(r.email)}">Salin pesan</button></div>`}).join("")||`<div class="k"><p>Semua santri sudah membayar. Alhamdulillah.</p></div>`);
 }
 
 function vAtur(){const s=S.st,f=PD().pf.foto;return `<h1>Pengaturan Bendahara</h1><div class="k"><h2 style="margin-top:0">Pengaturan Pondok</h2><label>Nama pondok<input id="an" value="${esc(s.nama_pondok||"")}"></label><label>Nama Bendahara<input id="ab" value="${esc(s.nama_bendahara||"")}"></label>
 <label>Iuran per bulan (Rp)<input id="ai" type="number" value="${s.iuran||0}"></label><label>Saldo awal (Rp)<input id="as" type="number" value="${s.saldo_awal||0}"></label>
-<label>Tanggal pengingat otomatis setiap bulan<input id="aj" type="number" min="1" max="28" value="${s.jatuh_tempo_hari||20}"></label><label>Isi pesan tagihan<textarea id="at" rows="5">${esc(s.tpl_tagih||"")}</textarea></label><p class="m">Kata ganti: {nama} {bulan} {nominal} {jatuh_tempo} {tautan}</p><label><input id="ao" type="checkbox" ${s.daftar_otomatis?"checked":""}>Santri baru langsung aktif tanpa persetujuan Bendahara</label><button class="b" data-a="simpanAtur">Simpan Pengaturan</button></div>${vTtd()}`}
+<label>Tanggal pengingat otomatis setiap bulan<input id="aj" type="number" min="1" max="28" value="${s.jatuh_tempo_hari||20}"></label><label>Isi pesan tagihan<textarea id="at" rows="5">${esc(s.tpl_tagih||"")}</textarea></label><p class="m">Kata ganti: {nama} {bulan} {nominal} {jatuh_tempo} {tautan}</p><label><input id="ao" type="checkbox" ${s.daftar_otomatis?"checked":""}>Santri baru langsung aktif tanpa persetujuan Bendahara</label><button class="b" data-a="simpanAtur">Simpan Pengaturan</button></div>${vTarif()}${vTtd()}`}
 
 const NAV_ICONS={
   tabungan:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>`,
@@ -1016,13 +1020,14 @@ const A={
     if(error){if(/confirm/i.test(error.message)){S.verif=email;mode="kode";render();mulaiHitung();sb.auth.resend({type:"signup",email});info("Email belum diverifikasi. Kode baru dikirim.")}else pesan(isNet(error)?KONEKSI:"NIM/email atau sandi salah.")}else mulaiSplash()
   },
   async daftar(){
-    const email=$("#id").value.trim().toLowerCase(),pw=$("#pw").value,nama=$("#nm").value.trim(),nim=$("#ni").value.trim(),waRaw=$("#wa").value.trim();
+    const email=$("#id").value.trim().toLowerCase(),pw=$("#pw").value,nama=$("#nm").value.trim(),nim=$("#ni").value.trim(),ak=+$("#ak").value,waRaw=$("#wa").value.trim();
     const wa=nomorWa(waRaw);
     if(!nama||!nim)return pesan("Isi nama lengkap dan NIM.");
+    if(!(ak>=2000&&ak<=2100))return pesan("Angkatan wajib diisi (contoh: 2024).");
     if(!wa)return pesan("Wajib mengisi Nomor WhatsApp aktif (contoh: 081234567890).");
     if(!email.includes("@"))return pesan("Isi email kampus lengkap.");
     if(pw.length<8)return pesan("Sandi minimal 8 karakter.");
-    const{data,error}=await sb.auth.signUp({email,password:pw,options:{data:{nama,nim,wa}}});
+    const{data,error}=await sb.auth.signUp({email,password:pw,options:{data:{nama,nim,wa,angkatan:ak}}});
     if(error)return pesan(/rate|limit/i.test(error.message)?"Terlalu banyak percobaan. Coba lagi beberapa menit lagi.":"Pendaftaran ditolak. Pastikan memakai email kampus @student.unu-jogja.ac.id.");
     if(data.user&&data.user.identities&&data.user.identities.length===0)return pesan("Email ini sudah terdaftar. Silakan masuk.");
     if(data.session)return;
@@ -1141,11 +1146,13 @@ const A={
     const em=$("#se").value.trim().toLowerCase(),wa=nomorWa($("#sw").value.trim());
     if(!em||!$("#sn").value.trim())return info("Email dan nama wajib diisi.");
     if(!wa)return info("Nomor WhatsApp aktif wajib diisi.");
-    const o={email:em,nama:$("#sn").value.trim(),nim:$("#si").value.trim()||null,wa,
+    const ak=+$("#sk").value;if(!(ak>=2000&&ak<=2100))return info("Angkatan wajib diisi (contoh: 2024).");
+    const o={email:em,angkatan:ak,nama:$("#sn").value.trim(),nim:$("#si").value.trim()||null,wa,
       mulai:($("#sm").value||ym(new Date()).slice(0,7))+"-01",role:$("#sr").value,aktif:$("#sa").checked,menunggu:false};
     const{error}=await sb.from("roster").upsert(o,{onConflict:"email"});
     if(error)return info(error.message);S.edit=null;info("Tersimpan.");load();
   },
+  async simpanTarif(){const rows=[...document.querySelectorAll(".tf")].map(i=>({angkatan:+i.dataset.ak,nominal:+i.value||0})).filter(x=>x.nominal>0);if(!rows.length)return info("Isi minimal satu tarif.");const{error}=await sb.from("tarif_angkatan").upsert(rows,{onConflict:"angkatan"});info(error?error.message:"Tarif angkatan tersimpan.");load()},
   async simpanAtur(){
     const o={nama_pondok:$("#an").value,nama_bendahara:$("#ab").value,iuran:+$("#ai").value,saldo_awal:+$("#as").value,jatuh_tempo_hari:+$("#aj").value,tpl_tagih:$("#at").value,daftar_otomatis:$("#ao").checked};
     const{error}=await sb.from("settings").update(o).eq("id",1);info(error?error.message:"Pengaturan tersimpan.");load();
