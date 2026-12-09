@@ -233,6 +233,28 @@ nav.p7 button{font-size:10px}
 .aisuara{display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;color:inherit;font:inherit;margin:12px 0;appearance:none}
 .aisi{width:42px;height:42px;border-radius:50%;background:var(--lime);color:#0d1307;display:grid;place-items:center;flex:none}.aisi svg{width:20px;height:20px}
 .aisuara small{display:block;margin-top:2px}.aisuara:active{transform:scale(.98)}
+/* ===== Asisten AI: tampilan baru ===== */
+@keyframes aiGlow{0%,100%{box-shadow:0 0 0 0 rgba(182,240,52,.45),0 14px 34px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 10px rgba(182,240,52,0),0 14px 34px rgba(0,0,0,.35)}}
+@keyframes aiDot{0%,80%,100%{transform:scale(.5);opacity:.4}40%{transform:scale(1);opacity:1}}
+@keyframes aiShine{to{background-position:200% 0}}
+.aisuara.aihero{display:block;position:relative;overflow:hidden;padding:18px;border:1px solid rgba(182,240,52,.45);background:linear-gradient(135deg,#0f1d09 0%,#1c3a0e 55%,#27510f 100%);color:#eaf7d4;border-radius:24px;animation:aiGlow 3s ease-in-out infinite;cursor:default}
+.aihero::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(182,240,52,.35),transparent 70%);pointer-events:none}
+.aihero .aitop{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0}
+.aihero .aisi{width:54px;height:54px;background:linear-gradient(135deg,#d6ff6a,#9be21f);box-shadow:0 0 22px rgba(182,240,52,.55)}.aihero .aisi svg{width:26px;height:26px}
+.aihero b{font-size:18px;color:#fff;display:flex;align-items:center;gap:8px}
+.aihero small{color:#b9d79a;font-size:12.5px;line-height:1.4;margin-top:3px}
+.aibadge{font-size:10px;font-weight:800;letter-spacing:.08em;padding:3px 8px;border-radius:99px;color:#0d1307;background:linear-gradient(90deg,#d6ff6a,#9be21f,#d6ff6a);background-size:200% 100%;animation:aiShine 2.5s linear infinite}
+.aihero .aiq{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;position:relative;z-index:1}
+.aihero .aiq button{border:1px solid rgba(182,240,52,.35);background:rgba(182,240,52,.1);color:#d9f2b0;border-radius:99px;padding:8px 13px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.aihero .aiq button:active{transform:scale(.96)}
+.aifab{width:auto;height:52px;border-radius:26px;padding:0 20px 0 15px;gap:8px;grid-auto-flow:column;font-weight:800;font-size:14px;background:linear-gradient(135deg,#d6ff6a,#9be21f);animation:aiGlow 3s ease-in-out infinite}.aifab svg{width:22px;height:22px}
+.aih0 .aiav{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#d6ff6a,#9be21f);color:#0d1307;display:grid;place-items:center;flex:none;box-shadow:0 0 18px rgba(182,240,52,.45)}.aih0 .aiav svg{width:22px;height:22px}
+.aih0>div:first-child{display:flex;gap:12px;align-items:center}
+.ai-chat{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.ai-me{align-self:flex-end;max-width:85%;background:var(--lime);color:#0d1307;border-radius:18px 18px 4px 18px;padding:10px 14px;font-weight:600}
+.ai-bot{align-self:flex-start;max-width:92%;background:var(--pn2);border:1px solid var(--ln);border-radius:18px 18px 18px 4px;padding:11px 14px;line-height:1.55;white-space:pre-line}
+.ai-dots{display:inline-flex;gap:5px;padding:4px 2px}.ai-dots i{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:aiDot 1.2s infinite}.ai-dots i:nth-child(2){animation-delay:.15s}.ai-dots i:nth-child(3){animation-delay:.3s}
+.ai-tg{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ln);background:var(--pn2);color:var(--mu);border-radius:99px;padding:6px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}.ai-tg.on{color:#0d1307;background:var(--lime);border-color:transparent}
 /* ===== Perbaikan dock, banner login, animasi, footer ===== */
 nav[hidden]{display:none!important}
 .auth-hero{box-shadow:0 16px 34px rgba(182,240,52,.14)}
@@ -477,7 +499,7 @@ nav button{padding:4px 5px}
 .ic-btn{position:relative}.ic-btn::after{content:"";position:absolute;inset:-5px}
 </style></head>
 <body><button id="tmb" class="tmb" data-a="tema" aria-label="Ganti mode terang atau gelap"><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span></button><main id="app"><div class="k" style="margin-top:18vh;text-align:center"><div class="spn"></div><b id="lm">Memuat aplikasi...</b></div></main><footer class="ft">Dibuat oleh <b>Muh. Hasib</b></footer><nav id="nav" hidden></nav><div id="toast" role="status"></div>
-<button id="aifab" class="aifab" data-a="aiBuka" aria-label="Asisten suara" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></button><div id="asisten" role="dialog" aria-modal="true" aria-label="Asisten catat" style="display:none"></div>
+<button id="aifab" class="aifab" data-a="aiBuka" aria-label="Asisten AI" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9zM19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z"/></svg><span>Tanya AI</span></button><div id="asisten" role="dialog" aria-modal="true" aria-label="Asisten catat" style="display:none"></div>
 <div id="splash" aria-hidden="true" hidden><div><div class="sp-logo"><img alt=""></div><div class="sp-t">Keuangan Santri UNU</div><div class="sp-s">Pondok Pesantren Mahasiswa<br>Universitas Nahdlatul Ulama Yogyakarta</div><div class="sp-bar"><i></i></div></div></div>
 <script>(function(){
 var SRC=["/supabase.min.js?v=2.58.0","https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"],TO=[8000,15000],L=window.__libLog=[];
@@ -1470,7 +1492,7 @@ Object.assign(A,{
  psimpanP(){const d=PD();d.pf.nama=$("#pnm").value.trim();d.pf._t=Date.now();PS(d);info("Profil tersimpan.");render()},
  pcsv(){const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"',m=S.pb,r=tM(PD(),m).map(x=>[x.t,x.j,q(x.k),q(x.d),q(x.ke||""),x.n,q(x.c||"")].join(","));unduh("\ufefftanggal,jenis,kategori,dompet,ke,jumlah,catatan\n"+r.join("\n"),"kas-pribadi-"+m+".csv","text/csv")},
  pcetak(){print()}});
-const kartuSuara=()=>`<button type="button" class="k aisuara" data-a="aiBuka" aria-label="Catat dengan suara"><span class="aisi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></span><span><b>Catat dengan suara</b><small class="m">Ucapkan: “makan siang 25 ribu pakai tunai”</small></span></button>`;
+const kartuSuara=()=>`<div class="k aisuara aihero"><button type="button" class="aitop" data-a="aiBuka" aria-label="Buka Asisten AI"><span class="aisi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9zM19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z"/></svg></span><span><b>Asisten AI <span class="aibadge">AI</span></b><small>Catat dengan suara atau ketikan, tanya saldo, dan minta saran hemat.</small></span></button><div class="aiq"><button data-a="aiTanya" data-v="makan siang 25 ribu pakai tunai">🍽️ makan siang 25 ribu</button><button data-a="aiTanya" data-v="ringkas pengeluaranku bulan ini">📊 Ringkas bulan ini</button><button data-a="aiTanya" data-v="kasih saran biar lebih hemat">💡 Saran hemat</button></div></div>`;
 document.addEventListener("input",e=>{if(e.target.id==="ps"){S.pq=e.target.value;const l=$("#pl");if(l)l.innerHTML=listT()}});
 document.addEventListener("change",e=>{const t=e.target,f=t.files&&t.files[0];
   if(t.id==="pfk"){S.pfk=t.value;render()}
@@ -1584,8 +1606,8 @@ const AS=(()=>{
   if(items.length)return{tx:items,jawab:""};const j=tanya(raw,d);return{tx:[],jawab:j||""}}
  return{pahami,jumlah,tanya,norm}})();
 
-const AI={buka:false,teks:"",hasil:[],jawab:"",status:"",dengar:false,rec:null,viaMik:false,bicara:(()=>{try{return localStorage.getItem("kas_ai_bicara")!=="0"}catch(e){return true}})()},DALAM_APP=/FBAN|FBAV|Instagram|Line\/|TikTok|musical_ly|MicroMessenger|WhatsApp|Snapchat|; wv\)/i.test(navigator.userAgent),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-const AI_CONTOH=["makan siang 25 ribu pakai tunai","kemarin dapat kiriman 1,5 juta ke bank","pindah 100 ribu dari bank ke tunai","saldo saya berapa?","bulan ini paling boros di mana?"];
+const AI={pakai:(()=>{try{return localStorage.getItem("kas_ai_pakai")!=="0"}catch(e){return true}})(),loading:false,riwayat:[],buka:false,teks:"",hasil:[],jawab:"",status:"",dengar:false,rec:null,viaMik:false,bicara:(()=>{try{return localStorage.getItem("kas_ai_bicara")!=="0"}catch(e){return true}})()},DALAM_APP=/FBAN|FBAV|Instagram|Line\/|TikTok|musical_ly|MicroMessenger|WhatsApp|Snapchat|; wv\)/i.test(navigator.userAgent),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const AI_CONTOH=["makan siang 25 ribu pakai tunai","kemarin dapat kiriman 1,5 juta ke bank","pindah 100 ribu dari bank ke tunai","saldo saya berapa?","bulan ini paling boros di mana?","kasih saran biar lebih hemat","ringkas pengeluaranku bulan ini"];
 const MIK=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg>`;
 const aiOpt=(a,v)=>a.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("");
 function aiSync(){AI.hasil.forEach((x,i)=>{const g=id=>document.getElementById(id+"-"+i);if(g("ai-n"))x.n=+g("ai-n").value;if(g("ai-d"))x.d=g("ai-d").value;if(g("ai-ke"))x.ke=g("ai-ke").value;if(g("ai-k"))x.k=g("ai-k").value;if(g("ai-t"))x.t=g("ai-t").value;if(g("ai-c"))x.c=g("ai-c").value})}
@@ -1597,30 +1619,46 @@ function aiKartu(x,i,d){const wl=d.dp.map(w=>w.n),kl=x.j==="masuk"?KM:d.kat.map(
 function rAI(){const e=$("#asisten");if(!e)return;const cur=document.getElementById("ai-in");if(cur)AI.teks=cur.value;aiSync();
  if(!AI.buka){e.style.display="none";e.innerHTML="";document.body.style.overflow="";return}
  const d=PD(),n=AI.hasil.length;e.style.display="block";document.body.style.overflow="hidden";
- e.innerHTML=`<div class="aibg" data-a="aiTutup"></div><div class="ais"><div class="aih0"><div><b>Asisten Catat</b><span class="m">Ucapkan atau ketik, saya bantu mencatat.</span></div><div style="display:flex;gap:6px"><button class="aix" data-a="aiSuara" aria-pressed="${AI.bicara}" aria-label="${AI.bicara?"Matikan suara jawaban":"Nyalakan suara jawaban"}">${AI.bicara?"🔊":"🔇"}</button><button class="aix" data-a="aiTutup" aria-label="Tutup">✕</button></div></div>
+ e.innerHTML=`<div class="aibg" data-a="aiTutup"></div><div class="ais"><div class="aih0"><div><span class="aiav"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9zM19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z"/></svg></span><div><b>Asisten AI <span class="aibadge">AI</span></b><span class="m">Catat, tanya, dan minta saran keuangan.</span></div></div><div style="display:flex;gap:6px"><button class="aix" data-a="aiSuara" aria-pressed="${AI.bicara}" aria-label="${AI.bicara?"Matikan suara jawaban":"Nyalakan suara jawaban"}">${AI.bicara?"🔊":"🔇"}</button><button class="aix" data-a="aiTutup" aria-label="Tutup">✕</button></div></div>
  <div class="aimic"><button class="micb${AI.dengar?" on":""}" data-a="aiMik" aria-pressed="${AI.dengar}" aria-label="${AI.dengar?"Berhenti mendengarkan":"Mulai bicara"}">${MIK}</button><p class="m" id="ai-st" aria-live="polite">${esc(AI.status||(SR?(DALAM_APP?"Ketuk mikrofon. Jika tidak jalan, buka lewat Chrome.":"Ketuk mikrofon lalu bicara"):"Browser ini belum mendukung suara. Ketik saja."))}</p></div>
  <div class="airow"><input id="ai-in" placeholder="Contoh: makan siang 25 ribu pakai tunai" value="${esc(AI.teks)}" autocomplete="off" aria-label="Perintah"><button class="b" data-a="aiKirim">Kirim</button></div>
  ${!n&&!AI.jawab?`<div class="ch ai-ct">${AI_CONTOH.map(c=>`<button data-a="aiContoh" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div>`:""}
- ${AI.jawab?`<div class="ai-ans" role="status">${esc(AI.jawab)}</div>`:""}
+ ${(AI.teks&&(AI.jawab||AI.loading||n))?`<div class="ai-chat"><div class="ai-me">${esc(AI.teks)}</div>${AI.loading?`<div class="ai-bot"><span class="ai-dots"><i></i><i></i><i></i></span></div>`:AI.jawab?`<div class="ai-bot" role="status">${esc(AI.jawab)}</div>`:""}</div>`:(AI.jawab?`<div class="ai-bot" role="status">${esc(AI.jawab)}</div>`:"")}
  ${AI.hasil.map((x,i)=>aiKartu(x,i,d)).join("")}
  ${n?`<button class="b" data-a="aiSimpan">Simpan ${n>1?n+" transaksi":"transaksi"}</button><button class="b g" data-a="aiBatal">Batal</button>`:""}
- <p class="m ai-priv">Kalimatmu diproses di perangkat ini. Saat memakai suara, browser (Chrome) mengirim rekaman ke layanan pengenalan suara Google.</p></div>`}
+ <div style="margin-top:14px"><button class="ai-tg${AI.pakai?" on":""}" data-a="aiPakai" aria-pressed="${AI.pakai}">✨ Mode AI ${AI.pakai?"aktif":"mati"}</button></div><p class="m ai-priv">${AI.pakai?"Perintah yang tidak dikenali di perangkat dikirim ke server AI bersama ringkasan keuanganmu (saldo, kategori, 25 transaksi terakhir). Data utuhmu tetap tersimpan di perangkat ini.":"Mode AI mati: kalimatmu hanya diproses di perangkat ini."} Saat memakai suara, browser (Chrome) mengirim rekaman ke layanan pengenalan suara Google.</p></div>`}
+function aiKonteks(){const d=PD(),b=bln0(),sal={};d.dp.forEach(w=>sal[w.n]=w.aw||0);
+ d.tx.forEach(x=>{if(x.j==="masuk")sal[x.d]=(sal[x.d]||0)+x.n;else if(x.j==="keluar")sal[x.d]=(sal[x.d]||0)-x.n;else if(x.j==="pindah"){sal[x.d]=(sal[x.d]||0)-x.n;sal[x.ke]=(sal[x.ke]||0)+x.n}});
+ const bi={masuk:0,keluar:0,perKategori:{}};d.tx.filter(x=>(x.t||"").startsWith(b)).forEach(x=>{if(x.j==="masuk")bi.masuk+=x.n;else if(x.j==="keluar"){bi.keluar+=x.n;bi.perKategori[x.k]=(bi.perKategori[x.k]||0)+x.n}});
+ return{hari:hari(),dompet:d.dp.map(w=>w.n),kategori:d.kat.map(k=>k.n),saldo:sal,bulanIni:bi,anggaran:d.ang,terakhir:d.tx.slice(0,25).map(x=>({t:x.t,j:x.j,n:x.n,k:x.k,d:x.d,c:x.c}))}}
+async function aiServer(t,via){AI.teks=t;AI.hasil=[];AI.jawab="";AI.status="";AI.loading=true;rAI();
+ try{const ses=(await sb.auth.getSession()).data.session;if(!ses)throw new Error("Sesi habis. Silakan masuk lagi.");
+  const r=await fetch("/api/asisten",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({token:ses.access_token,pesan:t,konteks:aiKonteks(),riwayat:AI.riwayat.slice(-6)})});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Asisten AI belum bisa dihubungi.");
+  const d=PD();AI.hasil=(j.tx||[]).map(x=>({...x,tebak:false,d:x.d||d.dp[0].n,t:x.t||hari(),c:x.c||""}));AI.jawab=j.jawab||(AI.hasil.length?"Sudah saya siapkan. Periksa lalu simpan ya.":"Maaf, saya belum paham maksudnya.");
+  AI.riwayat.push({r:"u",t},{r:"ai",t:AI.jawab});
+ }catch(e){AI.status=e.message}
+ AI.loading=false;rAI();if(via)aiUcap(AI.jawab||AI.status)}
 function aiProses(t){t=(t||"").trim();if(!t)return info("Tulis atau ucapkan dulu.");const n0=AS.norm(t),via=AI.viaMik;AI.viaMik=false;
  if(AI.hasil.length&&/^(?:ya |iya |oke |ok |baik )?(?:simpan|catat|betul|benar|lanjut|sudah)(?: saja| aja| sekarang)?$/.test(n0))return A.aiSimpan();
  if(AI.hasil.length&&/^(?:batal|tidak|jangan|ulang|salah)(?: saja| aja)?$/.test(n0))return A.aiBatal();
- AI.teks=t;const r=AS.pahami(t,PD());AI.hasil=r.tx;AI.jawab=r.jawab;AI.status=(!r.tx.length&&!r.jawab)?"Saya belum paham. Sebut jumlah dan keperluannya, contoh: beli bensin 20 ribu pakai tunai.":"";rAI();
+ AI.teks=t;const r=AS.pahami(t,PD());
+ if(AI.pakai&&!r.tx.length&&!r.jawab&&navigator.onLine!==false)return aiServer(t,via);
+ AI.riwayat.push({r:"u",t},...(r.jawab?[{r:"ai",t:r.jawab}]:[]));AI.hasil=r.tx;AI.jawab=r.jawab;AI.status=(!r.tx.length&&!r.jawab)?"Saya belum paham. Sebut jumlah dan keperluannya, contoh: beli bensin 20 ribu pakai tunai.":"";rAI();
  if(via)aiUcap(r.jawab||(r.tx.length?aiRingkas(r.tx):AI.status))}
 function aiMikStop(){try{AI.rec&&AI.rec.abort()}catch(e){}AI.rec=null;AI.dengar=false;try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
 const aiUcap=t=>{if(!AI.bicara||!window.speechSynthesis||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/&/g," dan ").replace(/[•\n]+/g,". ").replace(/Rp\s?(-?[\d.]+)/g,(m,x)=>x.replace(/\./g,"")+" rupiah"));u.lang="id-ID";u.rate=1.02;speechSynthesis.speak(u)}catch(e){}};
 const aiRingkas=tx=>tx.map(x=>(x.j==="masuk"?"Pemasukan":x.j==="pindah"?"Pindah saldo":"Pengeluaran")+" "+x.n+" rupiah"+(x.j==="pindah"?", dari "+x.d+" ke "+x.ke:", kategori "+x.k+", dompet "+x.d)).join(". ")+". Katakan simpan atau batal.";
 function aiFab(k){const f=$("#aifab"),ok=!!(S.u&&S.me&&S.sec==="pribadi"&&k&&k.startsWith("p:")&&k!=="p:form"&&k!=="p:home");if(f)f.hidden=!ok;if(!ok&&AI.buka){aiMikStop();AI.buka=false;rAI()}}
 Object.assign(A,{
- aiBuka(){Object.assign(AI,{buka:true,teks:"",hasil:[],jawab:"",status:""});rAI()},
+ aiBuka(){Object.assign(AI,{buka:true,teks:"",hasil:[],jawab:"",status:"",loading:false,riwayat:[]});rAI()},
  aiSuara(){AI.bicara=!AI.bicara;try{localStorage.setItem("kas_ai_bicara",AI.bicara?"1":"0")}catch(e){}if(!AI.bicara){try{speechSynthesis.cancel()}catch(e){}}rAI()},
  aiTutup(){aiMikStop();AI.buka=false;rAI()},
  aiBatal(){AI.hasil=[];AI.jawab="";AI.teks="";AI.status="";rAI()},
  aiKirim(){const i=document.getElementById("ai-in");aiProses(i?i.value:AI.teks)},
  aiContoh(el){aiProses(el.dataset.v)},
+ aiTanya(el){A.aiBuka();aiProses(el.dataset.v)},
+ aiPakai(){AI.pakai=!AI.pakai;try{localStorage.setItem("kas_ai_pakai",AI.pakai?"1":"0")}catch(e){}rAI()},
  aiHapus(el){aiSync();AI.hasil.splice(+el.dataset.v,1);rAI()},
  aiMik(){
   if(!SR)return info("Suara belum didukung di browser ini. Ketik saja ya.");
