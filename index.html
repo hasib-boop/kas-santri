@@ -879,7 +879,7 @@ function vDataSantri(){
   ${o?`<input id="sdq" type="search" placeholder="Cari nama, NIM, email, atau WA" value="${esc(S.sdq||"")}" autocomplete="off"><p class="m" id="sd-c" style="margin:8px 2px">Menampilkan ${r.n} dari ${r.total} santri</p><div id="sd-list">${r.html}</div>`:""}</div>`}
 document.addEventListener("input",e=>{if(e.target.id!=="sdq")return;S.sdq=e.target.value;const r=sdRows(),l=$("#sd-list"),c=$("#sd-c");if(l)l.innerHTML=r.html;if(c)c.textContent="Menampilkan "+r.n+" dari "+r.total+" santri"});
 /*LANJUT-START*/
-const IURAN_BAWAAN=a=>0;const ANGKATAN=[2023,2024,2025,2026];
+const IURAN_BAWAAN=a=>0;const ANGKATAN=(()=>{const y=new Date().getFullYear();return Array.from({length:8},(_,i)=>y+1-i)})();
 const nom=v=>{const n=Math.round(Number(v));return Number.isFinite(n)&&n>0&&n<=1e9?n:0};
 /* Ambil semua baris walau server membatasi jumlah per permintaan */
 async function semua(mk){let h=[],a=0,tot=null;for(let n=0;n<40;n++){const r=await mk(a,a+999);if(r.error)return r;const d=r.data||[];h=h.concat(d);if(tot===null)tot=r.count==null?d.length:r.count;a+=d.length;if(!d.length||h.length>=tot)break}return{data:h,error:null}}

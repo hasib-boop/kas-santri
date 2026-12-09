@@ -1,0 +1,28 @@
+# Backup mingguan database Supabase (skema + data schema public), disimpan 90 hari
+# sebagai Artifact di tab Actions. Tidak dimasukkan ke git agar data santri tidak
+# ikut ke riwayat kode.
+# Butuh secret: SUPABASE_DB_URL  (Supabase > Connect > Session pooler > URI, isi password DB)
+name: Backup Supabase
+on:
+  schedule:
+    - cron: "30 19 * * 0"   # Senin 02:30 WIB
+  workflow_dispatch:
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Dump skema dan data
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          mkdir out
+          supabase db dump --db-url "$DB_URL" -f out/skema.sql
+          supabase db dump --db-url "$DB_URL" --data-only -f out/data.sql
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backup-supabase-${{ github.run_number }}
+          path: out
+          retention-days: 90
