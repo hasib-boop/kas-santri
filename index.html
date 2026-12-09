@@ -529,7 +529,7 @@ const sb=supabase.createClient(SB_URL,SB_KEY,{global:{fetch:sbFetch}});
 const PROFIL={nama:"Pondok Pesantren Mahasiswa UNU Yogyakarta",singkat:"UNU",logo:"data:image/png;base64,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"};
 const OTP_PANJANG=6;
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const rp=n=>"Rp"+Number(n||0).toLocaleString("id-ID"),BLN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+const rp=n=>"Rp "+Number(n||0).toLocaleString("id-ID"),BLN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
 const BLNF=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 const ym=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-01",bl=b=>BLN[+b.slice(5,7)-1]+" "+b.slice(2,4),blf=b=>BLNF[+b.slice(5,7)-1]+" "+b.slice(0,4);
 const bulan6=()=>{const n=new Date();return[...Array(6)].map((_,i)=>ym(new Date(n.getFullYear(),n.getMonth()-5+i,1)))};
@@ -577,7 +577,7 @@ async function load(){
       sb.from("tarif_angkatan").select("*")]);
     if(!S.u||S.u.id!==uid)return;
     if(me.error||ro.error||iu.error||bu.error||ke.error){const e=me.error||ro.error||iu.error||bu.error||ke.error;S.errTxt=isNet(e)?"Koneksi lambat atau terputus.":String(e.message||"")+(e.code?" ("+e.code+")":"");info("Gagal memuat data. "+(isNet(e)?"Periksa koneksi internet.":"Coba lagi."));if(!S.dimuat){S.gagal=true;render()}return}
-    Object.assign(S,{me:me.data,st:st.data||{},iuran:iu.data||[],bukti:bu.data||[],keluar:ke.data||[],dana:da.data,roster:ro.data||[],tarif:tf.data||[]});
+    Object.assign(S,{me:me.data,st:st.data||{},iuran:iu.data||[],bukti:bu.data||[],keluar:ke.data||[],dana:da.data,roster:ro.data||[],tarif:tf.data||[]});try{const tg=await semua((a,b)=>sb.from("tagihan_status").select("*",{count:"exact"}).order("bulan",{ascending:false}).order("id").range(a,b));S.tagihan=tg.error?null:(tg.data||[])}catch(e){S.tagihan=null}
     S.dimuat=true;S.gagal=false;S.lama=false;clearTimeout(S.tLama);
     try{localStorage.setItem("kas_c_"+uid,JSON.stringify({me:S.me,st:S.st,iuran:S.iuran,bukti:S.bukti,keluar:S.keluar,dana:S.dana,roster:S.roster,_t:Date.now()}))}catch(e){}
     await Promise.race([pm,new Promise(r=>setTimeout(r,3000))]);
@@ -717,7 +717,7 @@ ${kotakOtp()}<p id="hit" class="m" style="margin:8px 0 0"></p><button id="ulang"
     <div class="sheet">
       ${m?"":`<label>Nama lengkap *<input id="nm" autocomplete="name" placeholder="Nama sesuai SIAKAD"></label>
       <label>NIM *<input id="ni" inputmode="numeric" placeholder="Nomor Induk Mahasiswa"></label>
-      <label>Angkatan *<input id="ak" type="number" inputmode="numeric" min="2000" max="2100" placeholder="Contoh: 2024"></label>
+      <label>Angkatan *<select id="ak"><option value="">Pilih angkatan</option>${ANGKATAN.map(a=>`<option>${a}</option>`).join("")}</select></label>
       <label>Nomor WhatsApp Aktif *<input id="wa" type="tel" inputmode="tel" autocomplete="tel" required placeholder="Wajib diisi, contoh: 081234567890"></label>`}
       <label>${m?"NIM atau email kampus":"Email kampus *"}<input id="id" autocomplete="username" placeholder="${m?"NIM":"nama@student.unu-jogja.ac.id"}"></label>
       <label>Sandi${m?"":" * (minimal 8 karakter)"}${pwBox("pw",m?"current-password":"new-password")}</label>
@@ -730,22 +730,27 @@ ${kotakOtp()}<p id="hit" class="m" style="margin:8px 0 0"></p><button id="ulang"
   </div>`;
 }
 
-function status(email,b){return S.iuran.find(x=>x.email===email&&x.bulan===b)?.status}
+const tgR=(e,b)=>S.tagihan&&S.tagihan.find(x=>x.bulan===b&&x.email===String(e).toLowerCase());
+const sisaB=(r,b)=>{const t=tgR(r.email,b);return t?t.sisa:iurR(r)};
+const jmlSisa=(r,bs)=>bs.reduce((a,b)=>a+sisaB(r,b),0);
+const sebagianB=(e,b)=>{const t=tgR(e,b);return !!(t&&t.status==="sebagian")};
+function status(email,b){const t=tgR(email,b);if(t)return t.status==="lunas"?"lunas":t.menunggu>0?"menunggu":undefined;return S.iuran.find(x=>x.email===email&&x.bulan===b)?.status}
 
 /* 1. BERANDA SANTRI */
 function vTagihan(){
   const me=S.me,bs=bulan6(),aktif=bs.filter(b=>b>=me.mulai),belum=aktif.filter(b=>!status(me.email,b)),iur=iurR(me);
-  const total=[...S.pilih].length*iur,d=S.dana||{};
+  const total=jmlSisa(me,[...S.pilih]),d=S.dana||{};
   return topHeader("Saldo kas pondok saat ini",rp(d.saldo),rp(d.masuk_bulan_ini),rp(d.keluar_bulan_ini))+
   `<div class="bill-banner">
-    <div><span class="m">Tagihan Iuran Anda (${rp(iur)}/bln)</span><b>${belum.length?rp(belum.length*iur)+" ("+belum.length+" bulan)":"Lunas Semua"}</b></div>
+    <div><span class="m">Tagihan Iuran Anda (${rp(iur)}/bln)</span><b>${belum.length?rp(jmlSisa(me,belum))+" ("+belum.length+" bulan)":"Lunas Semua"}</b></div>
     ${belum.length?pill("d","Belum Lunas"):pill("ok","Aman")}
   </div>
   <div class="sec-head"><h2>Status Iuran</h2><span class="pill-link">6 Bulan</span></div>
-  <div class="k ch">${bs.map(b=>{const s=status(me.email,b);return `<div style="min-width:30%"><b>${bl(b)}</b><br>${b<me.mulai?pill("ok","–"):s==="lunas"?pill("ok","Lunas"):s==="menunggu"?pill("w","Menunggu"):pill("d","Belum")}</div>`}).join("")}</div>
+  <div class="k ch">${bs.map(b=>{const s=status(me.email,b);return `<div style="min-width:30%"><b>${bl(b)}</b><br>${b<me.mulai?pill("ok","–"):s==="lunas"?pill("ok","Lunas"):s==="menunggu"?pill("w","Menunggu"):sebagianB(me.email,b)?pill("w","Sebagian"):pill("d","Belum")}</div>`}).join("")}</div>
   <div id="sec-bayar" class="sec-head"><h2>Unggah Bukti Bayar</h2></div>
   <div class="k">${belum.length?`<p class="m">Pilih bulan yang dibayar</p><div class="ch">${belum.map(b=>`<button data-a="pilih" data-v="${b}" class="${S.pilih.has(b)?"on":""}">${S.pilih.has(b)?"✓ ":""}${bl(b)}</button>`).join("")}</div>
   <p style="margin-top:12px"><b>Total ${rp(total)}</b></p>
+  <label>Nominal yang dibayar (kosongkan untuk melunasi pilihan)<input id="jm" type="text" inputmode="numeric" placeholder="Contoh: 100000"></label>
   <label>Metode<select id="mt"><option>Transfer bank</option><option>Tunai</option><option>E-wallet</option></select></label>
   <label>Foto bukti<input id="fl" type="file" accept="image/*"></label>
   <label>Catatan (opsional)<input id="ct" placeholder="Contoh: transfer a.n. ..."></label>
@@ -829,7 +834,7 @@ function vVerif(){
   `<div class="sec-head"><h2>Antrean Verifikasi</h2><span class="pill-link">${m.length} menunggu</span></div>`+
   (m.map(x=>`<div class="k"><div class="row"><div class="tx-left"><div class="tx-ic">↙</div><div><div class="tx-title">${esc(nama(x.email))}</div><span class="m">${x.bulan.map(bl).join(", ")} · ${esc(x.metode)}</span></div></div><b>${rp(x.jumlah)}</b></div>
   ${x.catatan?`<p class="m" style="margin-top:8px">Catatan: ${esc(x.catatan)}</p>`:""}
-  <div style="margin-top:10px">${x.file_path?`<button class="b s g" data-a="lihat" data-v="${esc(x.file_path)}">Lihat Foto</button>`:""}<button class="b s" data-a="terima" data-v="${x.id}" ${S.busy?"disabled":""}>Terima & Terbitkan Nota</button><button class="b s g" data-a="tolak" data-v="${x.id}" ${S.busy?"disabled":""}>Tolak</button></div></div>`).join("")||`<div class="k"><p class="m">Tidak ada bukti menunggu verifikasi.</p></div>`);
+  <div style="margin-top:10px">${x.file_path?`<button class="b s g" data-a="lihat" data-v="${esc(x.file_path)}">Lihat Foto</button>`:""}<input class="jmT" data-v="${x.id}" inputmode="numeric" placeholder="Nominal diterima (kosong = sesuai pengajuan)" style="width:100%;margin-bottom:8px"><button class="b s" data-a="terima" data-v="${x.id}" ${S.busy?"disabled":""}>Terima & Terbitkan Nota</button><button class="b s g" data-a="tolak" data-v="${x.id}" ${S.busy?"disabled":""}>Tolak</button></div></div>`).join("")||`<div class="k"><p class="m">Tidak ada bukti menunggu verifikasi.</p></div>`);
 }
 
 function vStatus(){
@@ -874,7 +879,7 @@ function vDataSantri(){
   ${o?`<input id="sdq" type="search" placeholder="Cari nama, NIM, email, atau WA" value="${esc(S.sdq||"")}" autocomplete="off"><p class="m" id="sd-c" style="margin:8px 2px">Menampilkan ${r.n} dari ${r.total} santri</p><div id="sd-list">${r.html}</div>`:""}</div>`}
 document.addEventListener("input",e=>{if(e.target.id!=="sdq")return;S.sdq=e.target.value;const r=sdRows(),l=$("#sd-list"),c=$("#sd-c");if(l)l.innerHTML=r.html;if(c)c.textContent="Menampilkan "+r.n+" dari "+r.total+" santri"});
 /*LANJUT-START*/
-const IURAN_BAWAAN=a=>a>=2022&&a<=2024?150000:a>=2025&&a<=2026?200000:0;
+const IURAN_BAWAAN=a=>0;const ANGKATAN=[2023,2024,2025,2026];
 const nom=v=>{const n=Math.round(Number(v));return Number.isFinite(n)&&n>0&&n<=1e9?n:0};
 /* Ambil semua baris walau server membatasi jumlah per permintaan */
 async function semua(mk){let h=[],a=0,tot=null;for(let n=0;n<40;n++){const r=await mk(a,a+999);if(r.error)return r;const d=r.data||[];h=h.concat(d);if(tot===null)tot=r.count==null?d.length:r.count;a+=d.length;if(!d.length||h.length>=tot)break}return{data:h,error:null}}
@@ -909,13 +914,14 @@ function autoTagih(){
   info("Tagih otomatis: mengirim pengingat...");kirimPesan(null,true)}
 /*LANJUT-END*/
 function iurR(r){const a=+(r&&r.angkatan),t=(S.tarif||[]).find(x=>+x.angkatan===a);return t?+t.nominal:(IURAN_BAWAAN(a)||S.st.iuran||0)}
-function vTarif(){const a=[...new Set([...S.roster.map(r=>r.angkatan),...(S.tarif||[]).map(t=>t.angkatan)].filter(Boolean).map(Number))].sort((x,y)=>y-x);return `<div class="k"><h2>Iuran per Angkatan</h2><p class="m">Nominal iuran bulanan otomatis mengikuti angkatan santri. Standar: angkatan 2022–2024 Rp150.000 dan 2025–2026 Rp200.000. Angkatan di luar itu memakai iuran umum.</p>${a.length?a.map(k=>{const t=(S.tarif||[]).find(x=>+x.angkatan===k);return `<label>Angkatan ${k} (Rp/bulan)<input class="tf" type="number" min="0" data-ak="${k}" value="${t?t.nominal:""}" placeholder="${IURAN_BAWAAN(k)||S.st.iuran||0}"></label>`}).join(""):`<p class="m">Belum ada data angkatan santri.</p>`}${a.length?`<button class="b g" data-a="tarifStandar">Isi tarif standar</button><button class="b" data-a="simpanTarif">Simpan Tarif Angkatan</button>`:""}</div>`}
+function vLapAk(){if(!S.tagihan)return"";const ak=[...new Set(S.tagihan.map(t=>t.angkatan).filter(Boolean))].sort(),f=S.fAk||"",now=ym(new Date()),L=S.tagihan.filter(t=>t.bulan<=now&&(!f||String(t.angkatan)===f)),sm=k=>L.reduce((a,t)=>a+(t[k]||0),0),m={};L.filter(t=>t.sisa>0).forEach(t=>{const o=m[t.email]||(m[t.email]={n:0,s:0});o.n++;o.s+=t.sisa});const nm=e=>esc((S.roster.find(r=>r.email===e)||{}).nama||e),rows=Object.entries(m).sort((x,y)=>y[1].s-x[1].s);return `<div class="k"><h2>Laporan per Angkatan</h2><div class="ch"><button data-a="fAk" data-v="" class="${f?"":"on"}">Semua</button>${ak.map(a=>`<button data-a="fAk" data-v="${a}" class="${f===String(a)?"on":""}">${a}</button>`).join("")}</div><div class="row"><span>Total tagihan</span><b>${rp(sm("nominal"))}</b></div><div class="row"><span>Terbayar</span><b>${rp(sm("terbayar"))}</b></div><div class="row"><span>Tunggakan</span><b>${rp(sm("sisa"))}</b></div><p class="m">${rows.length?"Santri yang menunggak ("+rows.length+"):":"Tidak ada tunggakan."}</p>${rows.map(([e,o])=>`<div class="row"><span>${nm(e)} · ${o.n} bln</span><b>${rp(o.s)}</b></div>`).join("")}</div>`}
+function vTarif(){const a=[...new Set([...ANGKATAN,...S.roster.map(r=>r.angkatan),...(S.tarif||[]).map(t=>t.angkatan)].filter(Boolean).map(Number))].sort((x,y)=>y-x);return `<div class="k"><h2>Iuran per Angkatan</h2><p class="m">Nominal iuran bulanan mengikuti angkatan santri dan disimpan di database. Tagihan yang sudah dibuat tidak berubah bila tarif diganti. Angkatan tanpa tarif memakai iuran umum.</p>${a.length?a.map(k=>{const t=(S.tarif||[]).find(x=>+x.angkatan===k);return `<label>Angkatan ${k} (Rp/bulan)<input class="tf" type="number" min="0" data-ak="${k}" value="${t?t.nominal:""}" placeholder="${IURAN_BAWAAN(k)||S.st.iuran||0}"></label>`}).join(""):`<p class="m">Belum ada data angkatan santri.</p>`}${a.length?`<button class="b" data-a="simpanTarif">Simpan Tarif Angkatan</button><button class="b g" data-a="buatTagihan" ${S.busy?"disabled":""}>Buat tagihan bulan ini</button>`:""}</div>${vLapAk()}`}
 function vSantri(){
   const e=S.roster.find(r=>r.email===S.edit)||{};
   const pn=S.roster.filter(r=>r.menunggu),pend=pn.length?`<div class="k"><h2>Pendaftar Baru (${pn.length})</h2>${pn.map(r=>`<div class="row"><div><b>${esc(r.nama)}</b><br><span class="m">${esc(r.email)} · NIM ${esc(r.nim||"-")} · Angkatan ${esc(r.angkatan||"-")} · WA ${esc(r.wa||"-")}</span></div><div><button class="b s" data-a="setujui" data-v="${esc(r.email)}">Setujui</button><button class="b s g" data-a="abaikan" data-v="${esc(r.email)}">Abaikan</button></div></div>`).join("")}</div>`:"";
   return `<h1>Daftar Santri</h1>${pend}${vDataSantri()}<div class="k" id="sform"><h2>${S.edit?"Edit santri":"Tambah santri"}</h2>
   <label>Email kampus<input id="se" value="${esc(e.email||"")}" ${S.edit?"readonly":""}></label><label>Nama<input id="sn" value="${esc(e.nama||"")}"></label>
-  <label>NIM<input id="si" inputmode="numeric" value="${esc(e.nim||"")}"></label><label>Angkatan *<input id="sk" type="number" inputmode="numeric" min="2000" max="2100" value="${esc(e.angkatan||"")}" placeholder="Contoh: 2024"></label><label>Nomor WhatsApp Aktif *<input id="sw" type="tel" inputmode="tel" value="${esc(e.wa||"")}" placeholder="Contoh: 081234567890"></label>
+  <label>NIM<input id="si" inputmode="numeric" value="${esc(e.nim||"")}"></label><label>Angkatan *<select id="sk"><option value="">Pilih angkatan</option>${[...new Set([...ANGKATAN,+e.angkatan||0].filter(Boolean))].sort().map(a=>`<option ${+e.angkatan===a?"selected":""}>${a}</option>`).join("")}</select></label><label>Nomor WhatsApp Aktif *<input id="sw" type="tel" inputmode="tel" value="${esc(e.wa||"")}" placeholder="Contoh: 081234567890"></label>
   <label>Mulai ditagih<input id="sm" type="month" value="${(e.mulai||ym(new Date())).slice(0,7)}"></label>
   <label>Peran<select id="sr"><option value="santri" ${e.role!=="bendahara"?"selected":""}>Santri</option><option value="bendahara" ${e.role==="bendahara"?"selected":""}>Bendahara</option></select></label>
   <label><input id="sa" type="checkbox" ${e.aktif===false?"":"checked"}>Aktif</label><button class="b" data-a="simpanS">Simpan Data Santri</button>${S.edit?`<button class="b g" data-a="batal">Batal edit</button>`:""}</div>
@@ -927,7 +933,7 @@ function tunggak(r){const now=ym(new Date()),lewat=new Date().getDate()>=(S.st.j
 function pesanTagih(r,bs){
   const t=S.st.tpl_tagih||"Assalamualaikum {nama}. Iuran {bulan} sebesar {nominal} belum tercatat. Mohon bayar paling lambat {jatuh_tempo}, lalu unggah bukti di {tautan}.";
   const n=new Date(),jt=new Date(n.getFullYear(),n.getMonth(),S.st.jatuh_tempo_hari||20);
-  const m={nama:r.nama,bulan:bs.map(blf).join(" & "),nominal:rp(bs.length*iurR(r)),jatuh_tempo:n>jt?"pekan ini":jt.getDate()+" "+BLN[jt.getMonth()]+" "+jt.getFullYear(),tautan:location.origin};
+  const m={nama:r.nama,bulan:bs.map(blf).join(" & "),nominal:rp(jmlSisa(r,bs)),jatuh_tempo:n>jt?"pekan ini":jt.getDate()+" "+BLN[jt.getMonth()]+" "+jt.getFullYear(),tautan:location.origin};
   return t.replace(/\{(\w+)\}/g,(x,k)=>m[k]??x)}
 function pesanTagihMassal(){
   const n=new Date();
@@ -953,7 +959,7 @@ function bagPengingat(){
         <b>Antrean Kirim WhatsApp (${idx+1} / ${waList.length})</b>
         <button class="pill-link" data-a="tutupAntreWa">Selesai</button>
       </div>
-      <p class="m" style="margin-top:6px">Tujuan berikutnya: <b>${esc(curR.nama)}</b> (${esc(curR.wa)}) · Tunggakan ${rp(curBs.length*iurR(curR))}</p>
+      <p class="m" style="margin-top:6px">Tujuan berikutnya: <b>${esc(curR.nama)}</b> (${esc(curR.wa)}) · Tunggakan ${rp(jmlSisa(curR,curBs))}</p>
       <a class="b" target="_blank" rel="noopener" data-a="lanjutAntreWa" href="https://wa.me/${w}?text=${encodeURIComponent(pesanTagih(curR,curBs))}">Kirim ke ${esc(curR.nama)} & Lanjut (${sisa} tersisa)</a>
     </div>`;
   }
@@ -977,7 +983,7 @@ function bagPengingat(){
   ${skripUrl()?(SKRIP_URL?"":`<p class="m" style="margin:-4px 4px 12px"><a href="#" data-a="skripUbah" onclick="return false">Ubah alamat skrip</a></p>`):`<div class="k wn-box"><b>Alamat skrip</b><p class="m" style="margin:4px 0 8px">Tempel alamat Web app Apps Script (berakhiran /exec) supaya tombol kirim bisa bekerja.</p><input id="skrip-u" type="url" placeholder="https://script.google.com/macros/s/…/exec"><button class="b s" data-a="skripSimpan">Simpan alamat</button></div>`}
   ${antreBox}
   <div class="sec-head"><h2>Rincian Per Santri</h2><span class="pill-link">${rs.length} santri</span></div>`+
-  (rs.map(([r,bs])=>{const w=nomorWa(r.wa);return `<div class="k"><b>${esc(r.nama)}</b><p class="m">Belum bayar: ${bs.map(bl).join(", ")} · ${rp(bs.length*iurR(r))}</p>
+  (rs.map(([r,bs])=>{const w=nomorWa(r.wa);return `<div class="k"><b>${esc(r.nama)}</b><p class="m">Belum bayar: ${bs.map(bl).join(", ")} · ${rp(jmlSisa(r,bs))}</p>
   <button class="b s" data-a="kirimSatu" data-v="${esc(r.email)}" ${S.busy?"disabled":""}>Kirim sekarang</button>${w?`<a class="b s g" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(pesanTagih(r,bs))}">Buka WA</a>`:`<p class="m">Nomor WA belum diisi di tab Santri.</p>`}<button class="b s g" data-a="salin" data-v="${esc(r.email)}">Salin pesan</button></div>`}).join("")||`<div class="k"><p>Semua santri sudah membayar. Alhamdulillah.</p></div>`);
 }
 
@@ -1152,7 +1158,7 @@ const A={
     try{if(mt)$("#mt").value=mt;if(ct)$("#ct").value=ct;if(f){const dt=new DataTransfer();dt.items.add(f);$("#fl").files=dt.files}}catch(e){}},
   async kirim(){
     if(S.busy)return;
-    const f=$("#fl").files[0],bulan=[...S.pilih].sort(),metode=$("#mt").value,catatan=$("#ct").value||null;
+    const f=$("#fl").files[0],bulan=[...S.pilih].sort(),metode=$("#mt").value,catatan=$("#ct").value||null,jmR=($("#jm")?.value||"").replace(/[^0-9]/g,""),pj=jmR?+jmR:null;
     if(!bulan.length)return info("Pilih bulan yang dibayar.");
     if(!f)return info("Pilih foto bukti dulu.");
     S.busy=true;render();
@@ -1161,7 +1167,7 @@ const A={
       const path=S.me.email.toLowerCase()+"/"+Date.now()+".jpg";
       const up=await sb.storage.from("bukti").upload(path,blob,{contentType:"image/jpeg"});
       if(up.error)throw new Error("Gagal unggah: "+up.error.message);
-      const{error}=await sb.rpc("kirim_bukti",{p_bulan:bulan,p_metode:metode,p_catatan:catatan,p_file:path});
+      const{error}=await sb.rpc("kirim_bukti",{p_bulan:bulan,p_metode:metode,p_catatan:catatan,p_file:path,p_jumlah:pj});
       if(error)throw new Error(error.message);
       S.pilih.clear();S.tab="riwayat";info("Bukti terkirim. Menunggu verifikasi.");await load();
     }catch(e){info(e.message)}finally{S.busy=false;render()}
@@ -1175,12 +1181,14 @@ const A={
   },
   async lihat(el){const w=window.open("","_blank");const{data}=await sb.storage.from("bukti").createSignedUrl(el.dataset.v,300);
     if(data){if(w){w.opener=null;w.location.href=data.signedUrl}else window.open(data.signedUrl,"_blank")}else{if(w)w.close();info("Foto tidak bisa dibuka.")}},
+  fAk(el){S.fAk=el.dataset.v||"";render()},
+  async buatTagihan(){if(S.busy)return;S.busy=true;render();try{const{data,error}=await sb.rpc("buat_tagihan",{p_bulan:null});if(error)throw new Error(error.message);const d=data||{},ta=d.tanpa_angkatan||[],tt=d.tanpa_tarif||[];info("Tagihan "+blf(d.bulan)+": "+d.dibuat+" baru, "+d.sudah_ada+" sudah ada."+(ta.length?" Tanpa angkatan: "+ta.join(", ")+".":"")+(tt.length?" Tanpa tarif: "+tt.join(", ")+".":""));await load()}catch(e){info(e.message)}finally{S.busy=false;render()}},
   async terima(el){
     if(S.busy)return;
     const id=el.dataset.v;
     S.busy=true;render();
     try{
-      const{error}=await sb.rpc("terima_bukti",{p_id:id});
+      const iv=(document.querySelector('.jmT[data-v="'+id+'"]')?.value||"").replace(/[^0-9]/g,"");const{error}=await sb.rpc("terima_bukti",iv?{p_id:id,p_jumlah:+iv}:{p_id:id});
       if(error)throw new Error(error.message);
       S.verifBaru=id;
       info("Diterima. Nota lunas siap dikirim ke santri.");
