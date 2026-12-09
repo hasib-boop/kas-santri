@@ -261,6 +261,7 @@ nav.p7 button{font-size:10px}
 .aih0 .aiav{width:48px;height:48px;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 0 10px rgba(60,220,190,.5))}
 .aifab{background:linear-gradient(135deg,#0f1d09,#27510f);color:#d6ff6a;border:1px solid rgba(182,240,52,.5);padding:0 20px 0 6px;height:56px}.aifab .ailogo{width:44px;height:44px;flex:none}
 .ai-bot::before{content:none}
+.tg-alert{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0;padding:14px 16px;border-radius:18px;border:1px solid rgba(255,107,87,.55);background:rgba(255,107,87,.13)}.tg-alert>div{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 200px}
 /* ===== Perbaikan dock, banner login, animasi, footer ===== */
 nav[hidden]{display:none!important}
 .auth-hero{box-shadow:0 16px 34px rgba(182,240,52,.14)}
@@ -737,10 +738,11 @@ const sebagianB=(e,b)=>{const t=tgR(e,b);return !!(t&&t.status==="sebagian")};
 function status(email,b){const t=tgR(email,b);if(t)return t.status==="lunas"?"lunas":t.menunggu>0?"menunggu":undefined;return S.iuran.find(x=>x.email===email&&x.bulan===b)?.status}
 
 /* 1. BERANDA SANTRI */
+function tgAlert(me){const t=tunggak(me);if(!t.length)return "";return `<div class="tg-alert" role="alert"><div><b>⚠️ Tunggakan ${t.length} bulan</b><span class="m">${t.map(bl).join(", ")} · total ${rp(jmlSisa(me,t))}. Mohon segera dibayar.</span></div><button class="b s" data-a="keBayar">Bayar sekarang</button></div>`}
 function vTagihan(){
   const me=S.me,bs=bulan6(),aktif=bs.filter(b=>b>=me.mulai),belum=aktif.filter(b=>!status(me.email,b)),iur=iurR(me);
   const total=jmlSisa(me,[...S.pilih]),d=S.dana||{};
-  return topHeader("Saldo kas pondok saat ini",rp(d.saldo),rp(d.masuk_bulan_ini),rp(d.keluar_bulan_ini))+
+  return topHeader("Saldo kas pondok saat ini",rp(d.saldo),rp(d.masuk_bulan_ini),rp(d.keluar_bulan_ini))+tgAlert(me)+
   `<div class="bill-banner">
     <div><span class="m">Tagihan Iuran Anda (${rp(iur)}/bln)</span><b>${belum.length?rp(jmlSisa(me,belum))+" ("+belum.length+" bulan)":"Lunas Semua"}</b></div>
     ${belum.length?pill("d","Belum Lunas"):pill("ok","Aman")}
@@ -1184,6 +1186,7 @@ const A={
   async lihat(el){const w=window.open("","_blank");const{data}=await sb.storage.from("bukti").createSignedUrl(el.dataset.v,300);
     if(data){if(w){w.opener=null;w.location.href=data.signedUrl}else window.open(data.signedUrl,"_blank")}else{if(w)w.close();info("Foto tidak bisa dibuka.")}},
   fAk(el){S.fAk=el.dataset.v||"";render()},
+  keBayar(){tunggak(S.me).forEach(b=>S.pilih.add(b));render();setTimeout(()=>{const e=document.getElementById("sec-bayar");if(e)e.scrollIntoView({behavior:"smooth",block:"start"})},50)},
   async ekspor(){if(S.busy)return;S.busy=true;render();try{await muatXlsx();
    const wb=XLSX.utils.book_new(),add=(n,rows)=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows.length?rows:[{Info:"Belum ada data"}]),n);
    add("Santri",S.roster.map(r=>({Nama:r.nama,NIM:r.nim||"",Angkatan:r.angkatan||"",Email:r.email,WhatsApp:r.wa||"",Mulai:r.mulai||"",Peran:r.role,Aktif:r.aktif?"Ya":"Tidak"})));
