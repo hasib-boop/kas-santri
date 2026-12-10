@@ -1179,7 +1179,7 @@ const A={
   async simpanProfilSantri(){
     const wa=nomorWa($("#p-wa").value.trim());
     if(!wa)return info("Wajib mengisi Nomor WhatsApp aktif (minimal 10 digit).");
-    const{error}=await sb.from("roster").update({wa}).eq("email",S.me.email);
+    const{error}=await sb.rpc("ubah_wa_saya",{p_wa:wa});
     if(error)return info("Gagal menyimpan: "+error.message);
     info("Data diri berhasil diperbarui.");load();
   },
@@ -1363,7 +1363,7 @@ Object.assign(A,{
  async pfSimpan(el){const k=el.dataset.v,v=$("#pf-v").value.trim();
   if(k==="nama"){const d=PD();d.pf.nama=v;d.pf._t=Date.now();PS(d);sheetTutup();info("Nama tersimpan.");render();return}
   const wa=nomorWa(v);if(!wa)return info("Nomor WhatsApp tidak valid (minimal 10 digit).");
-  const{error}=await sb.from("roster").update({wa}).eq("email",S.me.email);if(error)return info("Gagal menyimpan: "+error.message);
+  const{error}=await sb.rpc("ubah_wa_saya",{p_wa:wa});if(error)return info("Gagal menyimpan: "+error.message);
   sheetTutup();info("Nomor WhatsApp tersimpan.");load()}
 });
 
@@ -1633,7 +1633,7 @@ const AS=(()=>{
   if(items.length)return{tx:items,jawab:""};const j=tanya(raw,d);return{tx:[],jawab:j||""}}
  return{pahami,jumlah,tanya,norm}})();
 
-const AI={pakai:(()=>{try{return localStorage.getItem("kas_ai_pakai")!=="0"}catch(e){return true}})(),loading:false,riwayat:[],buka:false,teks:"",hasil:[],jawab:"",status:"",dengar:false,rec:null,viaMik:false,bicara:(()=>{try{return localStorage.getItem("kas_ai_bicara")!=="0"}catch(e){return true}})()},DALAM_APP=/FBAN|FBAV|Instagram|Line\/|TikTok|musical_ly|MicroMessenger|WhatsApp|Snapchat|; wv\)/i.test(navigator.userAgent),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const AI={pakai:(()=>{try{return localStorage.getItem("kas_ai_pakai")==="1"}catch(e){return false}})(),loading:false,riwayat:[],buka:false,teks:"",hasil:[],jawab:"",status:"",dengar:false,rec:null,viaMik:false,bicara:(()=>{try{return localStorage.getItem("kas_ai_bicara")!=="0"}catch(e){return true}})()},DALAM_APP=/FBAN|FBAV|Instagram|Line\/|TikTok|musical_ly|MicroMessenger|WhatsApp|Snapchat|; wv\)/i.test(navigator.userAgent),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const AI_CONTOH=["makan siang 25 ribu pakai tunai","kemarin dapat kiriman 1,5 juta ke bank","pindah 100 ribu dari bank ke tunai","saldo saya berapa?","bulan ini paling boros di mana?","kasih saran biar lebih hemat","ringkas pengeluaranku bulan ini"];
 const MIK=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg>`;
 const aiOpt=(a,v)=>a.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("");
