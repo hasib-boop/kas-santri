@@ -3,16 +3,18 @@
 const SB_URL = "https://iirssutilikqhpxchqmx.supabase.co";
 const SB_KEY = "sb_publishable_WeIu3S-7KsTXabdw6DlnTw_45r1tm8a";
 const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
-const pakai = new Map(); // pembatas laju sederhana per pengguna
+const pakai = new Map(); // pembatas laju sederhana per pengguna (per instance)
 
 function bersih(x, k) {
+  if (!x || typeof x !== "object") return null;            // [tambahan] abaikan item rusak
   const dompet = k.dompet || [], kat = k.kategori || [];
+  if (!dompet.length) return null;                          // [tambahan] tanpa dompet tidak bisa mencatat
   const j = ["keluar", "masuk", "pindah"].includes(x.j) ? x.j : "keluar";
   const d = dompet.includes(x.d) ? x.d : dompet[0];
   const o = { j, n: Math.round(+x.n) || 0, d, t: /^\d{4}-\d{2}-\d{2}$/.test(x.t) ? x.t : k.hari, c: String(x.c || "").slice(0, 80) };
   if (j === "pindah") { o.ke = dompet.includes(x.ke) && x.ke !== d ? x.ke : dompet.find(w => w !== d) || d; o.k = "Pindah saldo"; o.c = ""; }
-  else o.k = kat.includes(x.k) ? x.k : (j === "masuk" ? "Lainnya" : (kat.includes("Lainnya") ? "Lainnya" : kat[kat.length - 1]));
-  return o.n > 0 ? o : null;
+  else o.k = kat.includes(x.k) ? x.k : (j === "masuk" ? "Lainnya" : (kat.includes("Lainnya") ? "Lainnya" : (kat[kat.length - 1] || "Lainnya")));
+  return o.n > 0 && o.n <= 10000000000 ? o : null;          // [tambahan] batas atas Rp 10 miliar
 }
 
 module.exports = async (req, res) => {
@@ -29,8 +31,13 @@ module.exports = async (req, res) => {
     const now = Date.now(), arr = (pakai.get(uid) || []).filter(t => now - t < 60000);
     if (arr.length >= 15) return res.status(429).json({ error: "Terlalu cepat. Coba lagi sebentar." });
     arr.push(now); pakai.set(uid, arr);
+    // [tambahan] bersihkan data pengguna lama agar Map tidak membesar terus
+    if (pakai.size > 500) for (const [id, a] of pakai) if (!a.some(t => now - t < 60000)) pakai.delete(id);
 
     const k = b.konteks || {};
+    // [tambahan] batasi ukuran konteks dari klien (hemat token)
+    if (JSON.stringify(k).length > 8000) return res.status(413).json({ error: "Data terlalu besar." });
+
     const sistem = `Kamu adalah Asisten AI di aplikasi Keuangan Santri UNU Yogyakarta, membantu mahasiswa/santri mencatat dan memahami keuangan pribadinya. Jawab singkat, ramah, bahasa Indonesia santai-sopan.
 Hari ini: ${k.hari}. Dompet: ${JSON.stringify(k.dompet)}. Kategori: ${JSON.stringify(k.kategori)}.
 Data pengguna (ringkasan): ${JSON.stringify({ saldo: k.saldo, bulan_ini: k.bulanIni, anggaran: k.anggaran, transaksi_terakhir: k.terakhir })}
