@@ -507,6 +507,26 @@ nav button{padding:4px 5px}
 .oto{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:13px;color:var(--mu)}.oto input{width:auto;margin-top:2px}
 .b.s,.ch button,.pill-link,.tl{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 .ic-btn{position:relative}.ic-btn::after{content:"";position:absolute;inset:-5px}
+
+/* ===== Hero hijau-lime ala Zeynx (terang & gelap) ===== */
+.hero{--hx:#0c1405;--hxm:#44591d;--hend:#a4cd14;position:relative;margin:-14px -16px 32px;padding:14px 16px 22px;background:linear-gradient(165deg,#d4f650 0%,#b9e02b 55%,#a4cd14 100%);color:var(--hx);border-radius:0 0 34px 34px;box-shadow:0 18px 36px rgba(150,200,20,.2)}
+:root[data-theme=light] .hero{--hend:#5f9f0a;background:linear-gradient(165deg,#c8f24c 0%,#8fd11c 55%,#5f9f0a 100%);box-shadow:0 16px 30px rgba(90,135,10,.38)}
+.hero::after{content:"";position:absolute;left:50%;bottom:-17px;width:66px;height:18px;transform:translateX(-50%);border-radius:0 0 22px 22px;background:var(--hend) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230c1405' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 9l5 5 5-5'/%3E%3C/svg%3E") no-repeat center 1px/14px}
+.hero .hd{margin:0 0 14px}
+.hero .m,.hero .hd .m{color:var(--hxm)}
+.hero h1{color:var(--hx)}
+.hero .mtag2{background:#10200a;color:#c4ee38;box-shadow:none}
+.hero .pill-link{background:#10200a;color:#c4ee38;box-shadow:none;border:0}
+.hero .hav{border-color:#10200a;background:#10200a;color:#c4ee38;box-shadow:0 4px 10px rgba(40,60,0,.3)}
+:root:root .hero .tot{background:rgba(255,255,255,.5);color:#0c1405;border-radius:26px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 10px 22px rgba(50,80,0,.2);--tx:#0c1405;--mu:#44591d}
+.hero .tot .bd-m{background:#10200a;color:#c4ee38;box-shadow:none}
+.hero .tot-b div{background:#10200a;color:#c4ee38;box-shadow:none}
+.hero .tot-b small{color:#9db98a;opacity:1}
+:root[data-theme=light] nav{--tx:#0c1405;--mu:#3f5a14;--ac:#0c1405;--pb:#b6e03a;--phi:rgba(255,255,255,.55);--plo:rgba(60,95,0,.3);background:linear-gradient(180deg,#c9f04e,#9fd220);border-top:0;border-radius:22px 22px 0 0;box-shadow:0 -8px 24px rgba(80,110,0,.3)}
+:root[data-theme=light] nav button.mid svg{background:radial-gradient(circle at 35% 30%,#bcd740,#6c8c10);color:#fff;width:42px;height:42px;padding:10px;margin-top:-18px;box-shadow:0 8px 18px rgba(30,50,0,.4)}
+:root:root .sbn button.on{background:linear-gradient(165deg,#d4f650,#a9d216);color:#0c1405;box-shadow:none}
+:root:root .sbc{background:linear-gradient(165deg,#d4f650,#a9d216);color:#0c1405;box-shadow:none}
+@media(min-width:900px){.hero{margin:0 0 20px;padding:20px 24px 24px;border-radius:32px}.hero::after{display:none}}
 </style></head>
 <body><button id="tmb" class="tmb" data-a="tema" aria-label="Ganti mode terang atau gelap"><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span></button><main id="app"><div class="k" style="margin-top:18vh;text-align:center"><div class="spn"></div><b id="lm">Memuat aplikasi...</b></div></main><footer class="ft">Dibuat oleh <b>Muh. Hasib</b></footer><nav id="nav" hidden></nav><div id="toast" role="status"></div>
 <button id="aifab" class="aifab" data-a="aiBuka" aria-label="Asisten AI" hidden><span class="ailogo"><img src="asisten-ai.webp" alt="" width="128" height="128" onerror="this.parentNode.classList.add('noimg');this.remove()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9zM19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z"/></svg></span><span>Tanya AI</span></button><div id="asisten" role="dialog" aria-modal="true" aria-label="Asisten catat" style="display:none"></div>
@@ -610,8 +630,8 @@ const modeTujuan=()=>S.sec==="pribadi"?modePondok():"Pribadi";
 function topHeader(title,amount,masukTxt,keluarTxt){
   const av=avatarIsi(),uname=S.me?.nama||PROFIL.nama,nick=String((S.pd||lokal()).pf.nama||"").trim();
   const tag="Mode "+(S.me?.role==="bendahara"?"Bendahara":"Santri"),nim=S.me?.nim?'<span class="m">NIM '+esc(S.me.nim)+'</span>':"";
-  return `<div class="hd"><div class="hdl"><button class="hav" data-a="fotoMenu" aria-label="Ubah foto profil">${av}</button><div style="min-width:0"><span class="m">${tglF(hari())}</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="mtag2">${tag}</span>${nim}</div><h1>${gr()}, ${esc(nick||uname)}</h1></div></div><div style="display:flex;gap:8px;align-items:center"><button class="pill-link" data-a="bukaMode" title="Pindah ke mode ${modeTujuan()}">⇄ ${modeTujuan()}</button></div></div>
-  <div class="tot"><div class="tot-h"><span>${title}</span><span class="bd-m">${BLNF[new Date().getMonth()]} ${new Date().getFullYear()}</span></div><div class="tot-a">${amount}</div><div class="tot-b"><div><small>↗ Masuk</small><b>${masukTxt}</b></div><div><small>↙ Keluar</small><b>${keluarTxt}</b></div></div></div>`;
+  return `<div class="hero"><div class="hd"><div class="hdl"><button class="hav" data-a="fotoMenu" aria-label="Ubah foto profil">${av}</button><div style="min-width:0"><span class="m">${tglF(hari())}</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="mtag2">${tag}</span>${nim}</div><h1>${gr()}, ${esc(nick||uname)}</h1></div></div><div style="display:flex;gap:8px;align-items:center"><button class="pill-link" data-a="bukaMode" title="Pindah ke mode ${modeTujuan()}">⇄ ${modeTujuan()}</button></div></div>
+  <div class="tot"><div class="tot-h"><span>${title}</span><span class="bd-m">${BLNF[new Date().getMonth()]} ${new Date().getFullYear()}</span></div><div class="tot-a">${amount}</div><div class="tot-b"><div><small>↗ Masuk</small><b>${masukTxt}</b></div><div><small>↙ Keluar</small><b>${keluarTxt}</b></div></div></div></div>`;
 }
 
 /* ---------- Banner Jadwal Otomatis Tanggal 20 untuk Bendahara ---------- */
@@ -1298,9 +1318,9 @@ const rowT=(x,h)=>{const d=PD(),pi=x.j==="pindah",kt=ktg(d,x.k),c=x.j==="masuk"?
 function vPB(){const d=PD(),m=bln0(),tm=tM(d,m),mn=jum(tm,"masuk"),kl=jum(tm,"keluar"),p=pakaiBln(d,m),total=d.dp.reduce((s,w)=>s+saldoD(d,w),0),lalu=jum(tM(d,geserB(m,-1)),"keluar"),ak=d.kat.filter(k=>d.ang[k.n]).slice(0,4);
   const ins=lalu?`Pengeluaran ${kl<=lalu?"turun":"naik"} ${Math.round(Math.abs(kl-lalu)/lalu*100)}% dibanding ${namaB(geserB(m,-1))}.`:"";
   const av=avatarIsi();
-  return `<div class="hd"><div class="hdl"><button class="hav" data-a="fotoMenu" aria-label="Ubah foto profil">${av}</button><div style="min-width:0"><span class="m">${tglF(hari())}</span><span class="mtag2" style="display:block;width:max-content">Mode Pribadi</span><h1>${gr()}${d.pf.nama?", "+esc(d.pf.nama):""}</h1></div></div><div style="display:flex;gap:8px;align-items:center"><button class="pill-link" data-a="bukaMode" title="Pindah ke mode ${modeTujuan()}">⇄ ${modeTujuan()}</button></div></div>
-  <div class="g2"><div class="tot"><div class="tot-h"><span>Total saldo</span><span class="bd-m">${namaB(m)}</span></div><div class="tot-a">${rp(total)}</div><div class="tot-b"><div><small>↗ Pemasukan</small><b>${rp(mn)}</b></div><div><small>↙ Pengeluaran</small><b>${rp(kl)}</b></div></div></div>
-  <div class="dg">${d.dp.map(w=>`<div class="k dc"><span class="ic">${ikW(w.n)}</span><div><span class="m">${esc(w.n)}</span><b>${rp(saldoD(d,w))}</b></div></div>`).join("")}<button class="k dc" data-a="pform" data-v="pindah"><span class="ic">⇄</span><div><span class="m">Antar dompet</span><b>Pindah saldo</b></div></button></div></div>
+  return `<div class="hero"><div class="hd"><div class="hdl"><button class="hav" data-a="fotoMenu" aria-label="Ubah foto profil">${av}</button><div style="min-width:0"><span class="m">${tglF(hari())}</span><span class="mtag2" style="display:block;width:max-content">Mode Pribadi</span><h1>${gr()}${d.pf.nama?", "+esc(d.pf.nama):""}</h1></div></div><div style="display:flex;gap:8px;align-items:center"><button class="pill-link" data-a="bukaMode" title="Pindah ke mode ${modeTujuan()}">⇄ ${modeTujuan()}</button></div></div>
+  <div class="tot"><div class="tot-h"><span>Total saldo</span><span class="bd-m">${namaB(m)}</span></div><div class="tot-a">${rp(total)}</div><div class="tot-b"><div><small>↗ Pemasukan</small><b>${rp(mn)}</b></div><div><small>↙ Pengeluaran</small><b>${rp(kl)}</b></div></div></div></div>
+  <div class="dg" style="margin-bottom:14px">${d.dp.map(w=>`<div class="k dc"><span class="ic">${ikW(w.n)}</span><div><span class="m">${esc(w.n)}</span><b>${rp(saldoD(d,w))}</b></div></div>`).join("")}<button class="k dc" data-a="pform" data-v="pindah"><span class="ic">⇄</span><div><span class="m">Antar dompet</span><b>Pindah saldo</b></div></button></div>
   ${kartuSuara()}<div class="g2" style="margin-top:14px"><div class="k"><div class="sec-head" style="margin-top:0"><h2>Anggaran bulan ini</h2><button class="pill-link" data-a="ptab" data-v="ang">Lihat semua</button></div>`+
   (ak.length?`<div class="rg">${ak.map(k=>{const l=d.ang[k.n],u=p[k.n]||0;return `<div class="rc">${cin(u>l?"#ff8978":k.c,u/l*100,k.i)}<b>${esc(k.n)}</b><span class="m">${Math.round(u/l*100)}% · sisa ${rp(Math.max(0,l-u))}</span></div>`}).join("")}</div><p class="m" style="margin-top:12px">${ins}</p>`:`<p class="m">Belum ada anggaran. Ketuk kartu di tab Anggaran untuk mengatur batas.</p>`)+
   `</div><div class="k"><div class="sec-head" style="margin-top:0"><h2>Transaksi terakhir</h2><button class="pill-link" data-a="ptab" data-v="trx">Semua</button></div>${d.tx.slice(0,5).map(x=>rowT(x)).join("")||`<p class="m">Belum ada transaksi. Tekan Catat untuk mulai.</p>`}</div></div>`}
