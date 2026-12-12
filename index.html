@@ -193,7 +193,7 @@ nav button.mid svg{background:var(--lime);color:#0d1307;width:34px;height:34px;p
 .hav{width:54px;height:54px;border-radius:50%;border:2px solid var(--lime);padding:0;background:var(--pn2);color:var(--ac);font:inherit;font-weight:800;font-size:18px;display:grid;place-items:center;overflow:hidden;cursor:pointer;flex:none}.hav img{width:100%;height:100%;object-fit:cover;display:block}
 .hav:focus-visible{outline:3px solid rgba(182,240,52,.5);outline-offset:2px}
 .sb{display:none;position:fixed;left:0;top:0;bottom:0;width:248px;flex-direction:column;gap:8px;padding:20px 14px;background:var(--sbg);border-right:1px solid var(--ln);z-index:10}
-.sbm{display:flex;gap:10px;align-items:center;padding:4px 8px 16px}.sbm b{display:block}.sbm small{color:var(--mu)}
+.sbm{display:flex;gap:10px;align-items:center;padding:4px 8px 16px}.sbm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sbm small{color:var(--mu)}.sbm>div{min-width:0}.sbm .hav{width:46px;height:46px;font-size:16px}
 .sbn{display:flex;flex-direction:column;gap:4px}.sbn button,.sbg{display:flex;gap:12px;align-items:center;border:0;background:none;color:var(--mu);font:inherit;font-weight:700;padding:12px;border-radius:14px;cursor:pointer;text-align:left}
 .sbn button.on{background:var(--pn2);color:var(--ac)}.sbn svg{width:19px;height:19px;stroke-width:2}.sbg{margin-top:auto;border:1px solid var(--ln);justify-content:center}
 .sbc{border:0;background:var(--lime);color:#0d1307;font:inherit;font-weight:800;padding:12px;border-radius:14px;cursor:pointer;margin-bottom:8px}
@@ -201,6 +201,9 @@ nav.p7 button{font-size:10px}
 @media(min-width:900px){
  body.pwide nav{display:none}body.pwide{padding-bottom:24px}.pw .sb{display:flex}
  main.pw{max-width:none;margin:0;padding:12px 36px 40px 288px}
+ .pc{max-width:1180px;margin:0 auto}
+ main.pw.one .pc{max-width:820px}
+ body.pwide .ft{max-width:none;margin:6px 0 0;padding:10px 36px 6px 288px}
  .g2{grid-template-columns:1.15fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g3.sm .big{font-size:20px}.rg{grid-template-columns:repeat(4,1fr)}
 }
 @media print{nav,.b,.sb,.ic-btn,.mode-pill,.top-lime{display:none!important}body{background:#fff;color:#000}main{max-width:none;padding:0}}
@@ -1025,7 +1028,8 @@ function render(){
   const midIdx=b?2:-1;
   n.hidden=false;n.classList.remove("p7");
   n.innerHTML=T.map(([k,l],i)=>`<button data-a="tab" data-v="${k}" class="${S.tab===k?"on":""}${i===midIdx?" mid":""}">${NAV_ICONS[k]||""}<span>${l}</span></button>`).join("");
-  a.innerHTML=({tagihan:vTagihan,riwayat:vRiwayat,transparansi:vTransparansi,profil:vProfil,verif:vVerif,status:vStatus,kas:vKas,santri:vSantri,atur:vAtur})[S.tab]();
+  a.className="pw one";document.body.classList.add("pwide");
+  a.innerHTML=sidebarO(T)+`<div class="pc">${({tagihan:vTagihan,riwayat:vRiwayat,transparansi:vTransparansi,profil:vProfil,verif:vVerif,status:vStatus,kas:vKas,santri:vSantri,atur:vAtur})[S.tab]()}</div>`;
 }
 
 /* ---------- Aksi ---------- */
@@ -1331,7 +1335,9 @@ function vPX(){const d=PD();
   <div class="k"><div class="sec-head" style="margin:0 0 4px"><h2>Kategori</h2><button class="pill-link" data-a="kBuka" data-v="baru">+ Tambah</button></div><p class="m" style="margin-bottom:8px">Ketuk kategori untuk mengubah nama, ikon, warna, atau menghapus.</p>${d.kat.map((k,i)=>`<button class="row rb" data-a="kBuka" data-v="${i}"><div class="tx-left"><span class="tx-ic" style="background:${k.c}2e;color:${k.c}">${esc(k.i||"•")}</span><b>${esc(k.n)}</b></div><span class="m">${d.ang[k.n]?"Batas "+rp(d.ang[k.n]):"Atur ›"}</span></button>`).join("")}</div>
   </div><div>${vAkun()}</div></div>`}
 const SBI=[["home","Beranda","tagihan"],["trx","Transaksi","kas"],["ang","Anggaran","dana"],["lap","Laporan","status"],["atur","Atur","atur"]];
-const sidebar=()=>`<aside class="sb"><div class="sbm"><span class="brand-logo">${PROFIL.logo?`<img src="${esc(PROFIL.logo)}" alt="">`:esc(PROFIL.singkat)}</span><div><b>Keuangan Santri UNU</b><small>Mode Pribadi</small></div></div><button class="sbc" data-a="pform" data-v="keluar">+ Catat transaksi</button><div class="sbn">${SBI.map(([k,l,i])=>`<button data-a="ptab" data-v="${k}" class="${S.pt===k?"on":""}">${NAV_ICONS[i]}<span>${l}</span></button>`).join("")}</div><button class="sbg" data-a="bukaMode">⇄ Ganti mode</button></aside>`;
+const sbHead=lbl=>{const d=S.pd||lokal(),nm=String(d.pf.nama||"").trim()||S.me?.nama||PROFIL.nama;return `<div class="sbm"><button class="hav" data-a="fotoMenu" aria-label="Ubah foto profil">${avatarIsi()}</button><div><b>${esc(nm)}</b><small>${lbl}</small></div></div>`};
+const sidebar=()=>`<aside class="sb">${sbHead("Mode Pribadi")}<button class="sbc" data-a="pform" data-v="keluar">+ Catat transaksi</button><div class="sbn">${SBI.map(([k,l,i])=>`<button data-a="ptab" data-v="${k}" class="${S.pt===k?"on":""}">${NAV_ICONS[i]}<span>${l}</span></button>`).join("")}</div><button class="sbg" data-a="bukaMode">⇄ Ganti mode</button></aside>`;
+const sidebarO=T=>`<aside class="sb">${sbHead("Mode "+modePondok())}<div class="sbn">${T.map(([k,l])=>`<button data-a="tab" data-v="${k}" class="${S.tab===k?"on":""}">${NAV_ICONS[k]||""}<span>${l}</span></button>`).join("")}</div><button class="sbg" data-a="bukaMode">⇄ Ganti mode</button></aside>`;
 function renderP(a,n){if(S.pt==="tg"){S.pt="trx";S.ptx="tg"}const P=[["home","Beranda","tagihan"],["trx","Transaksi","kas"],["ang","Anggaran","dana"],["+"],["lap","Laporan","status"],["atur","Atur","atur"]];
   a.className="pw";document.body.classList.add("pwide");n.hidden=false;n.classList.add("p7");
   n.innerHTML=P.map(([k,l,i])=>k==="+"?`<button class="mid" data-a="pform" data-v="keluar" aria-label="Catat transaksi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg><span>Catat</span></button>`:`<button data-a="ptab" data-v="${k}" class="${S.pt===k?"on":""}">${NAV_ICONS[i]}<span>${l}</span></button>`).join("");
